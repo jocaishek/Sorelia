@@ -33,7 +33,7 @@ import {
   Train,
   type Icon,
 } from "@phosphor-icons/react";
-import { Mark, Wordmark } from "@/components/shell";
+import { Wordmark } from "@/components/shell";
 import { cx, Num } from "@/components/ui";
 import { CARD_BY_ID, CARDS, cardName, type Card } from "@/lib/catalog";
 import { cardArt } from "@/lib/card-art";
@@ -351,11 +351,11 @@ function Stage({
       data-stage
       className="absolute inset-0 flex items-center justify-center"
     >
-      {step === 0 && <Fan ids={["csp", "amex-gold", "bcp"]} sun />}
+      {step === 0 && <Stack ids={["citi-dc", "csp", "bcp", "amex-gold"]} />}
       {step === 1 && <Demo />}
       {step === 2 && <WalletStack ids={picked} />}
       {step === 3 && <PointsWorth mode={mode} />}
-      {step === 4 && <Fan ids={ids.slice(0, 3)} />}
+      {step === 4 && <Stack ids={ids} />}
     </div>
   );
 }
@@ -400,99 +400,137 @@ function Face({ card, className }: { card: Card; className?: string }) {
   );
 }
 
+/** Kinds of place the welcome cycles through, in a sensible order. */
+const WIN_CATS: Cat[] = [
+  "dining",
+  "groceries",
+  "travel",
+  "gas",
+  "streaming",
+  "online",
+  "transit",
+  "other",
+];
+
 /**
- * Cards fanned out like a hand, tilting gently toward the pointer, with a
- * band of light that follows it across the front card.
+ * Your cards as a wallet seen from above: an isometric stack, floating.
+ * Every couple of seconds the card that wins somewhere slides out of the
+ * stack, and a label says where and what it earns there. The rates are the
+ * catalog's, at the balanced point value.
  */
-function Fan({ ids, sun = false }: { ids: string[]; sun?: boolean }) {
+function Stack({ ids }: { ids: string[] }) {
   const wrap = useRef<HTMLDivElement>(null);
   const tilt = useRef<HTMLDivElement>(null);
-  const cards = ids.map((id) => CARD_BY_ID[id]).filter(Boolean);
-  const n = cards.length;
-  // Front card in the middle: order the fan so the first id lands in front.
-  const spots = n === 3 ? [-1, 0, 1] : n === 2 ? [-0.5, 0.5] : [0];
+  const cards = ids
+    .map((id) => CARD_BY_ID[id])
+    .filter(Boolean)
+    .slice(0, 4);
+  // Each kind of place with its winner; a card that never wins is skipped,
+  // and a kind whose winner just showed is skipped so the stack keeps moving.
+  const wins = useMemo(() => {
+    const out: { cat: Cat; card: Card; rate: number }[] = [];
+    for (const cat of WIN_CATS) {
+      let best = cards[0];
+      for (const c of cards)
+        if (
+          catalogRate(c, cat, "balanced") > catalogRate(best, cat, "balanced")
+        )
+          best = c;
+      if (best && out[out.length - 1]?.card.id !== best.id)
+        out.push({ cat, card: best, rate: catalogRate(best, cat, "balanced") });
+    }
+    return out;
+  }, [cards]);
+  const [at, setAt] = useState(0);
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(MOTION_OK, () => {
-        gsap.from("[data-fan]", {
-          rotate: 0,
-          xPercent: 0,
-          yPercent: 30,
-          opacity: 0,
-          duration: 1.1,
-          ease: SETTLE,
-          stagger: 0.08,
-          delay: 0.1,
-        });
-        gsap.from("[data-sun]", {
-          yPercent: 60,
-          opacity: 0,
-          duration: 1.4,
-          ease: SETTLE,
-          delay: 0.25,
-        });
-      });
-    },
-    { scope: wrap },
-  );
+  useEffect(() => {
+    if (wins.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setAt((n) => (n + 1) % wins.length), 2800);
+    return () => clearInterval(t);
+  }, [wins.length]);
 
   const onMove = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse" || !tilt.current || !wrap.current) return;
     const r = wrap.current.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width - 0.5;
     const y = (e.clientY - r.top) / r.height - 0.5;
-    tilt.current.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 10}deg)`;
-    tilt.current.style.setProperty("--sheen", `${(x + 0.5) * 100}%`);
+    tilt.current.style.transform = `rotateX(${-y * 8}deg) rotateY(${x * 10}deg)`;
   };
   const onLeave = () => {
     if (tilt.current) tilt.current.style.transform = "";
   };
+
+  const win = wins[at % Math.max(wins.length, 1)];
+  const lifted = win ? cards.findIndex((c) => c.id === win.card.id) : -1;
+  const WinIcon = win ? CAT_ICON[win.cat] : null;
 
   return (
     <div
       ref={wrap}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      className="absolute inset-0 flex items-center justify-center [perspective:1200px]"
+      className="absolute inset-0 flex flex-col items-center justify-center [perspective:1800px]"
     >
-      {sun && (
-        <div
-          data-sun
-          className="pointer-events-none absolute left-1/2 top-[14%] -translate-x-1/2 text-sol"
-        >
-          <Mark size={72} />
-        </div>
-      )}
+      {/* Where the card that just slid out wins. */}
+      <div className="mb-[12%] h-10">
+        {win && WinIcon && (
+          <p
+            key={win.cat}
+            className="flex items-center gap-2 whitespace-nowrap rounded-full bg-tile py-1.5 pl-1.5 pr-3.5 text-[13px] shadow-[var(--shadow-lift)] [animation:rise_460ms_var(--ease-out)_380ms_both]"
+          >
+            <span className="inline-flex size-7 items-center justify-center rounded-full bg-sol text-[#141517]">
+              <WinIcon size={15} weight="fill" aria-hidden />
+            </span>
+            <span className="text-ink-2">{CAT_LABEL[win.cat]}</span>
+            <span className="font-medium text-ink">{win.card.name}</span>
+            <span className="tabular-nums text-sol-deep">{pct(win.rate)}</span>
+          </p>
+        )}
+      </div>
       <div
         ref={tilt}
-        className="relative w-[50%] max-w-[360px] transition-transform sm:w-[58%] duration-500 ease-[var(--ease-out)] [transform-style:preserve-3d]"
+        className="relative w-[52%] max-w-[380px] -translate-x-[16%] transition-transform duration-700 ease-[var(--ease-out)] [transform-style:preserve-3d] sm:w-[56%]"
       >
-        <div className="animate-[float_7s_ease-in-out_infinite] motion-reduce:animate-none">
-          {cards.map((c, i) => {
-            const s = spots[i];
-            const front = s === 0 || n === 1 || (n === 2 && i === 0);
-            return (
-              <div
-                key={c.id}
-                data-fan
-                className={cx(
-                  "w-full [container-type:inline-size]",
-                  i === 0 ? "relative" : "absolute inset-0",
-                )}
-                style={{
-                  transform: `translateX(${s * 34}%) translateY(${Math.abs(s) * 7}%) rotate(${s * 11}deg)`,
-                  zIndex: front ? 3 : 2 - i,
-                }}
-              >
-                <Face card={c} className="shadow-[var(--shadow-card)]" />
-                {front && (
-                  <span className="pointer-events-none absolute inset-0 rounded-[6%/9.5%] bg-[linear-gradient(105deg,transparent_35%,rgb(255_255_255/0.22)_50%,transparent_65%)] bg-[length:250%_100%] [background-position:var(--sheen,50%)_0] shadow-[inset_0_1px_0_rgb(255_255_255/0.25)]" />
-                )}
-              </div>
-            );
-          })}
+        <div className="animate-[float_7s_ease-in-out_infinite] [transform-style:preserve-3d] motion-reduce:animate-none">
+          <div className="relative [transform-style:preserve-3d] [transform:translateY(8%)_rotateX(56deg)_rotateZ(-34deg)]">
+            {/* The stack's shadow on the table. */}
+            <div
+              aria-hidden
+              className="absolute inset-[6%] rounded-[8%] bg-black/45 blur-2xl"
+              style={{ transform: "translateZ(-2px)" }}
+            />
+            {/* Each card keeps its own height in the stack and only slides
+                sideways in it, the way you pull a card from a wallet, so
+                nothing ever passes through another card. The one going back
+                moves first; the next one follows a beat later. */}
+            {cards.map((c, i) => {
+              const up = i === lifted;
+              return (
+                <div
+                  key={c.id}
+                  className={cx(
+                    "w-full [container-type:inline-size] transition-transform duration-[650ms] ease-[var(--ease-in-out)] motion-reduce:transition-none",
+                    i === 0 ? "relative" : "absolute inset-0",
+                  )}
+                  style={{
+                    transform: `translateZ(${i * 22}px) translateX(${up ? 62 : 0}%)`,
+                    transitionDelay: up ? "320ms" : "0ms",
+                  }}
+                >
+                  <Face
+                    card={c}
+                    className={cx(
+                      "transition-shadow duration-500",
+                      up
+                        ? "shadow-[0_0_0_2px_var(--color-sol),0_18px_30px_-16px_rgb(0_0_0/0.55)]"
+                        : "shadow-[0_1px_0_rgb(255_255_255/0.2)_inset,0_8px_16px_-10px_rgb(0_0_0/0.6)]",
+                    )}
+                  />
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>
