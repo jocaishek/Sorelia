@@ -25,28 +25,17 @@ const NAV = [
 ];
 
 /**
- * The mark: an eclipse. The sun almost hidden, a crescent of gold and one
- * point of light breaking through, the way one card in your wallet shines
- * at the place you're paying. It sits on a near-black tile in both themes,
- * like an app icon, with a faint edge so it holds on a dark page too.
- * `markSvg` is the one drawing; the favicon and the share picture use it.
+ * The mark: the sun just above the horizon, one flat disc of sun yellow
+ * with a thin band cut out near the bottom. The band reads as the horizon
+ * and as the stripe on a card. On the page it stands alone; the favicon
+ * puts it on a dark tile. `markSvg` is the one drawing; the favicon and the
+ * share picture use it too.
  */
-export function markSvg(id: string) {
-  return `<defs>
-<radialGradient id="${id}a" cx="68%" cy="32%" r="62%"><stop offset="0" stop-color="#ffd36a" stop-opacity=".95"/><stop offset=".3" stop-color="#ff9a1f" stop-opacity=".5"/><stop offset=".7" stop-color="#ff6a00" stop-opacity=".08"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient>
-<linearGradient id="${id}r" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset=".3" stop-color="#ffd25a"/><stop offset=".7" stop-color="#ff9a1f"/><stop offset="1" stop-color="#e45d00"/></linearGradient>
-<radialGradient id="${id}g"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#fff3c8" stop-opacity=".9"/><stop offset="1" stop-color="#ffc02e" stop-opacity="0"/></radialGradient>
-<linearGradient id="${id}h" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<linearGradient id="${id}v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-</defs>
-<rect width="64" height="64" rx="16" fill="#0b0b0d"/>
-<rect width="64" height="64" rx="16" fill="url(#${id}a)"/>
-<circle cx="31" cy="33" r="17" fill="url(#${id}r)"/>
-<circle cx="27.6" cy="36.4" r="15.6" fill="#0b0b0d"/>
-<circle cx="43.2" cy="20.8" r="7" fill="url(#${id}g)"/>
-<rect x="33.2" y="20.2" width="20" height="1.2" rx=".6" fill="url(#${id}h)"/>
-<rect x="42.6" y="10.8" width="1.2" height="20" rx=".6" fill="url(#${id}v)"/>
-<rect x=".5" y=".5" width="63" height="63" rx="15.5" fill="none" stroke="#fff" stroke-opacity=".09"/>`;
+export const MARK_SUN = "#ffc02e";
+
+export function markSvg(id: string, tile = false) {
+  const disc = tile ? 19 : 26;
+  return `${tile ? '<rect width="64" height="64" rx="15" fill="#141517"/>' : ""}<defs><mask id="${id}"><rect width="64" height="64" fill="#fff"/><rect y="${tile ? 39 : 41}" width="64" height="${tile ? 4 : 5}" fill="#000"/></mask></defs><circle cx="32" cy="32" r="${disc}" fill="${MARK_SUN}" mask="url(#${id})"/>`;
 }
 
 export function Mark({
