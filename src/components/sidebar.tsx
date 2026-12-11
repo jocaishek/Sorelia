@@ -142,7 +142,7 @@ export function Sidebar({
                   weight={on ? "fill" : "regular"}
                   aria-hidden
                   className={
-                    on ? "text-ink" : "text-day-3 group-hover:text-day-2"
+                    on ? undefined : "text-day-3 group-hover:text-day-2"
                   }
                 />
                 {!rail && n.label}
@@ -269,7 +269,7 @@ export function Sidebar({
                   <span
                     className={cx(
                       "block truncate text-[14px] font-medium",
-                      onSettings ? "text-ink" : "text-day",
+                      onSettings ? "text-frame" : "text-day",
                     )}
                   >
                     {name}
@@ -277,7 +277,7 @@ export function Sidebar({
                   <span
                     className={cx(
                       "block text-[12px]",
-                      onSettings ? "text-ink-2" : "text-day-3",
+                      onSettings ? "text-frame/70" : "text-day-3",
                     )}
                   >
                     Settings
@@ -286,7 +286,7 @@ export function Sidebar({
                 <GearSix
                   size={16}
                   aria-hidden
-                  className={onSettings ? "text-ink-2" : "text-day-3"}
+                  className={onSettings ? "text-frame/70" : "text-day-3"}
                 />
               </>
             )}
