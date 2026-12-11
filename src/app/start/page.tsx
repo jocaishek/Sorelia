@@ -6,8 +6,9 @@ import { ArrowLeft, Check, MagnifyingGlass, Plus, X } from "@phosphor-icons/reac
 import { Shell } from "@/components/shell";
 import { Logo } from "@/components/logo";
 import { cx, Page, Tile } from "@/components/ui";
-import { CARDS, cardName, CREDIT_LABEL, creditNeeded, fitsCredit, type Card, type Category } from "@/lib/catalog";
+import { CARDS, cardName, CREDIT_LABEL, creditNeeded, fitsCredit, type Card } from "@/lib/catalog";
 import { cardArt } from "@/lib/card-art";
+import { catalogRate } from "@/lib/catalog-rate";
 import { useStore } from "@/lib/store";
 import { bestCard, CAT_LABEL, CATS, money0, MODE_LABEL, pct, rateFor, WALLET, YEAR, type Cat, type Mode } from "@/lib/sample";
 
@@ -21,39 +22,11 @@ export default function AddCardPage() {
 
 /* ------------------------------------------------------------- the math */
 
-/** Cents a point is worth, by program, at each way of using points. Cash back is always 1. */
-const CENTS: Record<Card["currency"], Record<Mode, number>> = {
-  cash: { cash: 1, balanced: 1, travel: 1 },
-  "chase-ur": { cash: 1, balanced: 1.25, travel: 1.7 },
-  "amex-mr": { cash: 0.6, balanced: 1.2, travel: 1.6 },
-  "citi-ty": { cash: 1, balanced: 1, travel: 1.3 },
-  "capone-miles": { cash: 0.5, balanced: 1, travel: 1.5 },
-  "usb-points": { cash: 1, balanced: 1, travel: 1 },
-};
-
-/** Which catalog categories feed each of the app's spending categories. */
-const FROM: Record<Cat, Category[]> = {
-  groceries: ["groceries"],
-  dining: ["dining"],
-  travel: ["travel"],
-  online: ["online"],
-  gas: ["gas"],
-  streaming: ["streaming"],
-  transit: ["transit"],
-  other: ["other"],
-};
-
 /** A year of your spending by category: January to November, scaled to twelve months. */
 const YEAR_SPEND = (() => {
   const full = YEAR.filter((m) => !m.partial);
   return Object.fromEntries(CATS.map((c) => [c, (full.reduce((s, m) => s + m.byCat[c], 0) / full.length) * 12])) as Record<Cat, number>;
 })();
-
-/** Percent back a catalog card earns in one of the app's categories. */
-function catalogRate(card: Card, cat: Cat, mode: Mode) {
-  const x = Math.max(...FROM[cat].map((k) => card.rates[k] ?? card.base));
-  return x * CENTS[card.currency][mode];
-}
 
 interface Fit {
   card: Card;
