@@ -17,19 +17,20 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#121315",
+  themeColor: "#e5e5e1",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
 };
 
-const THEME_SCRIPT = `try{var t=(JSON.parse(localStorage.getItem("sorelia:v1")||"{}").theme)||"light";if(t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}`;
+const THEME_SCRIPT = `try{var s=JSON.parse(localStorage.getItem("sorelia:v1")||"{}");if(location.pathname==="/"&&!s.onboarded){location.replace("/welcome")}var t=s.theme||"light";if(t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable} ${brand.variable}`} data-theme="light" suppressHydrationWarning>
       <head>
-        {/* Set the saved theme before the first paint, so a dark page never flashes light. */}
+        {/* Before the first paint: send first visits to the welcome flow, and
+            set the saved theme so a dark page never flashes light. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>

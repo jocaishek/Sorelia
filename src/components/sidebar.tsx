@@ -113,7 +113,7 @@ export function Sidebar({
           )}
         >
           {rail ? (
-            <Mark size={26} className="text-sol" />
+            <Mark size={28} />
           ) : (
             <Wordmark tone="light" />
           )}
@@ -133,7 +133,7 @@ export function Sidebar({
                   "press group flex h-10 items-center gap-3 rounded-[12px] text-[15px] font-medium",
                   rail ? "justify-center" : "px-3",
                   on
-                    ? "bg-paper text-ink"
+                    ? "bg-day text-frame"
                     : "text-day-2 hover:bg-frame-3 hover:text-day",
                 )}
               >
@@ -142,7 +142,7 @@ export function Sidebar({
                   weight={on ? "fill" : "regular"}
                   aria-hidden
                   className={
-                    on ? "text-ink" : "text-day-3 group-hover:text-day-2"
+                    on ? undefined : "text-day-3 group-hover:text-day-2"
                   }
                 />
                 {!rail && n.label}
@@ -216,7 +216,7 @@ export function Sidebar({
                 className={cx(
                   "press h-8 rounded-full px-3 text-[13px] font-medium transition-colors",
                   tab === t
-                    ? "bg-day text-ink"
+                    ? "bg-day text-frame"
                     : "bg-frame-3 text-day-2 hover:text-day",
                 )}
               >
@@ -254,7 +254,7 @@ export function Sidebar({
             className={cx(
               "press flex items-center gap-3 rounded-[14px] p-2",
               rail ? "justify-center" : "pr-3",
-              onSettings ? "bg-paper text-ink" : "hover:bg-frame-3",
+              onSettings ? "bg-day text-frame" : "hover:bg-frame-3",
             )}
           >
             <span
@@ -269,7 +269,7 @@ export function Sidebar({
                   <span
                     className={cx(
                       "block truncate text-[14px] font-medium",
-                      onSettings ? "text-ink" : "text-day",
+                      onSettings ? "text-frame" : "text-day",
                     )}
                   >
                     {name}
@@ -277,7 +277,7 @@ export function Sidebar({
                   <span
                     className={cx(
                       "block text-[12px]",
-                      onSettings ? "text-ink-2" : "text-day-3",
+                      onSettings ? "text-frame/70" : "text-day-3",
                     )}
                   >
                     Settings
@@ -286,7 +286,7 @@ export function Sidebar({
                 <GearSix
                   size={16}
                   aria-hidden
-                  className={onSettings ? "text-ink-2" : "text-day-3"}
+                  className={onSettings ? "text-frame/70" : "text-day-3"}
                 />
               </>
             )}
@@ -341,7 +341,7 @@ function Places({ rail, path }: { rail: boolean; path: string }) {
                       {pick !== "none" && pick !== "bank" ? (
                         <>
                           {top.card.short} ·{" "}
-                          <span className="tabular-nums text-sol">
+                          <span className="tabular-nums text-sun-ink">
                             {pct(net)}
                           </span>
                         </>

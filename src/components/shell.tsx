@@ -1,9 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { useId } from "react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
-import { ChartBar, CreditCard, Gift, House, WarningCircle } from "@phosphor-icons/react";
+import {
+  ChartBar,
+  CreditCard,
+  Gift,
+  House,
+  WarningCircle,
+} from "@phosphor-icons/react";
 import { useStore } from "@/lib/store";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/motion";
 import { WALLET } from "@/lib/sample";
@@ -17,22 +24,54 @@ const NAV = [
   { href: "/wallet", label: "Cards", icon: CreditCard },
 ];
 
-/** The split sun: a circle cut by one slanted band through its centre. */
-export function Mark({ size = 26, className }: { size?: number; className?: string }) {
+/**
+ * The mark: the sun just above the horizon, one flat disc of sun yellow
+ * with a thin band cut out near the bottom. The band reads as the horizon
+ * and as the stripe on a card. On the page it stands alone; the favicon
+ * puts it on a dark tile. `markSvg` is the one drawing; the favicon and the
+ * share picture use it too.
+ */
+export const MARK_SUN = "#ffc02e";
+
+export function markSvg(id: string, tile = false) {
+  const disc = tile ? 19 : 26;
+  return `${tile ? '<rect width="64" height="64" rx="15" fill="#141517"/>' : ""}<defs><mask id="${id}"><rect width="64" height="64" fill="#fff"/><rect y="${tile ? 39 : 41}" width="64" height="${tile ? 4 : 5}" fill="#000"/></mask></defs><circle cx="32" cy="32" r="${disc}" fill="${MARK_SUN}" mask="url(#${id})"/>`;
+}
+
+export function Mark({
+  size = 26,
+  className,
+}: {
+  size?: number;
+  className?: string;
+}) {
+  const id = "m" + useId().replace(/[^a-zA-Z0-9]/g, "");
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden className={className}>
-      <path d="M10.1 34.1 52.86 25.01A22 22 0 0 0 10.1 34.1z" fill="currentColor" />
-      <path d="M53.9 29.9 11.14 38.99A22 22 0 0 0 53.9 29.9z" fill="currentColor" />
-    </svg>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 64 64"
+      aria-hidden
+      className={className}
+      dangerouslySetInnerHTML={{ __html: markSvg(id) }}
+    />
   );
 }
 
 export function Wordmark({ tone = "dark" }: { tone?: "dark" | "light" }) {
   return (
-    <span className={cx("inline-flex items-center gap-2.5", tone === "light" ? "text-day" : "text-ink")}>
-      <Mark size={26} className="text-sol" />
-      <span className="font-brand text-[17px] font-black tracking-[0.08em]" style={{ fontStretch: "125%" }}>
-        SORELIA
+    <span
+      className={cx(
+        "inline-flex items-center gap-2.5",
+        tone === "light" ? "text-day" : "text-ink",
+      )}
+    >
+      <Mark size={28} />
+      <span
+        className="font-brand text-[22px] font-extrabold leading-none tracking-[-0.035em]"
+        style={{ fontStretch: "112%" }}
+      >
+        sorelia
       </span>
     </span>
   );
@@ -40,7 +79,11 @@ export function Wordmark({ tone = "dark" }: { tone?: "dark" | "light" }) {
 
 function active(path: string, href: string) {
   if (href === "/") return path === "/";
-  if (href === "/wallet" && (path.startsWith("/card/") || path.startsWith("/start"))) return true;
+  if (
+    href === "/wallet" &&
+    (path.startsWith("/card/") || path.startsWith("/start"))
+  )
+    return true;
   if (href === "/spending" && path.startsWith("/purchases")) return true;
   return path.startsWith(href);
 }
@@ -58,7 +101,13 @@ function titleFor(path: string, notFound: boolean) {
   return nav ? `${nav.label} · Sorelia` : "Sorelia";
 }
 
-export function Shell({ children, notFound = false }: { children: ReactNode; notFound?: boolean }) {
+export function Shell({
+  children,
+  notFound = false,
+}: {
+  children: ReactNode;
+  notFound?: boolean;
+}) {
   const { ready, carriesBalance, holderName } = useStore();
   const path = usePathname();
 
@@ -71,7 +120,11 @@ export function Shell({ children, notFound = false }: { children: ReactNode; not
     };
     apply();
     const watch = new MutationObserver(apply);
-    watch.observe(document.head, { subtree: true, childList: true, characterData: true });
+    watch.observe(document.head, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+    });
     return () => watch.disconnect();
   }, [path, notFound]);
 
@@ -92,7 +145,13 @@ export function Shell({ children, notFound = false }: { children: ReactNode; not
         Skip to content
       </a>
 
-      <Sidebar nav={NAV} path={path} isActive={active} name={name} initials={initials} />
+      <Sidebar
+        nav={NAV}
+        path={path}
+        isActive={active}
+        name={name}
+        initials={initials}
+      />
 
       <div className="flex min-w-0 flex-1 flex-col md:p-3">
         {/* Phones and tablets: the brand and you on the frame. */}
@@ -100,26 +159,45 @@ export function Shell({ children, notFound = false }: { children: ReactNode; not
           <Link href="/" aria-label="Sorelia home" className="press rounded-lg">
             <Wordmark tone="light" />
           </Link>
-          <Link href="/settings" aria-label="Settings" className="press inline-flex size-9 items-center justify-center rounded-full bg-sol text-[13px] font-semibold text-ink">
+          <Link
+            href="/settings"
+            aria-label="Settings"
+            className="press inline-flex size-9 items-center justify-center rounded-full bg-sol text-[13px] font-semibold text-ink"
+          >
             {initials}
           </Link>
         </header>
 
         <div className="flex-1 rounded-t-[28px] bg-paper pb-28 md:rounded-[22px] md:pb-0">
           {carriesBalance && (
-            <aside role="note" className="mx-5 mt-5 flex items-start gap-3 rounded-[16px] bg-sol-soft px-4 py-3 text-[14px] text-ink lg:mx-10 lg:mt-8">
-              <WarningCircle size={18} aria-hidden className="mt-0.5 shrink-0 text-sol-deep" />
+            <aside
+              role="note"
+              className="mx-5 mt-5 flex items-start gap-3 rounded-[16px] bg-sol-soft px-4 py-3 text-[14px] text-ink lg:mx-10 lg:mt-8"
+            >
+              <WarningCircle
+                size={18}
+                aria-hidden
+                className="mt-0.5 shrink-0 text-sol-deep"
+              />
               <span>
-                <strong className="font-medium">Paying interest?</strong> Card interest costs more than any card earns. Pay the balance first.
+                <strong className="font-medium">Paying interest?</strong> Card
+                interest costs more than any card earns. Pay the balance first.
               </span>
             </aside>
           )}
-          {ready ? <Main path={path}>{children}</Main> : <div className="min-h-[60vh]" aria-busy="true" />}
+          {ready ? (
+            <Main path={path}>{children}</Main>
+          ) : (
+            <div className="min-h-[60vh]" aria-busy="true" />
+          )}
         </div>
       </div>
 
       {/* Phones: the four pages along the bottom, on the frame. */}
-      <nav aria-label="Main" className="on-dark fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-40 grid grid-cols-4 rounded-[20px] bg-frame p-1 shadow-[0_10px_30px_-10px_rgb(0_0_0/0.5)] md:hidden">
+      <nav
+        aria-label="Main"
+        className="on-dark fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-40 grid grid-cols-4 rounded-[20px] bg-frame p-1 shadow-[0_10px_30px_-10px_rgb(0_0_0/0.5)] md:hidden [[data-theme=light]_&]:bg-tile [[data-theme=light]_&]:shadow-[0_0_0_1px_rgb(20_21_23/0.06),0_10px_28px_-10px_rgb(20_21_23/0.3)]"
+      >
         {NAV.map((n) => {
           const Icon = n.icon;
           const on = active(path, n.href);
@@ -130,7 +208,7 @@ export function Shell({ children, notFound = false }: { children: ReactNode; not
               aria-current={on ? "page" : undefined}
               className={cx(
                 "press flex h-[52px] flex-col items-center justify-center gap-0.5 rounded-[16px] text-[12px] font-medium",
-                on ? "bg-paper text-ink" : "text-day-2",
+                on ? "bg-day text-frame" : "text-day-2",
               )}
             >
               <Icon size={20} weight={on ? "fill" : "regular"} aria-hidden />
@@ -167,7 +245,13 @@ function Main({ path, children }: { path: string; children: ReactNode }) {
     { scope: ref, dependencies: [path] },
   );
   return (
-    <main key={path} ref={ref} id="main" tabIndex={-1} className="px-4 py-6 outline-none sm:px-6 lg:px-10 lg:py-9">
+    <main
+      key={path}
+      ref={ref}
+      id="main"
+      tabIndex={-1}
+      className="px-4 py-6 outline-none sm:px-6 lg:px-10 lg:py-9"
+    >
       {children}
     </main>
   );

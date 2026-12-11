@@ -26,8 +26,10 @@
   --color-day-2: #b3b5ba;
   --color-day-3: #8a8d93;
 
-  /* The sun: fills with ink on top, and a deeper shade for text on white. */
+  /* The sun: fills with ink on top, and a deeper shade for text on white.
+     sun-ink is sun-colored text: bright on dark surfaces, deep on light. */
   --color-sol: #ffc02e;
+  --color-sun-ink: #ffc02e;
   --color-sol-soft: #fff0c4;
   --color-sol-deep: #8a5a00;
 
@@ -68,10 +70,38 @@
 
   /* Hairlines and soft shadows take this colour (light theme: ink). */
   --hair: 20 21 23;
+  /* Hairlines drawn on frame-coloured surfaces (sidebar, hero tiles). */
+  --day-hair: 255 255 255;
 
   --shadow-tile: 0 0 0 1px rgb(20 21 23 / 0.05), 0 1px 2px rgb(20 21 23 / 0.04);
   --shadow-lift: 0 1px 2px rgb(20 21 23 / 0.06), 0 12px 28px -10px rgb(20 21 23 / 0.18);
   --shadow-card: 0 1px 2px rgb(20 21 23 / 0.12), 0 18px 30px -14px rgb(20 21 23 / 0.45);
+}
+
+/* Light theme. Everything is light: the frame, the sidebar and the page's
+   hero tile all move to the paper ramp, so nothing reads as a dark island.
+   Frame-coloured surfaces keep their structure (frame behind, frame-2
+   panels, frame-3 hovers) in light greys, and the text drawn on them
+   (day) turns to ink. */
+[data-theme="light"] {
+  --color-frame: #e5e5e1;
+  --color-frame-2: #f7f7f5;
+  --color-frame-3: #ebebe8;
+  --color-day: #141517;
+  --color-day-2: #53565c;
+  --color-day-3: #696c73;
+  --color-sun-ink: #8a5a00;
+  --color-gain-on-dark: #1f7a4c;
+  --color-miss-on-dark: #b4402a;
+  --day-hair: 20 21 23;
+}
+
+/* The page's hero tile is a white tile like the others, with its controls
+   one grey step down. */
+[data-theme="light"] main .on-dark {
+  --color-frame: #ffffff;
+  --color-frame-2: #f2f2ef;
+  --color-frame-3: #e7e7e3;
 }
 
 /* Dark theme. The light surfaces and their text swap to a near-black ramp,
@@ -211,6 +241,31 @@
 }
 
 /* Small entrances, used once per state change. */
+/* Welcome flow: the fanned cards bob, the search caret blinks, a picked
+   card drops onto the wallet stack. */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-48px) rotate(-4deg) scale(1.04);
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;

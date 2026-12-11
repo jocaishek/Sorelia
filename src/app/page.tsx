@@ -120,8 +120,13 @@ function EarnedSoFar() {
         className="absolute right-5 top-5 lg:right-6 lg:top-6"
         story={{
           label: "Earned in rewards this December",
-          value: money(MONTH.earned),
+          value: `+${money(MONTH.earned)}`,
           detail: `${pct(backRate)} back on ${money0(MONTH.spent)} spent, ${TODAY.daysInMonth - TODAY.day} days to go`,
+          rows: [
+            { label: "Back", value: pct(backRate), sun: true },
+            { label: "Spent", value: money0(MONTH.spent) },
+            { label: "Days to go", value: String(TODAY.daysInMonth - TODAY.day) },
+          ],
           text: `I've earned ${money(MONTH.earned)} in card rewards so far this December, ${pct(backRate)} back on what I spent.`,
           file: "sorelia-december",
         }}
@@ -351,7 +356,7 @@ function PayHere() {
         <div className="contents">
           <div className="order-1 flex min-w-0 flex-col gap-5 md:order-none md:col-span-2 md:row-start-1">
             <div className="relative">
-              <label className="flex h-14 items-center gap-3 rounded-[16px] bg-frame-2 px-4 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06)] focus-within:shadow-[inset_0_0_0_1.5px_var(--color-day)]">
+              <label className="flex h-14 items-center gap-3 rounded-[16px] bg-frame-2 px-4 shadow-[inset_0_0_0_1px_rgb(var(--day-hair)/0.08)] focus-within:shadow-[inset_0_0_0_1.5px_var(--color-day)]">
                 <MagnifyingGlass size={20} aria-hidden className="text-day-3" />
                 <span className="sr-only">Search a store</span>
                 <input
@@ -420,7 +425,7 @@ function PayHere() {
                     className={cx(
                       "press flex h-[68px] flex-col items-center justify-center gap-1.5 rounded-[14px] text-[12px] font-medium transition-colors md:h-16",
                       on
-                        ? "bg-day text-ink"
+                        ? "bg-day text-frame"
                         : "bg-frame-2 text-day-2 hover:bg-frame-3 hover:text-day",
                     )}
                   >
@@ -437,7 +442,7 @@ function PayHere() {
                 type="button"
                 onClick={() => setAllKinds(!allKinds)}
                 aria-expanded={allKinds}
-                className="press flex h-[68px] flex-col items-center justify-center gap-1.5 rounded-[14px] text-[12px] font-medium text-day-2 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1)] hover:text-day md:h-16"
+                className="press flex h-[68px] flex-col items-center justify-center gap-1.5 rounded-[14px] text-[12px] font-medium text-day-2 shadow-[inset_0_0_0_1px_rgb(var(--day-hair)/0.1)] hover:text-day md:h-16"
               >
                 {allKinds ? (
                   <CaretUp size={22} aria-hidden />
@@ -554,7 +559,7 @@ function PayHere() {
                         className={cx(
                           "press h-11 rounded-full px-3.5 text-[14px] font-medium transition-colors lg:h-8 lg:px-3 lg:text-[13px]",
                           way === w.label
-                            ? "bg-day text-ink"
+                            ? "bg-day text-frame"
                             : "bg-frame-2 text-day-2 hover:text-day",
                         )}
                       >
@@ -646,7 +651,7 @@ function PayHere() {
                   className={cx(
                     "text-right tabular-nums text-[13px]",
                     i === 0 && !noCard && !losing
-                      ? "text-sol"
+                      ? "text-sun-ink"
                       : r.ok && r.rate - fee < 0
                         ? "text-miss-on-dark"
                         : "text-day-2",
@@ -724,7 +729,7 @@ function Stat({
         className={cx(
           "mt-1 truncate text-[20px] font-medium tracking-[-0.02em] tabular-nums lg:text-[22px]",
           tone === "sun"
-            ? "text-sol"
+            ? "text-sun-ink"
             : tone === "miss"
               ? "text-miss-on-dark"
               : "text-day",
