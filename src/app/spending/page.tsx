@@ -136,8 +136,8 @@ function MonthHero({
               Spent in {month.long}
               {month.partial ? " so far" : ""}
             </p>
-            <p className="mt-3 text-[52px] text-day">
-              <Num value={value} format={money0} className="figure" />
+            <p className="mt-2 text-[52px] leading-none text-day">
+              <Num value={value} format={money} className="figure" cents />
             </p>
             {against !== undefined && (
               <div className="mt-4">

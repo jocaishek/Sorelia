@@ -338,13 +338,12 @@ function PayHere() {
 
   return (
     <Tile dark span={12} label="Pick your card" bodyClassName="gap-0">
-      <div className="grid gap-6 md:grid-cols-2 md:items-center md:gap-x-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-stretch lg:gap-x-14">
-        {/* Two columns on wide screens: what you ask on the left (search,
-            kinds, the answer), what it means on the right (the card, then
-            the ranking). Narrower, the wrappers dissolve and the pieces
-            fall into one column in reading order. */}
-        <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-10">
-          <div className="order-1 flex min-w-0 flex-col gap-5 md:order-none md:col-span-2">
+      <div className="grid gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-x-10 md:gap-y-8 lg:gap-x-14">
+        {/* Wider screens: search and kinds across the top; under them the
+            answer and the ranking on the left, the card centred beside
+            them. Phones: one column in reading order. */}
+        <div className="contents">
+          <div className="order-1 flex min-w-0 flex-col gap-5 md:order-none md:col-span-2 md:row-start-1">
             <div className="relative">
               <label className="flex h-14 items-center gap-3 rounded-[16px] bg-frame-2 px-4 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06)] focus-within:shadow-[inset_0_0_0_1.5px_var(--color-day)]">
                 <MagnifyingGlass size={20} aria-hidden className="text-day-3" />
@@ -464,7 +463,7 @@ function PayHere() {
 
           <div
             key={best.id + kind + (place ?? "") + (way ?? "")}
-            className="order-2 w-full [animation:rise_280ms_var(--ease-out)] md:order-none md:col-start-1 md:row-start-2"
+            className="order-2 w-full [animation:rise_280ms_var(--ease-out)] md:order-none md:col-start-1 md:row-start-2 md:self-end"
             aria-live="polite"
             aria-atomic="true"
           >
@@ -555,14 +554,13 @@ function PayHere() {
             )}
           </div>
         </div>
-        <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6">
-          <div className="order-3 flex items-center justify-center md:order-none md:col-start-2 md:row-start-2 md:justify-end lg:justify-start">
+        <div className="contents">
+          <div className="order-3 flex items-center justify-center md:order-none md:col-start-2 md:row-span-2 md:row-start-2 md:self-center md:justify-end">
             {/* Just the card to use, on its own. The ranked list under it
-                shows the rest of the wallet (on wide screens both sit in the
-                right column, beside the search and the answer). A blurred copy underneath stands in for the light the
+                shows the rest of the wallet. A blurred copy underneath stands in for the light the
                 card throws on the table. */}
             <div
-              className="relative w-full max-w-[300px] py-6 sm:max-w-[340px] sm:py-10 md:py-2 lg:max-w-[400px] lg:py-0"
+              className="relative w-full max-w-[300px] py-6 sm:max-w-[340px] sm:py-10 md:max-w-[400px] md:py-0"
               aria-hidden
             >
               <div
@@ -584,7 +582,7 @@ function PayHere() {
           </div>
 
           <ol
-            className="order-4 flex flex-col md:order-none md:col-span-2 md:row-start-3 lg:max-w-[400px]"
+            className="order-4 flex flex-col md:order-none md:col-start-1 md:row-start-3 md:self-start"
             aria-label={`Your cards ranked for ${place ?? kindInfo.label.toLowerCase()}${fee ? ", after the fee" : ""}`}
           >
             {ranked.map((r, i) => (
@@ -644,7 +642,7 @@ function PayHere() {
           </ol>
         </div>
         {/* On a phone there's no sidebar, so your usual places sit here. */}
-        <div className="order-5 md:order-none md:col-span-2 lg:hidden">
+        <div className="order-5 md:order-none md:col-span-2 md:row-start-4 lg:hidden">
           <p className="mb-2 text-[13px] text-day-3">Your usual places</p>
           <ul className="grid grid-cols-4 gap-1">
             {USUAL.slice(0, 8).map((name) => {
