@@ -44,7 +44,8 @@ function draw(canvas: HTMLCanvasElement) {
   };
 
   // The halftone edge: dots overlap into the disc so no seam shows, then
-  // shrink to nothing past the rim.
+  // shrink to nothing past the rim. The spill is short at the top, under
+  // the headline, and grows toward the sides where there is room for it.
   g.fillStyle = SOL;
   const s = phone ? 6 : 7;
   const glow = phone ? 44 : 72;
@@ -53,8 +54,9 @@ function draw(canvas: HTMLCanvasElement) {
     const off = Math.round(y / s) % 2 ? s / 2 : 0;
     for (let x = off; x < W + s; x += s) {
       const d = Math.hypot(x - cx, y - cy);
-      if (d < R - lap || d > R + glow) continue;
-      const t = Math.min(1, 1 - (d - R) / glow);
+      const reach = glow * (0.35 + 0.65 * Math.min(1, Math.abs(x - cx) / (R * 0.6)));
+      if (d < R - lap || d > R + reach) continue;
+      const t = Math.min(1, 1 - (d - R) / reach);
       const r = s * 0.72 * Math.sqrt(t * t * (3 - 2 * t));
       if (r >= 0.4) dot(x, y, r);
     }

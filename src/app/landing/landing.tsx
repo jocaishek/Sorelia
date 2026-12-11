@@ -338,6 +338,21 @@ function Fees({ fees }: { fees: FeeChecks }) {
 
 /* ------------------------------------------------------------------- end */
 
+/** The mark in ink, for standing on the sun, where the yellow one vanishes. */
+function InkMark() {
+  return (
+    <svg width={28} height={28} viewBox="0 0 64 64" aria-hidden>
+      <defs>
+        <mask id="ink-mark">
+          <rect width="64" height="64" fill="#fff" />
+          <rect y="41" width="64" height="5" fill="#000" />
+        </mask>
+      </defs>
+      <circle cx="32" cy="32" r="26" fill="currentColor" mask="url(#ink-mark)" />
+    </svg>
+  );
+}
+
 function End({ tryIt }: { tryIt: () => void }) {
   return (
     <section className={s.end}>
@@ -355,11 +370,31 @@ function End({ tryIt }: { tryIt: () => void }) {
       </div>
       <div className={s.endSun} aria-hidden />
       <footer className={s.foot}>
-        {/* The sun under it is the mark here. */}
-        <span className={s.footMark}>sorelia</span>
-        <span className={s.footNote}>
-          The example wallet, rates and credits are sample data. Check each card&rsquo;s terms.
-        </span>
+        <div className={s.footTop}>
+          <div className={s.footBrand}>
+            <Link href="/landing" className={s.footLogo} aria-label="Sorelia">
+              <InkMark />
+              <span>sorelia</span>
+            </Link>
+            <p>The card that pays most, wherever you pay</p>
+          </div>
+          <nav className={s.footCol} aria-label="Product">
+            <span>Product</span>
+            <a href="#how">How it works</a>
+            <a href="#rules">Store rules</a>
+            <a href="#fees">Fees</a>
+            <Link href="/welcome">Get started</Link>
+          </nav>
+          <nav className={s.footCol} aria-label="Legal">
+            <span>Legal</span>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+          </nav>
+        </div>
+        <div className={s.footBase}>
+          <span>The example wallet, rates and credits are sample data. Check each card&rsquo;s terms.</span>
+          <span>© 2026 Sorelia</span>
+        </div>
       </footer>
     </section>
   );
