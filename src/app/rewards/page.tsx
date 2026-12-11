@@ -65,6 +65,11 @@ function Rewards() {
             label: "My card rewards are worth",
             value: money0(total),
             detail: `${count(PROGRAMS.reduce((n, p) => n + (p.unit === "pts" ? p.balance : 0), 0))} points and ${money0(PROGRAMS.reduce((n, p) => n + (p.unit === "$" ? p.balance : 0), 0))} cash back, at ${MODE_LABEL[mode].toLowerCase()} value`,
+            rows: [
+              { label: "Points", value: count(PROGRAMS.reduce((n, p) => n + (p.unit === "pts" ? p.balance : 0), 0)) },
+              { label: "Cash back", value: money0(PROGRAMS.reduce((n, p) => n + (p.unit === "$" ? p.balance : 0), 0)) },
+              { label: "Valued as", value: MODE_LABEL[mode], sun: true },
+            ],
             text: `My card rewards are worth ${money0(total)} right now, valued at ${MODE_LABEL[mode].toLowerCase()} rates.`,
             file: "sorelia-rewards",
           }}
