@@ -330,6 +330,10 @@ function PayHere() {
   );
   const usual = place ? [] : usualOf(kind);
 
+  // Choices about what you're buying, or a note about the place, get a row
+  // of their own between the answer and the ranking.
+  const extra = ways.length > 0 || !!here?.note;
+
   const choose = (name: string) => {
     setPlace(name);
     setWay(null);
@@ -338,10 +342,12 @@ function PayHere() {
 
   return (
     <Tile dark span={12} label="Pick your card" bodyClassName="gap-0">
-      <div className="grid gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-x-10 md:gap-y-8 lg:gap-x-14">
+      <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_300px] md:gap-x-8 md:gap-y-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-x-10">
         {/* Wider screens: search and kinds across the top; then the answer
-            with the card beside it, centred on each other; then the ranking
-            across the full width. Phones: one column in reading order. */}
+            and its two figures beside the card, the card sized to their
+            height so the two sides share a top and a bottom edge; then the
+            ranking across the full width. Phones: one column in reading
+            order. */}
         <div className="contents">
           <div className="order-1 flex min-w-0 flex-col gap-5 md:order-none md:col-span-2 md:row-start-1">
             <div className="relative">
@@ -463,104 +469,116 @@ function PayHere() {
 
           <div
             key={best.id + kind + (place ?? "") + (way ?? "")}
-            className="order-2 w-full [animation:rise_280ms_var(--ease-out)] md:order-none md:col-start-1 md:row-start-2 md:self-center"
+            className="order-2 flex w-full flex-col gap-4 [animation:rise_280ms_var(--ease-out)] md:order-none md:col-start-1 md:row-start-2 md:self-stretch"
             aria-live="polite"
             aria-atomic="true"
           >
-            <p className="flex items-center gap-2 text-[14px] text-day-2">
-              {place && <Logo name={place} cat={cat} size={22} />}
-              {place
-                ? `At ${place}${noCard || losing ? "" : ", use"}`
-                : `${kindInfo.phrase}, use`}
-            </p>
-            {noCard ? (
-              <p className="mt-1 text-[28px] font-semibold leading-tight tracking-[-0.02em] text-day">
-                No card works here
+            <div>
+              <p className="flex items-center gap-2 text-[14px] text-day-2">
+                {place && <Logo name={place} cat={cat} size={22} />}
+                {place
+                  ? `At ${place}${noCard || losing ? "" : ", use"}`
+                  : `${kindInfo.phrase}, use`}
               </p>
-            ) : losing ? (
-              <>
-                <p className="mt-1 text-[28px] font-semibold leading-tight tracking-[-0.02em] text-day">
-                  Pay from your bank
-                </p>
-                <p className="mt-2 text-[14px] text-day-2">
-                  {best.short} earns{" "}
-                  <span className="tabular-nums">{pct(rate)}</span>, but the fee
-                  is{" "}
-                  <span className="tabular-nums text-miss-on-dark">
-                    {pct(fee)}
-                  </span>
-                  . You&apos;d lose about {money(fee - rate)} per $100
-                </p>
-              </>
-            ) : (
-              <>
-                <p className="mt-1 text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-day md:text-[40px] lg:text-[48px]">
-                  {best.short}
-                </p>
-                <p className="mt-2 text-[14px] text-day-2">
-                  <span className="tabular-nums text-sol">
-                    {pct(rate)} back
-                  </span>
-                  {fee > 0 && (
-                    <span className="tabular-nums text-miss-on-dark">
-                      {" "}
-                      − {pct(fee)} fee
-                    </span>
-                  )}
-                  {runnerUp && runnerUp.rate < rate - 0.005
-                    ? ` · ${money(rate - runnerUp.rate)} more per $100 than ${runnerUp.card.short}`
-                    : runnerUp && runnerUp.rate > rate + 0.005
-                      ? ` · wins here more often than ${runnerUp.card.short}`
-                      : runnerUp
-                        ? ` · tied with ${runnerUp.card.short}`
-                        : ""}
-                </p>
-              </>
-            )}
-            {ways.length > 0 && (
-              <div className="mt-4">
-                <p className="text-[13px] text-day-3">
-                  What are you paying for?
-                </p>
-                <div
-                  className="mt-2 flex flex-wrap gap-1.5"
-                  role="radiogroup"
-                  aria-label="What are you paying for"
-                >
-                  {ways.map((w) => (
-                    <button
-                      key={w.label}
-                      type="button"
-                      role="radio"
-                      aria-checked={way === w.label}
-                      onClick={() => setWay(way === w.label ? null : w.label)}
-                      className={cx(
-                        "press h-11 rounded-full px-3.5 text-[14px] font-medium transition-colors lg:h-8 lg:px-3 lg:text-[13px]",
-                        way === w.label
-                          ? "bg-day text-ink"
-                          : "bg-frame-2 text-day-2 hover:text-day",
-                      )}
-                    >
-                      {w.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-            {here?.note && (
-              <p className="mt-3 rounded-[12px] bg-frame-2 px-3.5 py-2.5 text-[13px] leading-5 text-day-2">
-                {here.note}
+              <p className="mt-1 text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-day md:text-[36px] lg:text-[44px]">
+                {noCard
+                  ? "No card works here"
+                  : losing
+                    ? "Pay from your bank"
+                    : best.short}
               </p>
+            </div>
+            {/* Two figures under the answer, like the balance and due-date
+                tiles under a card in a wallet app. */}
+            {!noCard && (
+              <dl className="grid flex-1 grid-cols-2 gap-2">
+                {losing ? (
+                  <>
+                    <Stat label={`${best.short} earns`} value={pct(rate)} />
+                    <Stat
+                      label="But the fee is"
+                      value={pct(fee)}
+                      tone="miss"
+                      sub={`You'd lose ${money(fee - rate)} per $100`}
+                    />
+                  </>
+                ) : (
+                  <>
+                    <Stat
+                      label="Back here"
+                      value={pct(rate - fee)}
+                      tone="sun"
+                      sub={
+                        fee > 0
+                          ? `${pct(rate)} minus a ${pct(fee)} fee`
+                          : `${money(rate)} per $100`
+                      }
+                    />
+                    <Stat
+                      label="Next best"
+                      value={runnerUp ? runnerUp.card.short : "None"}
+                      sub={
+                        !runnerUp
+                          ? "The only card that works here"
+                          : runnerUp.rate < rate - 0.005
+                            ? `${pct(runnerUp.rate)}, ${money(rate - runnerUp.rate)} less per $100`
+                            : runnerUp.rate > rate + 0.005
+                              ? `${pct(runnerUp.rate)}, but wins less often`
+                              : `${pct(runnerUp.rate)}, a tie`
+                      }
+                    />
+                  </>
+                )}
+              </dl>
             )}
           </div>
+          {extra && (
+            <div className="order-3 flex flex-col gap-3 md:order-none md:col-span-2 md:row-start-3">
+              {ways.length > 0 && (
+                <div>
+                  <p className="text-[13px] text-day-3">
+                    What are you paying for?
+                  </p>
+                  <div
+                    className="mt-2 flex flex-wrap gap-1.5"
+                    role="radiogroup"
+                    aria-label="What are you paying for"
+                  >
+                    {ways.map((w) => (
+                      <button
+                        key={w.label}
+                        type="button"
+                        role="radio"
+                        aria-checked={way === w.label}
+                        onClick={() => setWay(way === w.label ? null : w.label)}
+                        className={cx(
+                          "press h-11 rounded-full px-3.5 text-[14px] font-medium transition-colors lg:h-8 lg:px-3 lg:text-[13px]",
+                          way === w.label
+                            ? "bg-day text-ink"
+                            : "bg-frame-2 text-day-2 hover:text-day",
+                        )}
+                      >
+                        {w.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {here?.note && (
+                <p className="rounded-[12px] bg-frame-2 px-3.5 py-2.5 text-[13px] leading-5 text-day-2">
+                  {here.note}
+                </p>
+              )}
+            </div>
+          )}
         </div>
         <div className="contents">
-          <div className="order-3 flex items-center justify-center md:order-none md:col-start-2 md:row-start-2 md:self-center md:justify-end">
+          <div className="order-4 flex items-center justify-center md:order-none md:col-start-2 md:row-start-2 md:self-center">
             {/* Just the card to use, on its own. The ranked list under it
                 shows the rest of the wallet. A blurred copy underneath stands in for the light the
                 card throws on the table. */}
             <div
-              className="relative w-full max-w-[300px] py-6 sm:max-w-[340px] sm:py-10 md:max-w-[400px] md:py-0"
+              className="relative w-full max-w-[300px] py-6 sm:max-w-[340px] sm:py-10 md:max-w-none md:py-0"
               aria-hidden
             >
               <div
@@ -582,13 +600,16 @@ function PayHere() {
           </div>
 
           <ol
-            className="order-4 flex flex-col md:order-none md:col-span-2 md:row-start-3"
+            className={cx(
+              "order-5 flex flex-col md:order-none md:col-span-2",
+              extra ? "md:row-start-4" : "md:row-start-3",
+            )}
             aria-label={`Your cards ranked for ${place ?? kindInfo.label.toLowerCase()}${fee ? ", after the fee" : ""}`}
           >
             {ranked.map((r, i) => (
               <li
                 key={r.card.id}
-                className="grid grid-cols-[minmax(0,1fr)_5rem_3rem] items-center gap-3 border-t border-frame-3 py-2 md:grid-cols-[minmax(0,1fr)_minmax(0,16rem)_4rem] md:gap-6"
+                className="grid grid-cols-[minmax(0,1fr)_5rem_3rem] items-center gap-3 border-t border-frame-3 py-2 md:grid-cols-[13rem_minmax(0,1fr)_3.5rem] md:gap-6"
               >
                 <span
                   className={cx(
@@ -642,7 +663,12 @@ function PayHere() {
           </ol>
         </div>
         {/* On a phone there's no sidebar, so your usual places sit here. */}
-        <div className="order-5 md:order-none md:col-span-2 md:row-start-4 lg:hidden">
+        <div
+          className={cx(
+            "order-6 md:order-none md:col-span-2 lg:hidden",
+            extra ? "md:row-start-5" : "md:row-start-4",
+          )}
+        >
           <p className="mb-2 text-[13px] text-day-3">Your usual places</p>
           <ul className="grid grid-cols-4 gap-1">
             {USUAL.slice(0, 8).map((name) => {
@@ -676,6 +702,40 @@ function PayHere() {
         </div>
       </div>
     </Tile>
+  );
+}
+
+/** One figure in a small tile: a label, the value, a line about it. */
+function Stat({
+  label,
+  value,
+  sub,
+  tone,
+}: {
+  label: string;
+  value: string;
+  sub?: string;
+  tone?: "sun" | "miss";
+}) {
+  return (
+    <div className="flex flex-col rounded-[14px] bg-frame-2 p-3.5 lg:p-4">
+      <dt className="truncate text-[12px] text-day-3">{label}</dt>
+      <dd
+        className={cx(
+          "mt-1 truncate text-[20px] font-medium tracking-[-0.02em] tabular-nums lg:text-[22px]",
+          tone === "sun"
+            ? "text-sol"
+            : tone === "miss"
+              ? "text-miss-on-dark"
+              : "text-day",
+        )}
+      >
+        {value}
+      </dd>
+      {sub && (
+        <dd className="mt-auto pt-1 text-[12px] leading-4 text-day-2">{sub}</dd>
+      )}
+    </div>
   );
 }
 
