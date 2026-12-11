@@ -82,7 +82,7 @@ export function Tile({
       )}
     >
       {(title || action) && (
-        <div className="mb-5 flex min-h-8 flex-wrap items-start justify-between gap-x-4 gap-y-2">
+        <div className="mb-4 flex min-h-8 flex-wrap items-center justify-between gap-x-4 gap-y-2">
           {title && <h2 className={cx("text-[16px] font-medium leading-6", dark ? "text-day" : "text-ink")}>{title}</h2>}
           {action}
         </div>
@@ -147,7 +147,7 @@ export function More({ href, children, dark = false }: { href: string; children:
     <a
       href={href}
       className={cx(
-        "press inline-flex h-11 items-center gap-1 rounded-full px-3 text-[14px] font-medium lg:h-8 lg:text-[13px]",
+        "press -mx-3 -my-2 inline-flex h-11 items-center gap-1 rounded-full px-3 text-[14px] font-medium lg:-my-1 lg:h-8 lg:text-[13px]",
         dark ? "text-day-2 hover:bg-frame-2 hover:text-day" : "text-ink-2 hover:bg-sunk hover:text-ink",
       )}
     >

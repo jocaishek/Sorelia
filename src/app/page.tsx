@@ -82,8 +82,8 @@ const KIND_TILE: Record<string, { icon: Icon; short: string }> = {
   transit: { icon: Train, short: "Transit" },
   travel: { icon: AirplaneTilt, short: "Travel" },
 };
-/** Phones show this many tiles, then More. Two rows of four. */
-const PHONE_TILES = 7;
+/** Kind tiles shown before More: two rows of four on phones, one row of eight wider. */
+const FIRST_TILES = 7;
 
 function HomePage() {
   return (
@@ -245,7 +245,9 @@ function Fixes({ month }: { month: MonthSummary }) {
         ))}
         {smaller >= 0.005 && (
           <li className="flex items-center justify-between gap-4 px-3 text-[13px] text-ink-2">
-            <span>{all.length - 3} smaller {all.length - 3 === 1 ? "one" : "ones"}</span>
+            <span>
+              {all.length - 3} smaller {all.length - 3 === 1 ? "one" : "ones"}
+            </span>
             <span className="font-medium text-miss">{money(smaller)}</span>
           </li>
         )}
@@ -276,6 +278,14 @@ function PayHere() {
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("supermarket");
   const [allKinds, setAllKinds] = useState(false);
+  const shownKinds = (() => {
+    if (allKinds) return KIND_CHIPS;
+    const first = KIND_CHIPS.slice(0, FIRST_TILES);
+    const picked = KIND_CHIPS.find((k) => k.key === kind);
+    return picked && !first.includes(picked)
+      ? [...first.slice(0, -1), picked]
+      : first;
+  })();
   const [place, setPlace] = useState<string | null>(null);
   // "What are you paying for?", for stores where the answer changes the card.
   const [way, setWay] = useState<string | null>(null);
@@ -328,302 +338,313 @@ function PayHere() {
 
   return (
     <Tile dark span={12} label="Pick your card" bodyClassName="gap-0">
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:grid-rows-[auto_auto_1fr] lg:gap-x-14 lg:gap-y-8">
-        <div className="order-1 flex min-w-0 flex-col gap-5 lg:order-none lg:col-start-1 lg:row-start-1">
-          <div className="relative">
-            <label className="flex h-14 items-center gap-3 rounded-[16px] bg-frame-2 px-4 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06)] focus-within:shadow-[inset_0_0_0_1.5px_var(--color-day)]">
-              <MagnifyingGlass size={20} aria-hidden className="text-day-3" />
-              <span className="sr-only">Search a store</span>
-              <input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={`Search ${PLACES.length} stores`}
-                className="h-full min-w-0 flex-1 bg-transparent text-[17px] text-day outline-none placeholder:text-day-3"
-              />
-              {query && (
-                <button
-                  type="button"
-                  aria-label="Clear"
-                  onClick={() => setQuery("")}
-                  className="press -mr-2 inline-flex size-11 items-center justify-center rounded-full text-day-3 hover:text-day"
-                >
-                  <X size={16} aria-hidden />
-                </button>
+      <div className="grid gap-6 md:grid-cols-2 md:items-center md:gap-x-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-stretch lg:gap-x-14">
+        {/* Two columns on wide screens: what you ask on the left (search,
+            kinds, the answer), what it means on the right (the card, then
+            the ranking). Narrower, the wrappers dissolve and the pieces
+            fall into one column in reading order. */}
+        <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:justify-between lg:gap-10">
+          <div className="order-1 flex min-w-0 flex-col gap-5 md:order-none md:col-span-2">
+            <div className="relative">
+              <label className="flex h-14 items-center gap-3 rounded-[16px] bg-frame-2 px-4 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06)] focus-within:shadow-[inset_0_0_0_1.5px_var(--color-day)]">
+                <MagnifyingGlass size={20} aria-hidden className="text-day-3" />
+                <span className="sr-only">Search a store</span>
+                <input
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={`Search ${PLACES.length} stores`}
+                  className="h-full min-w-0 flex-1 bg-transparent text-[17px] text-day outline-none placeholder:text-day-3"
+                />
+                {query && (
+                  <button
+                    type="button"
+                    aria-label="Clear"
+                    onClick={() => setQuery("")}
+                    className="press -mr-2 inline-flex size-11 items-center justify-center rounded-full text-day-3 hover:text-day"
+                  >
+                    <X size={16} aria-hidden />
+                  </button>
+                )}
+              </label>
+              {matches.length > 0 && (
+                <ul className="absolute inset-x-0 top-[calc(100%+6px)] z-30 origin-top overflow-hidden rounded-[14px] bg-tile p-1 shadow-[var(--shadow-lift)] [animation:pop_160ms_var(--ease-out)]">
+                  {matches.map((m) => (
+                    <li key={m.name}>
+                      <button
+                        type="button"
+                        onClick={() => choose(m.name)}
+                        className="flex w-full items-center gap-3 rounded-[10px] px-2 py-2 text-left hover:bg-sunk"
+                      >
+                        <Logo name={m.name} cat={m.cat} size={28} />
+                        <span className="flex-1 text-[14px] text-ink">
+                          {m.name}
+                        </span>
+                        <span className="text-[12px] text-ink-3">
+                          {CAT_LABEL[m.cat]}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
               )}
-            </label>
-            {matches.length > 0 && (
-              <ul className="absolute inset-x-0 top-[calc(100%+6px)] z-30 origin-top overflow-hidden rounded-[14px] bg-tile p-1 shadow-[var(--shadow-lift)] [animation:pop_160ms_var(--ease-out)]">
-                {matches.map((m) => (
-                  <li key={m.name}>
-                    <button
-                      type="button"
-                      onClick={() => choose(m.name)}
-                      className="flex w-full items-center gap-3 rounded-[10px] px-2 py-2 text-left hover:bg-sunk"
-                    >
-                      <Logo name={m.name} cat={m.cat} size={28} />
-                      <span className="flex-1 text-[14px] text-ink">
-                        {m.name}
-                      </span>
-                      <span className="text-[12px] text-ink-3">
-                        {CAT_LABEL[m.cat]}
-                      </span>
-                    </button>
-                  </li>
+            </div>
+
+            {/* Kinds of place as even tiles, icon over word: two rows of four on
+                phones, one row of eight on wider screens, with More for the
+                rest. A picked kind from the hidden ones takes the last spot, so
+                the answer always has its tile showing. */}
+            <div
+              className="grid grid-cols-4 gap-2 md:grid-cols-8"
+              role="radiogroup"
+              aria-label="Kind of place"
+            >
+              {shownKinds.map((k) => {
+                const t = KIND_TILE[k.key];
+                const on = k.key === kind && !place;
+                return (
+                  <button
+                    key={k.key}
+                    type="button"
+                    role="radio"
+                    aria-checked={on}
+                    aria-label={k.label}
+                    onClick={() => {
+                      setKind(k.key);
+                      setPlace(null);
+                    }}
+                    className={cx(
+                      "press flex h-[68px] flex-col items-center justify-center gap-1.5 rounded-[14px] text-[12px] font-medium transition-colors md:h-16",
+                      on
+                        ? "bg-day text-ink"
+                        : "bg-frame-2 text-day-2 hover:bg-frame-3 hover:text-day",
+                    )}
+                  >
+                    <t.icon
+                      size={22}
+                      weight={on ? "fill" : "regular"}
+                      aria-hidden
+                    />
+                    {t.short}
+                  </button>
+                );
+              })}
+              <button
+                type="button"
+                onClick={() => setAllKinds(!allKinds)}
+                aria-expanded={allKinds}
+                className="press flex h-[68px] flex-col items-center justify-center gap-1.5 rounded-[14px] text-[12px] font-medium text-day-2 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1)] hover:text-day md:h-16"
+              >
+                {allKinds ? (
+                  <CaretUp size={22} aria-hidden />
+                ) : (
+                  <DotsThree size={22} weight="bold" aria-hidden />
+                )}
+                {allKinds ? "Less" : "More"}
+              </button>
+            </div>
+            {/* A kind of place often means one of your usual stores; one tap
+                gets the exact answer for it. */}
+            {usual.length > 0 && (
+              <p className="-mt-1 flex flex-wrap items-center gap-x-1 text-[13px] text-day-3">
+                <span className="mr-1 shrink-0">Usually</span>
+                {usual.map((u) => (
+                  <button
+                    key={u.name}
+                    type="button"
+                    onClick={() => choose(u.name)}
+                    className="press inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full pl-1 pr-3 text-day-2 hover:bg-frame-2 hover:text-day lg:h-8"
+                  >
+                    <Logo name={u.name} cat={u.cat} size={22} />
+                    {u.name.replace(" Market", "")}
+                  </button>
                 ))}
-              </ul>
+              </p>
             )}
           </div>
 
-          {/* Phones: a grid of kinds, icon over word, two rows with More for
-              the rest. Wider screens: every kind as a chip, wrapped. */}
-          <div className="grid grid-cols-4 gap-2 md:hidden" role="radiogroup" aria-label="Kind of place">
-            {KIND_CHIPS.filter((_, i) => allKinds || i < PHONE_TILES).map((k) => {
-              const t = KIND_TILE[k.key];
-              const on = k.key === kind && !place;
-              return (
-                <button
-                  key={k.key}
-                  type="button"
-                  role="radio"
-                  aria-checked={on}
-                  aria-label={k.label}
-                  onClick={() => {
-                    setKind(k.key);
-                    setPlace(null);
-                  }}
-                  className={cx(
-                    "press flex h-[68px] flex-col items-center justify-center gap-1.5 rounded-[14px] text-[12px] font-medium transition-colors",
-                    on ? "bg-day text-ink" : "bg-frame-2 text-day-2",
-                  )}
-                >
-                  <t.icon size={22} weight={on ? "fill" : "regular"} aria-hidden />
-                  {t.short}
-                </button>
-              );
-            })}
-            <button
-              type="button"
-              onClick={() => setAllKinds(!allKinds)}
-              aria-expanded={allKinds}
-              className="press flex h-[68px] flex-col items-center justify-center gap-1.5 rounded-[14px] text-[12px] font-medium text-day-2 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1)]"
-            >
-              {allKinds ? <CaretUp size={22} aria-hidden /> : <DotsThree size={22} weight="bold" aria-hidden />}
-              {allKinds ? "Less" : "More"}
-            </button>
-          </div>
-          <div className="hidden flex-wrap gap-1.5 md:flex" role="radiogroup" aria-label="Kind of place">
-            {KIND_CHIPS.map((k) => (
-              <button
-                key={k.key}
-                type="button"
-                role="radio"
-                aria-checked={k.key === kind && !place}
-                onClick={() => {
-                  setKind(k.key);
-                  setPlace(null);
-                }}
-                className={cx(
-                  "press h-9 rounded-full px-3.5 text-[14px] font-medium transition-colors lg:h-8 lg:px-3 lg:text-[13px]",
-                  k.key === kind && !place
-                    ? "bg-day text-ink"
-                    : "bg-frame-2 text-day-2 hover:text-day",
-                )}
-              >
-                {k.label}
-              </button>
-            ))}
-          </div>
-
-          {/* A kind of place often means one of your usual stores; one tap
-              gets the exact answer for it. */}
-          {usual.length > 0 && (
-            <p className="-mt-1 flex flex-wrap items-center gap-x-1 text-[13px] text-day-3">
-              <span className="mr-1 shrink-0">Usually</span>
-              {usual.map((u) => (
-                <button
-                  key={u.name}
-                  type="button"
-                  onClick={() => choose(u.name)}
-                  className="press inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full pl-1 pr-3 text-day-2 hover:bg-frame-2 hover:text-day lg:h-8"
-                >
-                  <Logo name={u.name} cat={u.cat} size={22} />
-                  {u.name}
-                </button>
-              ))}
+          <div
+            key={best.id + kind + (place ?? "") + (way ?? "")}
+            className="order-2 w-full [animation:rise_280ms_var(--ease-out)] md:order-none md:col-start-1 md:row-start-2"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <p className="flex items-center gap-2 text-[14px] text-day-2">
+              {place && <Logo name={place} cat={cat} size={22} />}
+              {place
+                ? `At ${place}${noCard || losing ? "" : ", use"}`
+                : `${kindInfo.phrase}, use`}
             </p>
-          )}
-        </div>
-
-        <div className="order-3 flex items-center justify-center lg:order-none lg:col-start-2 lg:row-span-3 lg:row-start-1">
-          {/* Just the card to use, on its own. The ranked list below
-              already shows the rest of the wallet, so the picture doesn't
-              need to. A blurred copy underneath stands in for the light the
-              card throws on the table. */}
-          <div className="relative w-full max-w-[300px] py-6 sm:max-w-[340px] sm:py-10 lg:max-w-[360px]" aria-hidden>
-            <div
-              key={best.id}
-              className={cx(
-                "relative [animation:rise_360ms_var(--ease-out)] transition-[filter] duration-300",
-                (noCard || losing) && "brightness-[0.55] saturate-[0.4]",
-              )}
-            >
-              <CardArt
-                card={best}
-                priority
-                className="absolute inset-0 translate-y-[9%] scale-[0.86] opacity-45 blur-2xl shadow-none"
-              />
-              <CardArt card={best} priority className="relative" />
-              <span className="pointer-events-none absolute inset-0 rounded-[6%/9.5%] shadow-[inset_0_1px_0_rgb(255_255_255/0.25),inset_0_0_0_1px_rgb(255_255_255/0.07)]" />
-            </div>
-          </div>
-        </div>
-
-        <div
-          key={best.id + kind + (place ?? "") + (way ?? "")}
-          className="order-2 w-full [animation:rise_280ms_var(--ease-out)] lg:order-none lg:col-start-1 lg:row-start-2"
-          aria-live="polite"
-          aria-atomic="true"
-        >
-          <p className="flex items-center gap-2 text-[14px] text-day-2">
-            {place && <Logo name={place} cat={cat} size={22} />}
-            {place
-              ? `At ${place}${noCard || losing ? "" : ", use"}`
-              : `${kindInfo.phrase}, use`}
-          </p>
-          {noCard ? (
-            <p className="mt-1 text-[28px] font-semibold leading-tight tracking-[-0.02em] text-day">
-              No card works here
-            </p>
-          ) : losing ? (
-            <>
+            {noCard ? (
               <p className="mt-1 text-[28px] font-semibold leading-tight tracking-[-0.02em] text-day">
-                Pay from your bank
+                No card works here
               </p>
-              <p className="mt-2 text-[14px] text-day-2">
-                {best.short} earns{" "}
-                <span className="tabular-nums">{pct(rate)}</span>, but the fee is{" "}
-                <span className="tabular-nums text-miss-on-dark">{pct(fee)}</span>.
-                You&apos;d lose about {money(fee - rate)} per $100
-              </p>
-            </>
-          ) : (
-            <>
-              <p className="mt-1 text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-day">
-                {best.short}
-              </p>
-              <p className="mt-2 text-[14px] text-day-2">
-                <span className="tabular-nums text-sol">{pct(rate)} back</span>
-                {fee > 0 && (
+            ) : losing ? (
+              <>
+                <p className="mt-1 text-[28px] font-semibold leading-tight tracking-[-0.02em] text-day">
+                  Pay from your bank
+                </p>
+                <p className="mt-2 text-[14px] text-day-2">
+                  {best.short} earns{" "}
+                  <span className="tabular-nums">{pct(rate)}</span>, but the fee
+                  is{" "}
                   <span className="tabular-nums text-miss-on-dark">
-                    {" "}
-                    − {pct(fee)} fee
+                    {pct(fee)}
                   </span>
-                )}
-                {runnerUp && runnerUp.rate < rate - 0.005
-                  ? ` · ${money(rate - runnerUp.rate)} more per $100 than ${runnerUp.card.short}`
-                  : runnerUp && runnerUp.rate > rate + 0.005
-                    ? ` · wins here more often than ${runnerUp.card.short}`
-                    : runnerUp
-                      ? ` · tied with ${runnerUp.card.short}`
-                      : ""}
+                  . You&apos;d lose about {money(fee - rate)} per $100
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="mt-1 text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-day">
+                  {best.short}
+                </p>
+                <p className="mt-2 text-[14px] text-day-2">
+                  <span className="tabular-nums text-sol">
+                    {pct(rate)} back
+                  </span>
+                  {fee > 0 && (
+                    <span className="tabular-nums text-miss-on-dark">
+                      {" "}
+                      − {pct(fee)} fee
+                    </span>
+                  )}
+                  {runnerUp && runnerUp.rate < rate - 0.005
+                    ? ` · ${money(rate - runnerUp.rate)} more per $100 than ${runnerUp.card.short}`
+                    : runnerUp && runnerUp.rate > rate + 0.005
+                      ? ` · wins here more often than ${runnerUp.card.short}`
+                      : runnerUp
+                        ? ` · tied with ${runnerUp.card.short}`
+                        : ""}
+                </p>
+              </>
+            )}
+            {ways.length > 0 && (
+              <div className="mt-4">
+                <p className="text-[13px] text-day-3">
+                  What are you paying for?
+                </p>
+                <div
+                  className="mt-2 flex flex-wrap gap-1.5"
+                  role="radiogroup"
+                  aria-label="What are you paying for"
+                >
+                  {ways.map((w) => (
+                    <button
+                      key={w.label}
+                      type="button"
+                      role="radio"
+                      aria-checked={way === w.label}
+                      onClick={() => setWay(way === w.label ? null : w.label)}
+                      className={cx(
+                        "press h-11 rounded-full px-3.5 text-[14px] font-medium transition-colors lg:h-8 lg:px-3 lg:text-[13px]",
+                        way === w.label
+                          ? "bg-day text-ink"
+                          : "bg-frame-2 text-day-2 hover:text-day",
+                      )}
+                    >
+                      {w.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            {here?.note && (
+              <p className="mt-3 rounded-[12px] bg-frame-2 px-3.5 py-2.5 text-[13px] leading-5 text-day-2">
+                {here.note}
               </p>
-            </>
-          )}
-          {ways.length > 0 && (
-            <div className="mt-4">
-              <p className="text-[13px] text-day-3">What are you paying for?</p>
+            )}
+          </div>
+        </div>
+        <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6">
+          <div className="order-3 flex items-center justify-center md:order-none md:col-start-2 md:row-start-2 md:justify-end lg:justify-start">
+            {/* Just the card to use, on its own. The ranked list under it
+                shows the rest of the wallet (on wide screens both sit in the
+                right column, beside the search and the answer). A blurred copy underneath stands in for the light the
+                card throws on the table. */}
+            <div
+              className="relative w-full max-w-[300px] py-6 sm:max-w-[340px] sm:py-10 md:py-2 lg:max-w-[400px] lg:py-0"
+              aria-hidden
+            >
               <div
-                className="mt-2 flex flex-wrap gap-1.5"
-                role="radiogroup"
-                aria-label="What are you paying for"
+                key={best.id}
+                className={cx(
+                  "relative [animation:rise_360ms_var(--ease-out)] transition-[filter] duration-300",
+                  (noCard || losing) && "brightness-[0.55] saturate-[0.4]",
+                )}
               >
-                {ways.map((w) => (
-                  <button
-                    key={w.label}
-                    type="button"
-                    role="radio"
-                    aria-checked={way === w.label}
-                    onClick={() => setWay(way === w.label ? null : w.label)}
-                    className={cx(
-                      "press h-11 rounded-full px-3.5 text-[14px] font-medium transition-colors lg:h-8 lg:px-3 lg:text-[13px]",
-                      way === w.label
-                        ? "bg-day text-ink"
-                        : "bg-frame-2 text-day-2 hover:text-day",
-                    )}
-                  >
-                    {w.label}
-                  </button>
-                ))}
+                <CardArt
+                  card={best}
+                  priority
+                  className="absolute inset-0 translate-y-[9%] scale-[0.86] opacity-45 blur-2xl shadow-none"
+                />
+                <CardArt card={best} priority className="relative" />
+                <span className="pointer-events-none absolute inset-0 rounded-[6%/9.5%] shadow-[inset_0_1px_0_rgb(255_255_255/0.25),inset_0_0_0_1px_rgb(255_255_255/0.07)]" />
               </div>
             </div>
-          )}
-          {here?.note && (
-            <p className="mt-3 rounded-[12px] bg-frame-2 px-3.5 py-2.5 text-[13px] leading-5 text-day-2">
-              {here.note}
-            </p>
-          )}
-        </div>
-        <ol
-          className="order-4 flex flex-col lg:order-none lg:col-start-1 lg:row-start-3 lg:self-end"
-          aria-label={`Your cards ranked for ${place ?? kindInfo.label.toLowerCase()}${fee ? ", after the fee" : ""}`}
-        >
-          {ranked.map((r, i) => (
-            <li
-              key={r.card.id}
-              className="grid grid-cols-[minmax(0,1fr)_5rem_3rem] items-center gap-3 border-t border-frame-3 py-2"
-            >
-              <span
-                className={cx(
-                  "truncate text-[13px]",
-                  i === 0 && !noCard && !losing
-                    ? "font-medium text-day"
-                    : r.ok
-                      ? "text-day-2"
-                      : "text-day-3 line-through",
-                )}
-              >
-                {r.card.short}
-                {!r.ok && (
-                  <span className="sr-only"> is not accepted here</span>
-                )}
-              </span>
-              <span
-                className="h-1.5 overflow-hidden rounded-full bg-frame-3"
-                aria-hidden
+          </div>
+
+          <ol
+            className="order-4 flex flex-col md:order-none md:col-span-2 md:row-start-3 lg:max-w-[400px]"
+            aria-label={`Your cards ranked for ${place ?? kindInfo.label.toLowerCase()}${fee ? ", after the fee" : ""}`}
+          >
+            {ranked.map((r, i) => (
+              <li
+                key={r.card.id}
+                className="grid grid-cols-[minmax(0,1fr)_5rem_3rem] items-center gap-3 border-t border-frame-3 py-2"
               >
                 <span
                   className={cx(
-                    "block h-full rounded-full transition-[width] duration-500 ease-[var(--ease-out)]",
-                    i === 0 && !losing ? "bg-sol" : "bg-day-3",
+                    "truncate text-[13px]",
+                    i === 0 && !noCard && !losing
+                      ? "font-medium text-day"
+                      : r.ok
+                        ? "text-day-2"
+                        : "text-day-3 line-through",
                   )}
-                  style={{
-                    width: r.ok
-                      ? `${Math.min(100, (Math.max(0, r.net) / topNet) * 100)}%`
-                      : "0%",
-                  }}
-                />
-              </span>
-              <span
-                className={cx(
-                  "text-right tabular-nums text-[13px]",
-                  i === 0 && !noCard && !losing
-                    ? "text-sol"
-                    : r.ok && r.rate - fee < 0
-                      ? "text-miss-on-dark"
-                      : "text-day-2",
-                )}
-              >
-                {r.ok
-                  ? fee
-                    ? `${r.rate - fee < 0 ? "−" : ""}${pct(Math.abs(r.rate - fee))}`
-                    : pct(r.rate)
-                  : "No"}
-              </span>
-            </li>
-          ))}
-        </ol>
+                >
+                  {r.card.short}
+                  {!r.ok && (
+                    <span className="sr-only"> is not accepted here</span>
+                  )}
+                </span>
+                <span
+                  className="h-1.5 overflow-hidden rounded-full bg-frame-3"
+                  aria-hidden
+                >
+                  <span
+                    className={cx(
+                      "block h-full rounded-full transition-[width] duration-500 ease-[var(--ease-out)]",
+                      i === 0 && !losing ? "bg-sol" : "bg-day-3",
+                    )}
+                    style={{
+                      width: r.ok
+                        ? `${Math.min(100, (Math.max(0, r.net) / topNet) * 100)}%`
+                        : "0%",
+                    }}
+                  />
+                </span>
+                <span
+                  className={cx(
+                    "text-right tabular-nums text-[13px]",
+                    i === 0 && !noCard && !losing
+                      ? "text-sol"
+                      : r.ok && r.rate - fee < 0
+                        ? "text-miss-on-dark"
+                        : "text-day-2",
+                  )}
+                >
+                  {r.ok
+                    ? fee
+                      ? `${r.rate - fee < 0 ? "−" : ""}${pct(Math.abs(r.rate - fee))}`
+                      : pct(r.rate)
+                    : "No"}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
         {/* On a phone there's no sidebar, so your usual places sit here. */}
-        <div className="order-5 lg:hidden">
+        <div className="order-5 md:order-none md:col-span-2 lg:hidden">
           <p className="mb-2 text-[13px] text-day-3">Your usual places</p>
           <ul className="grid grid-cols-4 gap-1">
             {USUAL.slice(0, 8).map((name) => {

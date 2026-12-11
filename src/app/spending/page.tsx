@@ -219,7 +219,9 @@ function WhereItWent({ month }: { month: MonthSummary }) {
           : "Where it went"
       }
     >
-      <ul className="flex flex-col">
+      {/* Beside the purchases on wide screens, the rows spread to the
+          same height, so neither tile ends in an empty band. */}
+      <ul className="flex flex-1 flex-col justify-between">
         {rows.map((r) => (
           <li
             key={r.cat}
