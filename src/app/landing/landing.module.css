@@ -159,7 +159,7 @@
 }
 
 /* Once the canvas has painted the sun it takes over from the flat one, so
-   the stripes it cuts show the paper through. */
+   the sun can breathe in without the flat one showing around it. */
 .hero:has(.print[data-live]) .sun {
   visibility: hidden;
 }
