@@ -3,15 +3,17 @@
 import { useEffect, useRef } from "react";
 
 /**
- * The sun, printed, and alive. A canvas over the flat sun that adds what a
- * print run would: a halftone edge that spills past the rim as glow, and
- * inside, a 45-degree dot screen in deep amber that grows toward the band.
+ * The sun, printed, and turning. A canvas over the flat sun that adds what a
+ * print run would: a halftone edge that spills evenly past the rim as glow,
+ * and inside, a dot screen in deep amber that grows toward the band.
  *
- * It moves slowly, like light: swells run around the rim, and the dot
- * screen shimmers in bands that rise off the horizon, like heat. The dots
- * stay clear of the copy and the example wallet. It pauses off screen and
- * in a background tab, and holds still under reduced motion. Without
- * script the flat sun shows.
+ * It moves slowly. The sun breathes, its ring of glow growing and shrinking
+ * as one circle, and the dot screen inside turns about the sun's centre, so
+ * the sun reads as turning. Dot sizes are set by where a dot is, not which
+ * dot it is, so the shading stays put while the screen turns, and stays
+ * clear of the copy and the example wallet. It pauses off screen and in a
+ * background tab, and holds still under reduced motion. Without script the
+ * flat sun shows.
  *
  * The geometry mirrors .sun, .band and the copy in landing.module.css.
  */
@@ -19,6 +21,10 @@ const SOL = "#ffc02e";
 const AMBER = "rgba(206, 132, 0, 0.5)";
 /** Frames a second; the motion is slow, so 30 is plenty. */
 const FPS = 30;
+/** Seconds for the dot screen to turn once. */
+const TURN = 300;
+/** Seconds for one breath of the glow. */
+const BREATH = 7;
 
 type Zone = [x: number, y: number, rx: number, ry: number];
 
@@ -26,79 +32,52 @@ interface Plan {
   W: number;
   H: number;
   dpr: number;
+  phone: boolean;
   R: number;
-  /** Rim dots: x, y, distance past the rim, angle, how far the glow reaches there, 0 at the top to 1 at the sides. */
-  rim: Float32Array;
-  /** Rim dots inside the disc, always full size: x, y. */
-  solid: Float32Array;
-  /** Screen dots: x, y, full radius. */
-  screen: Float32Array;
+  cx: number;
+  cy: number;
+  band: number;
+  zones: Zone[];
+  /** Edge dots, on a fixed grid: x, y, distance past the rim (negative inside). */
+  edge: Float32Array;
   s: number;
+  glow: number;
 }
 
-/** Where every dot goes, worked out once per size. */
 function plan(W: number, H: number): Plan {
   const phone = W <= 900;
   const R = phone ? 450 : 820;
   const cx = W / 2;
   const cy = (phone ? 300 : 372) + R;
-  const band = phone ? 540 : 668;
-  const zones: Zone[] = phone
-    ? [[cx, 442, 190, 140], [cx, 680, 200, 40]]
-    : [[cx, 522, 340, 110], [cx, 806, 440, 40], [cx, 872, 300, 16]];
-
-  // The halftone edge: dots overlap into the disc so no seam shows, then
-  // shrink to nothing past the rim. The spill is short at the top, under
-  // the headline, and grows toward the sides where there is room for it.
   const s = phone ? 6 : 7;
-  const glow = phone ? 44 : 72;
+  // Even all the way round, and short enough at the top to stay off the
+  // headline even at the top of a breath.
+  const glow = phone ? 30 : 40;
   const lap = s * 3;
-  const rim: number[] = [];
-  const solid: number[] = [];
-  for (let y = Math.max(0, cy - R - glow * 1.4); y < H; y += s) {
+  const edge: number[] = [];
+  for (let y = Math.max(0, cy - R - glow * 1.3); y < H; y += s) {
     const off = Math.round(y / s) % 2 ? s / 2 : 0;
     for (let x = off; x < W + s; x += s) {
       const d = Math.hypot(x - cx, y - cy);
-      const side = Math.min(1, Math.abs(x - cx) / (R * 0.6));
-      const reach = glow * (0.35 + 0.65 * side);
-      if (d < R - lap || d > R + reach * (1 + 0.1 + 0.3 * side)) continue;
-      if (d <= R) solid.push(x, y);
-      else rim.push(x, y, d - R, Math.atan2(y - cy, x - cx), reach, side);
+      if (d < R - lap || d > R + glow * 1.3) continue;
+      edge.push(x, y, d - R);
     }
   }
-
-  // The dot screen inside, on a 45-degree grid.
-  const p = phone ? 6 : 7;
-  const top = cy - R + (phone ? 40 : 60);
-  const c45 = Math.SQRT1_2;
-  const screen: number[] = [];
-  for (let v = -W - H; v < W + H; v += p) {
-    for (let u = 0; u < W + H; u += p) {
-      const x = (u - v) * c45;
-      const y = (u + v) * c45;
-      if (x < -p || x > W + p || y < top || y > H + p) continue;
-      const d = Math.hypot(x - cx, y - cy);
-      if (d > R - 4) continue;
-      const t = Math.pow(Math.min(1, Math.max(0, (y - top) / (band - top))), 1.6);
-      let clear = 1;
-      for (const [zx, zy, zrx, zry] of zones) {
-        clear = Math.min(clear, Math.max(0, (Math.hypot((x - zx) / zrx, (y - zy) / zry) - 1) / 0.6));
-      }
-      const edge = Math.min(1, (R - d) / 40);
-      const r = p * 0.5 * t * clear * clear * (3 - 2 * clear) * edge;
-      if (r >= 0.35) screen.push(x, y, r);
-    }
-  }
-
   return {
     W,
     H,
     dpr: window.devicePixelRatio || 1,
+    phone,
     R,
-    rim: new Float32Array(rim),
-    solid: new Float32Array(solid),
-    screen: new Float32Array(screen),
+    cx,
+    cy,
+    band: phone ? 540 : 668,
+    zones: phone
+      ? [[cx, 442, 190, 140], [cx, 680, 200, 40]]
+      : [[cx, 522, 340, 110], [cx, 806, 440, 40], [cx, 872, 300, 16]],
+    edge: new Float32Array(edge),
     s,
+    glow,
   };
 }
 
@@ -107,41 +86,57 @@ function paint(g: CanvasRenderingContext2D, k: Plan, t: number, still: boolean) 
   g.setTransform(k.dpr, 0, 0, k.dpr, 0, 0);
   g.clearRect(0, 0, k.W, k.H);
   const TAU = Math.PI * 2;
+  const { R, cx, cy, W, H } = k;
 
-  const sun = new Path2D();
+  // The edge: full dots inside the rim, then shrinking to nothing as far
+  // out as the glow reaches in this breath.
+  const breath = still ? 1 : 1 + 0.25 * Math.sin((t / BREATH) * TAU);
+  const reach = k.glow * breath;
   const full = k.s * 0.72;
-  for (let i = 0; i < k.solid.length; i += 2) {
-    sun.moveTo(k.solid[i] + full, k.solid[i + 1]);
-    sun.arc(k.solid[i], k.solid[i + 1], full, 0, TAU);
-  }
-  for (let i = 0; i < k.rim.length; i += 6) {
-    const x = k.rim[i];
-    const y = k.rim[i + 1];
-    // Swells that run slowly around the rim, like a corona. Small at the
-    // top, a few pixels at most, to stay off the headline; full at the sides.
-    const amp = 0.1 + 0.3 * k.rim[i + 5];
-    const swell = still ? 1 : 1 + amp * Math.sin(k.rim[i + 3] * 10 - t * 0.9);
-    const reach = k.rim[i + 4] * swell;
-    const f = 1 - k.rim[i + 2] / reach;
-    if (f <= 0) continue;
-    const r = full * Math.sqrt(f * f * (3 - 2 * f));
-    if (r < 0.4) continue;
-    sun.moveTo(x + r, y);
-    sun.arc(x, y, r, 0, TAU);
+  const sun = new Path2D();
+  for (let i = 0; i < k.edge.length; i += 3) {
+    const past = k.edge[i + 2];
+    let r = full;
+    if (past > 0) {
+      const f = 1 - past / reach;
+      if (f <= 0) continue;
+      r = full * Math.sqrt(f * f * (3 - 2 * f));
+      if (r < 0.4) continue;
+    }
+    sun.moveTo(k.edge[i] + r, k.edge[i + 1]);
+    sun.arc(k.edge[i], k.edge[i + 1], r, 0, TAU);
   }
   g.fillStyle = SOL;
   g.fill(sun);
 
+  // The screen: a square grid of dots, set at 45 degrees and turning about
+  // the sun's centre. Only the part on the page is walked.
+  const p = k.phone ? 6 : 7;
+  const top = cy - R + (k.phone ? 40 : 60);
+  const angle = Math.PI / 4 + (still ? 0 : (t / TURN) * TAU);
+  const cos = Math.cos(angle);
+  const sin = Math.sin(angle);
+  const n = Math.ceil(R / p);
   const screen = new Path2D();
-  for (let i = 0; i < k.screen.length; i += 3) {
-    const x = k.screen[i];
-    const y = k.screen[i + 1];
-    // Bands of light rising off the horizon, a little slanted.
-    const heat = still ? 0.8 : 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(y / 34 + x / 160 + t * 1.3));
-    const r = k.screen[i + 2] * heat;
-    if (r < 0.35) continue;
-    screen.moveTo(x + r, y);
-    screen.arc(x, y, r, 0, TAU);
+  for (let i = -n; i <= n; i++) {
+    for (let j = -n; j <= n; j++) {
+      const a = i * p;
+      const b = j * p;
+      const x = cx + a * cos - b * sin;
+      const y = cy + a * sin + b * cos;
+      if (y < top || y > H + p || x < -p || x > W + p) continue;
+      const d = Math.hypot(x - cx, y - cy);
+      if (d > R - 4) continue;
+      const shade = Math.pow(Math.min(1, (y - top) / (k.band - top)), 1.6);
+      let clear = 1;
+      for (const [zx, zy, zrx, zry] of k.zones) {
+        clear = Math.min(clear, Math.max(0, (Math.hypot((x - zx) / zrx, (y - zy) / zry) - 1) / 0.6));
+      }
+      const r = p * 0.46 * shade * clear * clear * (3 - 2 * clear) * Math.min(1, (R - d) / 40);
+      if (r < 0.35) continue;
+      screen.moveTo(x + r, y);
+      screen.arc(x, y, r, 0, TAU);
+    }
   }
   g.fillStyle = AMBER;
   g.fill(screen);
@@ -162,25 +157,26 @@ export function SunPrint({ className }: { className?: string }) {
     let last = 0;
     let seen = true;
     const start = performance.now();
+    const now = () => (performance.now() - start) / 1000;
 
     const size = () => {
       k = plan(host.clientWidth, host.clientHeight);
       canvas.width = Math.round(k.W * k.dpr);
       canvas.height = Math.round(k.H * k.dpr);
-      paint(g, k, (performance.now() - start) / 1000, calm.matches);
+      paint(g, k, now(), calm.matches);
     };
 
-    const tick = (now: number) => {
+    const tick = (ms: number) => {
       frame = requestAnimationFrame(tick);
-      if (!k || now - last < 1000 / FPS) return;
-      last = now;
-      paint(g, k, (now - start) / 1000, false);
+      if (!k || ms - last < 1000 / FPS) return;
+      last = ms;
+      paint(g, k, now(), false);
     };
 
     const run = () => {
       cancelAnimationFrame(frame);
       if (seen && !document.hidden && !calm.matches) frame = requestAnimationFrame(tick);
-      else if (k) paint(g, k, (performance.now() - start) / 1000, calm.matches);
+      else if (k) paint(g, k, now(), calm.matches);
     };
 
     size();
