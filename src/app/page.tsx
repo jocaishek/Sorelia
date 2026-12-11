@@ -339,9 +339,9 @@ function PayHere() {
   return (
     <Tile dark span={12} label="Pick your card" bodyClassName="gap-0">
       <div className="grid gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-x-10 md:gap-y-8 lg:gap-x-14">
-        {/* Wider screens: search and kinds across the top; under them the
-            answer and the ranking on the left, the card centred beside
-            them. Phones: one column in reading order. */}
+        {/* Wider screens: search and kinds across the top; then the answer
+            with the card beside it, centred on each other; then the ranking
+            across the full width. Phones: one column in reading order. */}
         <div className="contents">
           <div className="order-1 flex min-w-0 flex-col gap-5 md:order-none md:col-span-2 md:row-start-1">
             <div className="relative">
@@ -463,7 +463,7 @@ function PayHere() {
 
           <div
             key={best.id + kind + (place ?? "") + (way ?? "")}
-            className="order-2 w-full [animation:rise_280ms_var(--ease-out)] md:order-none md:col-start-1 md:row-start-2 md:self-end"
+            className="order-2 w-full [animation:rise_280ms_var(--ease-out)] md:order-none md:col-start-1 md:row-start-2 md:self-center"
             aria-live="polite"
             aria-atomic="true"
           >
@@ -494,7 +494,7 @@ function PayHere() {
               </>
             ) : (
               <>
-                <p className="mt-1 text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-day">
+                <p className="mt-1 text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-day md:text-[40px] lg:text-[48px]">
                   {best.short}
                 </p>
                 <p className="mt-2 text-[14px] text-day-2">
@@ -555,7 +555,7 @@ function PayHere() {
           </div>
         </div>
         <div className="contents">
-          <div className="order-3 flex items-center justify-center md:order-none md:col-start-2 md:row-span-2 md:row-start-2 md:self-center md:justify-end">
+          <div className="order-3 flex items-center justify-center md:order-none md:col-start-2 md:row-start-2 md:self-center md:justify-end">
             {/* Just the card to use, on its own. The ranked list under it
                 shows the rest of the wallet. A blurred copy underneath stands in for the light the
                 card throws on the table. */}
@@ -582,13 +582,13 @@ function PayHere() {
           </div>
 
           <ol
-            className="order-4 flex flex-col md:order-none md:col-start-1 md:row-start-3 md:self-start"
+            className="order-4 flex flex-col md:order-none md:col-span-2 md:row-start-3"
             aria-label={`Your cards ranked for ${place ?? kindInfo.label.toLowerCase()}${fee ? ", after the fee" : ""}`}
           >
             {ranked.map((r, i) => (
               <li
                 key={r.card.id}
-                className="grid grid-cols-[minmax(0,1fr)_5rem_3rem] items-center gap-3 border-t border-frame-3 py-2"
+                className="grid grid-cols-[minmax(0,1fr)_5rem_3rem] items-center gap-3 border-t border-frame-3 py-2 md:grid-cols-[minmax(0,1fr)_minmax(0,16rem)_4rem] md:gap-6"
               >
                 <span
                   className={cx(
