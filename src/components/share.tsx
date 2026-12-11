@@ -230,7 +230,18 @@ async function draw(canvas: HTMLCanvasElement, s: ShareStory) {
   ctx.fillText("Which card to use, with the math shown", x, H - 48);
 }
 
-export function ShareButton({ story, dark = false, className }: { story: ShareStory; dark?: boolean; className?: string }) {
+export function ShareButton({
+  story,
+  dark = false,
+  icon = false,
+  className,
+}: {
+  story: ShareStory;
+  dark?: boolean;
+  /** Just the icon, for a tight spot next to a label. */
+  icon?: boolean;
+  className?: string;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [png, setPng] = useState<string | null>(null);
@@ -273,14 +284,21 @@ export function ShareButton({ story, dark = false, className }: { story: ShareSt
       <button
         type="button"
         onClick={open}
+        aria-label={icon ? "Share" : undefined}
+        title={icon ? "Share" : undefined}
         className={cx(
-          "press inline-flex h-11 lg:h-9 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium transition-colors",
-          dark ? "bg-frame-3 text-day hover:bg-[#33363b]" : "bg-sunk text-ink shadow-[inset_0_0_0_1px_rgb(var(--hair)/0.08)] hover:bg-well",
+          "press inline-flex items-center justify-center gap-1.5 rounded-full text-[13px] font-medium transition-colors",
+          icon ? "size-10 lg:size-8" : "h-11 px-3.5 lg:h-9",
+          icon && dark
+            ? "text-day-2 hover:bg-frame-3 hover:text-day"
+            : dark
+              ? "bg-frame-3 text-day hover:bg-[rgb(var(--day-hair)/0.16)]"
+              : "bg-sunk text-ink shadow-[inset_0_0_0_1px_rgb(var(--hair)/0.08)] hover:bg-well",
           className,
         )}
       >
-        <Export size={15} aria-hidden />
-        Share
+        <Export size={icon ? 17 : 15} aria-hidden />
+        {!icon && "Share"}
       </button>
 
       <dialog

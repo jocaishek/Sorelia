@@ -131,7 +131,7 @@ function MonthHero({
   return (
     <Tile dark span={12} label={`${month.long} summary`}>
       <div className="grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12">
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col justify-between gap-6">
           <div>
             <div className="flex items-center justify-between gap-4">
               <p className="text-[14px] text-day-2">
@@ -140,7 +140,8 @@ function MonthHero({
               </p>
               <ShareButton
                 dark
-                className="-my-2"
+                icon
+                className="-my-2 -mr-2"
                 story={{
                   label: `Earned back in ${month.long}${month.partial ? " so far" : ""}`,
                   value: `+${money(month.earned)}`,
@@ -185,12 +186,12 @@ function MonthHero({
             </span>
             <span className="flex flex-col text-[13px] leading-[1.3]">
               <span className="text-day">earned back</span>
-              <span className="text-day-3 tabular-nums">{pct(back)} back</span>
+              <span className="text-day-3 tabular-nums">{pct(back)} of spending</span>
             </span>
           </div>
 
           {/* Where it went, in the category colours, biggest first. */}
-          <div className="mt-auto">
+          <div>
             <ShareBar
               height={12}
               parts={rows.map((r) => ({
