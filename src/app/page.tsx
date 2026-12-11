@@ -120,8 +120,13 @@ function EarnedSoFar() {
         className="absolute right-5 top-5 lg:right-6 lg:top-6"
         story={{
           label: "Earned in rewards this December",
-          value: money(MONTH.earned),
+          value: `+${money(MONTH.earned)}`,
           detail: `${pct(backRate)} back on ${money0(MONTH.spent)} spent, ${TODAY.daysInMonth - TODAY.day} days to go`,
+          rows: [
+            { label: "Back", value: pct(backRate), sun: true },
+            { label: "Spent", value: money0(MONTH.spent) },
+            { label: "Days to go", value: String(TODAY.daysInMonth - TODAY.day) },
+          ],
           text: `I've earned ${money(MONTH.earned)} in card rewards so far this December, ${pct(backRate)} back on what I spent.`,
           file: "sorelia-december",
         }}
