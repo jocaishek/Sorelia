@@ -5,33 +5,22 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Wordmark } from "@/components/shell";
 import { useStore } from "@/lib/store";
+import type { StoreFigure } from "./figure";
+import { SunPrint } from "./sun-print";
 import s from "./landing.module.css";
-
-/**
- * What the band asks and answers: a kind of place, and which of four plain
- * cards pays most there. No store or card brand names in the hero, so the
- * page reads as Sorelia's own. The rates are the app's picks for its sample
- * wallet of four cards (kindPlace and pickAt in lib/where.ts, balanced
- * point values), and the page says it's a sample.
- */
-const ASKS = [
-  { place: "the supermarket", win: 1, pct: "5.5%" },
-  { place: "a restaurant", win: 0, pct: "4.6%" },
-  { place: "the gas station", win: 2, pct: "3.7%" },
-  { place: "a bakery", win: 3, pct: "2%" },
-];
 
 /** How many stores the search knows (PLACES in lib/sample.ts). */
 const STORES = 547;
 
-const PHASE = 4; // seconds per question
-const CYCLE = PHASE * ASKS.length;
-const TYPE_START = 0.3;
-const PER_LETTER = 0.06;
+/** Seconds each card's stores stay lit; the four take turns in one loop. */
+const PHASE = 4;
 
-const delay = (t: number): CSSProperties => ({ animationDelay: `${t.toFixed(3)}s` });
+const at = (t: number): CSSProperties => ({ animationDelay: `${t.toFixed(3)}s` });
+/** Where phase i starts in the loop, as a delay that never makes it wait. */
+const phaseAt = (i: number, cycle: number) => (i === 0 ? 0 : PHASE * i - cycle);
 
-export function Landing() {
+export function Landing({ figure }: { figure: StoreFigure }) {
+  const cycle = PHASE * figure.cards.length;
   const store = useStore();
   const router = useRouter();
 
@@ -62,7 +51,19 @@ export function Landing() {
           <h1 className={s.h1}>Every store has a card that pays&nbsp;most</h1>
         </div>
 
+        <div className={s.plate} aria-hidden>
+          <div className={s.frame}>
+            <span className={`${s.mark} ${s.markL}`} />
+            <span className={`${s.mark} ${s.markR}`} />
+            <span className={s.plateL}>Fig. 1</span>
+            <span className={s.plateR}>
+              {figure.ticks.length} stores · {figure.cards.length} cards
+            </span>
+          </div>
+        </div>
+
         <div className={s.sun} aria-hidden />
+        <SunPrint className={s.print} />
 
         <div className={s.onSun}>
           <p className={s.lede}>
@@ -78,39 +79,53 @@ export function Landing() {
           </div>
         </div>
 
-        <div className={s.band} aria-label="Example: name a kind of place, see which of four cards pays most there">
-          {ASKS.map((a, i) => {
-            // A negative delay puts each question at its own place in the loop.
-            const base = i === 0 ? 0 : PHASE * i - CYCLE;
-            const answerAt = base + TYPE_START + PER_LETTER * a.place.length + 0.35;
-            return (
-              <div key={a.place} className={s.ask} style={delay(base)} aria-hidden={i > 0 || undefined}>
-                <div className={s.q}>
-                  <span className={s.at}>At</span>
-                  <span className={s.store} aria-label={a.place}>
-                    {[...a.place].map((ch, j) => (
-                      <span key={j} aria-hidden style={delay(base + TYPE_START + PER_LETTER * j)}>
-                        {ch === " " ? "\u00a0" : ch}
-                      </span>
+        <figure className={s.band} aria-label={`Figure: the ${figure.ticks.length} stores Sorelia knows, each marked by which of four sample cards pays most there`}>
+          <div className={s.fig}>
+            <svg className={s.bars} viewBox={`0 0 ${figure.ticks.length} 1`} preserveAspectRatio="none" aria-hidden>
+              {figure.ticks.map((card, i) => (
+                <rect
+                  key={i}
+                  x={i}
+                  y={0}
+                  width={0.62}
+                  height={1}
+                  className={card < 0 ? s.none : card === 0 ? `${s.tick} ${s.first}` : s.tick}
+                  style={card < 0 ? undefined : at(phaseAt(card, cycle) + i / 1000)}
+                />
+              ))}
+            </svg>
+            <div className={s.kinds} aria-hidden>
+              {figure.kinds.map((k) => {
+                const lit = figure.cards.map((c, i) => (c.kinds.includes(k.cat) ? i : -1)).filter((i) => i >= 0);
+                return (
+                  <span key={k.cat} style={{ flex: k.count }}>
+                    {k.label}
+                    {lit.map((i) => (
+                      <b key={i} className={i === 0 ? `${s.kindLit} ${s.first}` : s.kindLit} style={at(phaseAt(i, cycle))}>
+                        {k.label}
+                      </b>
                     ))}
                   </span>
-                </div>
-                <span className={s.rule} />
-                <div className={s.a} style={delay(answerAt)}>
-                  <span className={s.cards} aria-label={`card ${a.win + 1} of 4`}>
-                    {[0, 1, 2, 3].map((j) => (
-                      <b key={j} className={j === a.win ? `${s.plain} ${s.win}` : s.plain} />
-                    ))}
-                  </span>
-                  <span className={s.pct}>{a.pct}</span>
-                  <span className={s.back}>back</span>
-                </div>
-              </div>
-            );
-          })}
+                );
+              })}
+            </div>
+          </div>
+        </figure>
+
+        <div className={s.caps}>
+          {figure.cards.map((c, i) => (
+            <p key={i} className={s.cap} style={at(phaseAt(i, cycle))} aria-hidden={i > 0 || undefined}>
+              <span className={s.big}>{c.wins}</span>
+              <span>stores where Card {i + 1} pays most</span>
+              <span className={s.why}>{c.mostly}</span>
+            </p>
+          ))}
         </div>
 
-        <p className={s.note}>Best of four cards in a sample wallet, at each kind of place</p>
+        <p className={s.note}>
+          Fig. 1. Each line is one of the {figure.ticks.length} stores Sorelia knows
+          <span className={s.noteMore}>. Sample wallet of four cards</span>
+        </p>
       </section>
 
       <section id="how" className={s.how}>

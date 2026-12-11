@@ -106,6 +106,87 @@
   letter-spacing: -0.045em;
 }
 
+/* The paper as a printed plate: a faint graph grid, 16px with every
+   fourth line stronger, fading in toward the sun, and crop marks at the
+   frame. Fig. 1 because the band below is a figure. */
+.plate {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 668px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgb(20 21 23 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(20 21 23 / 0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgb(20 21 23 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(20 21 23 / 0.04) 1px, transparent 1px);
+  background-size:
+    64px 64px,
+    64px 64px,
+    16px 16px,
+    16px 16px;
+  background-position: center bottom;
+  mask-image: linear-gradient(to bottom, transparent, #000 60%);
+}
+
+.frame {
+  position: absolute;
+  top: 100px;
+  left: 0;
+  right: 0;
+  max-width: 1248px;
+  margin: 0 auto;
+}
+
+.mark {
+  position: absolute;
+  top: -14px;
+  width: 28px;
+  height: 28px;
+  background:
+    linear-gradient(rgb(20 21 23 / 0.35), rgb(20 21 23 / 0.35)) center / 1px 100% no-repeat,
+    linear-gradient(rgb(20 21 23 / 0.35), rgb(20 21 23 / 0.35)) center / 100% 1px no-repeat;
+}
+
+.markL {
+  left: -14px;
+}
+
+.markR {
+  right: -14px;
+}
+
+.plateL,
+.plateR {
+  position: absolute;
+  top: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgb(20 21 23 / 0.5);
+}
+
+.plateL {
+  left: 16px;
+}
+
+.plateR {
+  right: 16px;
+}
+
+/* The halftone printed over the sun (sun-print.tsx). It rises with it. */
+.print {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  animation: rise 1.4s var(--ease-out) both;
+}
+
 .sun {
   position: absolute;
   z-index: 1;
@@ -148,9 +229,11 @@
   gap: 12px;
 }
 
-/* The band. Four questions share one 16s loop, 4s each: the store is typed
-   a letter at a time, the answer settles in beside it, then it all fades
-   for the next. Delays are set inline per phase and per letter. */
+/* The figure. The band holds every store Sorelia knows as one thin line,
+   grouped by kind of place. The four sample cards take turns: for 4s the
+   lines of the stores where one card pays most are lit with the sun, the
+   kinds it wins light up, and the caption under the band counts them.
+   Delays are set inline per card and per line, so the light sweeps across. */
 .band {
   position: absolute;
   z-index: 2;
@@ -158,21 +241,98 @@
   right: 0;
   top: 668px;
   height: 84px;
+  margin: 0;
   overflow: hidden;
   background: var(--color-ink);
   color: var(--color-paper);
 }
 
-.ask {
+.fig {
+  position: relative;
+  max-width: 1312px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.bars {
+  display: block;
+  width: 100%;
+  height: 34px;
+  margin-top: 14px;
+}
+
+.tick {
+  fill: rgb(243 243 241 / 0.12);
+  animation: lit 16s var(--ease-out) infinite;
+}
+
+.none {
+  fill: rgb(243 243 241 / 0.06);
+}
+
+@keyframes lit {
+  0% {
+    fill: rgb(243 243 241 / 0.12);
+  }
+  2.5%,
+  22% {
+    fill: var(--color-sol);
+  }
+  25%,
+  100% {
+    fill: rgb(243 243 241 / 0.12);
+  }
+}
+
+.kinds {
+  display: flex;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 14px;
+  color: rgb(243 243 241 / 0.42);
+}
+
+.kinds > span {
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  padding-left: 6px;
+  border-left: 1px solid rgb(243 243 241 / 0.2);
+}
+
+.kindLit {
+  position: absolute;
+  left: 6px;
+  top: 0;
+  font-weight: inherit;
+  color: var(--color-paper);
+  opacity: 0;
+  animation: phase 16s linear infinite;
+}
+
+/* The caption under the band, one per card, taking turns with the lines. */
+.caps {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 792px;
+  height: 32px;
+}
+
+.cap {
   position: absolute;
   inset: 0;
+  margin: 0;
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 40px;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 19px;
+  letter-spacing: -0.01em;
   white-space: nowrap;
-  font-size: 28px;
-  letter-spacing: -0.02em;
   animation: phase 16s linear infinite;
 }
 
@@ -187,91 +347,14 @@
   }
 }
 
-.q {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-
-.at {
-  color: rgb(243 243 241 / 0.5);
-}
-
-.store {
-  font-weight: 500;
-}
-
-.store span {
-  animation: letter 16s linear infinite;
-}
-
-@keyframes letter {
-  0% {
-    opacity: 0;
-  }
-  0.4%,
-  100% {
-    opacity: 1;
-  }
-}
-
-.rule {
-  width: 1px;
-  height: 28px;
-  align-self: center;
-  background: rgb(243 243 241 / 0.2);
-}
-
-.a {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  animation: answer 16s var(--ease-out) infinite;
-}
-
-@keyframes answer {
-  0% {
-    opacity: 0;
-    transform: translateY(8px);
-    filter: blur(4px);
-  }
-  2.5%,
-  100% {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-}
-
-/* The four cards in the answer: plain chips, the one that pays most lit
-   with the sun and lifted. */
-.cards {
-  display: flex;
-  gap: 6px;
-  align-self: center;
-}
-
-.plain {
-  width: 30px;
-  height: 20px;
-  border-radius: 4px;
-  background: rgb(243 243 241 / 0.16);
-}
-
-.win {
-  background: var(--color-sol);
-  transform: translateY(-4px);
-}
-
-.back {
-  color: rgb(243 243 241 / 0.6);
-}
-
-.pct {
+.big {
   font-family: var(--font-mono);
-  font-size: 24px;
+  font-size: 28px;
   font-variant-numeric: tabular-nums;
-  color: var(--color-sol);
+}
+
+.why {
+  color: rgb(20 21 23 / 0.62);
 }
 
 .note {
@@ -369,12 +452,20 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sun,
-  .ask,
-  .store span,
-  .a {
+  .print,
+  .tick,
+  .kindLit,
+  .cap {
     animation: none;
   }
-  .ask + .ask {
+  /* Still: the first card's stores stay lit. */
+  .tick.first {
+    fill: var(--color-sol);
+  }
+  .kindLit.first {
+    opacity: 1;
+  }
+  .cap + .cap {
     display: none;
   }
 }
@@ -415,29 +506,53 @@
   .ctas {
     gap: 8px;
   }
+  .plate {
+    height: 540px;
+  }
+  .frame {
+    top: 80px;
+    left: 34px;
+    right: 34px;
+  }
+  .plateL,
+  .plateR {
+    display: none;
+  }
   .band {
     top: 540px;
     height: 96px;
   }
-  .ask {
-    flex-direction: column;
-    gap: 6px;
+  .fig {
+    padding: 0 20px;
+  }
+  .bars {
+    height: 52px;
+    margin-top: 22px;
+  }
+  .kinds {
+    display: none;
+  }
+  .caps {
+    top: 648px;
+    height: 24px;
+  }
+  .cap {
+    gap: 8px;
+    font-size: 15px;
+  }
+  .big {
     font-size: 20px;
   }
-  .pct {
-    font-size: 17px;
-  }
-  .plain {
-    width: 24px;
-    height: 16px;
-  }
-  .rule {
+  .why {
     display: none;
   }
   .note {
-    bottom: 20px;
+    bottom: 16px;
     padding: 0 24px;
     font-size: 12px;
+  }
+  .noteMore {
+    display: none;
   }
 
   .howIn {

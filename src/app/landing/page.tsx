@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { storeFigure } from "./figure";
 import { Landing } from "./landing";
 
 export const metadata: Metadata = {
@@ -7,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function LandingPage() {
-  return <Landing />;
+  return <Landing figure={storeFigure()} />;
 }
