@@ -1,0 +1,446 @@
+/* The landing page. The hero is the mark at the size of the page: a sun
+   rising behind the copy, cut by the ink band, and the band is where you ask.
+   One store is typed into it at a time and the card that pays most there
+   comes back. Pure CSS, so it runs before any script loads. */
+
+/* The landing is always the light page: the sun needs ink on it. Pinning the
+   tokens here keeps a saved dark theme from turning the copy pale. */
+.page {
+  color-scheme: light;
+  --color-paper: #f3f3f1;
+  --color-ink: #141517;
+  --color-ink-2: #53565c;
+  --color-ink-3: #696c73;
+  min-height: 100svh;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* ------------------------------------------------------------------ hero */
+
+.hero {
+  position: relative;
+  height: 900px;
+  overflow: hidden;
+}
+
+.nav {
+  position: relative;
+  z-index: 3;
+  max-width: 1312px;
+  margin: 0 auto;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.links {
+  display: flex;
+  gap: 28px;
+  font-size: 14px;
+  color: var(--color-ink-2);
+}
+
+.links a:hover {
+  color: var(--color-ink);
+}
+
+.right {
+  margin-left: auto;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--radius-control);
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    background-color 150ms var(--ease-out),
+    transform 150ms var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.primary {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.primary:hover {
+  background: #2a2b2e;
+}
+
+.ghost {
+  box-shadow: inset 0 0 0 1px rgb(20 21 23 / 0.28);
+}
+
+.ghost:hover {
+  background: rgb(20 21 23 / 0.06);
+}
+
+.lg {
+  height: 48px;
+  padding: 0 20px;
+  font-size: 15px;
+}
+
+.copy {
+  position: relative;
+  z-index: 3;
+  padding-top: 56px;
+  text-align: center;
+}
+
+.h1 {
+  margin: 0 auto;
+  max-width: 900px;
+  font-size: 88px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.sun {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 372px;
+  width: 1640px;
+  height: 1640px;
+  margin-left: -820px;
+  border-radius: 50%;
+  background: var(--color-sol);
+  animation: rise 1.4s var(--ease-out) both;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(140px);
+  }
+}
+
+.onSun {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 452px;
+  text-align: center;
+}
+
+.lede {
+  margin: 0 auto;
+  max-width: 520px;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.ctas {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* The band. Four questions share one 16s loop, 4s each: the store is typed
+   a letter at a time, the answer settles in beside it, then it all fades
+   for the next. Delays are set inline per phase and per letter. */
+.band {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: 668px;
+  height: 84px;
+  overflow: hidden;
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.ask {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  white-space: nowrap;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  animation: phase 16s linear infinite;
+}
+
+@keyframes phase {
+  0%,
+  23% {
+    opacity: 1;
+  }
+  25%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.q {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.at {
+  color: rgb(243 243 241 / 0.5);
+}
+
+.store {
+  font-weight: 500;
+}
+
+.store span {
+  animation: letter 16s linear infinite;
+}
+
+@keyframes letter {
+  0% {
+    opacity: 0;
+  }
+  0.4%,
+  100% {
+    opacity: 1;
+  }
+}
+
+.rule {
+  width: 1px;
+  height: 28px;
+  align-self: center;
+  background: rgb(243 243 241 / 0.2);
+}
+
+.a {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  animation: answer 16s var(--ease-out) infinite;
+}
+
+@keyframes answer {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(4px);
+  }
+  2.5%,
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.pct {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-sol);
+}
+
+.note {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 28px;
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: rgb(20 21 23 / 0.7);
+}
+
+/* ------------------------------------------------------- below the hero */
+
+.how {
+  border-top: 1px solid rgb(20 21 23 / 0.08);
+  overflow: hidden;
+}
+
+.howIn {
+  max-width: 1312px;
+  margin: 0 auto;
+  padding: 120px 32px;
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 72px;
+}
+
+.h2 {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.howLede {
+  margin: 20px 0 0;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--color-ink-2);
+}
+
+.steps {
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 28px;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-ink-2);
+}
+
+.steps b {
+  display: block;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.n {
+  padding-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--color-ink-3);
+}
+
+.shot {
+  position: relative;
+  min-width: 0;
+}
+
+.shotD {
+  display: block;
+  width: 1000px;
+  max-width: none;
+  height: auto;
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 1px rgb(20 21 23 / 0.08),
+    0 24px 60px rgb(20 21 23 / 0.12);
+}
+
+.shotM {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sun,
+  .ask,
+  .store span,
+  .a {
+    animation: none;
+  }
+  .ask + .ask {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    height: 720px;
+  }
+  .nav {
+    padding: 20px;
+    gap: 20px;
+  }
+  .links {
+    display: none;
+  }
+  .copy {
+    padding: 32px 20px 0;
+  }
+  .h1 {
+    max-width: 340px;
+    font-size: 44px;
+    text-wrap: balance;
+  }
+  .sun {
+    top: 300px;
+    width: 900px;
+    height: 900px;
+    margin-left: -450px;
+  }
+  .onSun {
+    top: 352px;
+    padding: 0 24px;
+  }
+  .lede {
+    max-width: 300px;
+    font-size: 16px;
+  }
+  .ctas {
+    gap: 8px;
+  }
+  .band {
+    top: 540px;
+    height: 96px;
+  }
+  .ask {
+    flex-direction: column;
+    gap: 6px;
+    font-size: 20px;
+  }
+  .pct {
+    font-size: 17px;
+  }
+  .rule {
+    display: none;
+  }
+  .note {
+    bottom: 20px;
+    padding: 0 24px;
+    font-size: 12px;
+  }
+
+  .howIn {
+    display: block;
+    padding: 64px 20px 0;
+  }
+  .h2 {
+    font-size: 34px;
+  }
+  .howLede {
+    font-size: 16px;
+  }
+  .steps {
+    margin-top: 32px;
+    gap: 20px;
+  }
+  .shot {
+    margin: 40px auto 0;
+    width: 300px;
+    height: 520px;
+    overflow: hidden;
+  }
+  .shotD {
+    display: none;
+  }
+  .shotM {
+    display: block;
+    width: 300px;
+    height: auto;
+    border: 8px solid var(--color-ink);
+    border-bottom: 0;
+    border-radius: 40px 40px 0 0;
+  }
+}
