@@ -93,17 +93,25 @@ function Year({ card }: { card: WalletCard }) {
   const y = cardYear(card);
   const overPlain = y.earned - y.spent * 0.02;
   return (
-    <Tile dark span={4} label={`${card.short}: the last 12 months`} bodyClassName="gap-7">
-      <CardArt card={card} priority className="max-w-[140px] sm:max-w-[340px]" />
-      <div className="mt-auto">
+    <Tile
+      dark
+      span={4}
+      label={`${card.short}: the last 12 months`}
+      bodyClassName="gap-6 sm:grid sm:grid-cols-2 sm:items-center sm:gap-8 lg:flex lg:items-stretch lg:gap-6"
+    >
+      <CardArt card={card} priority className="max-w-[340px]" />
+      {/* One block: label, figure, then what it's out of. On wide screens the
+          tile sits beside the pros and cons, so the block drops to the bottom
+          and lines up with the end of that table. */}
+      <div className="lg:mt-auto">
         <p className="text-[14px] text-day-2">Earned you in the last 12 months</p>
-        <p className="mt-3 text-[48px] text-day sm:text-[56px]">
+        <p className="mt-2 text-[48px] leading-none text-day sm:text-[56px]">
           <Num value={y.earned} format={money0} className="figure" />
         </p>
         <p className="mt-3 text-[14px] text-day-2">
           On {money0(y.spent)} spent · {pct((y.earned / y.spent) * 100)} back
         </p>
-        <div className="mt-4">
+        <div className="mt-4 border-t border-day/10 pt-4">
           {Math.abs(overPlain) < 1 ? (
             <span className="text-[13px] text-day-3">The same as any no-fee 2% card on that spending</span>
           ) : (
