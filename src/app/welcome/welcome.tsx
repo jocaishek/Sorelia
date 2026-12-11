@@ -922,27 +922,29 @@ function CheatSheet({ picked, mode }: { picked: string[]; mode: Mode }) {
   });
   return (
     <div className="mt-5 flex min-h-0 flex-1 flex-col">
-      <ul className="-mx-1 min-h-0 flex-1 overflow-y-auto px-1">
+      {/* One grid for every row, so the card pictures sit in one column and
+          the names start on one line, however long each name is. */}
+      <ul className="-mx-1 grid min-h-0 flex-1 auto-rows-min grid-cols-[auto_1fr_auto] content-start overflow-y-auto px-1 sm:grid-cols-[auto_1fr_auto_auto]">
         {rows.map((r) => {
           const I = CAT_ICON[r.cat];
           return (
             <li
               key={r.cat}
               data-in
-              className="flex min-h-14 items-center gap-3 border-b border-ink/[0.07] py-2 last:border-b-0"
+              className="col-span-full grid min-h-14 grid-cols-subgrid items-center gap-x-3 border-b border-ink/[0.07] py-2 last:border-b-0"
             >
               <I size={20} className="shrink-0 text-ink-3" aria-hidden />
-              <span className="min-w-0 flex-1 text-[14px] text-ink-2">
+              <span className="min-w-0 text-[14px] text-ink-2">
                 {CAT_LABEL[r.cat]}
               </span>
-              <span className="hidden w-10 shrink-0 [container-type:inline-size] sm:block">
+              <span className="hidden w-10 [container-type:inline-size] sm:block">
                 <Face
                   card={r.card}
                   className="shadow-[0_1px_2px_rgb(20_21_23/0.2)]"
                 />
               </span>
               {/* Name over rate, so a long card name never gets cut off. */}
-              <span className="flex shrink-0 flex-col items-end text-right">
+              <span className="flex flex-col items-start">
                 <span className="text-[14px] font-medium text-ink">
                   {r.card.name}
                 </span>
