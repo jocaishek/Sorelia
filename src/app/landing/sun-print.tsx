@@ -3,36 +3,29 @@
 import { useEffect, useRef } from "react";
 
 /**
- * The sun, printed, and turning. A canvas over the flat sun that adds what a
- * print run would: a halftone edge that spills evenly past the rim as glow,
- * and inside, a dot screen in deep amber that grows toward the band.
+ * The sun, printed, and setting into the band. A canvas that paints the sun
+ * as a print run would: flat yellow, a halftone edge that spills evenly past
+ * the rim, and inside, a dot screen in deep amber that grows toward the band.
  *
- * It moves slowly. The disc is painted here too, deeper toward its edge as
- * the real sun is, with a pool of brighter light drifting across it. The
- * sun breathes, its ring of glow growing and shrinking as one circle, and
- * the dot screen inside turns about the sun's centre, so the sun reads as
- * turning. Dot sizes are set by where a dot is, not which
- * dot it is, so the shading stays put while the screen turns, and stays
- * clear of the copy and the example wallet. It pauses off screen and in a
- * background tab, and holds still under reduced motion. Without script the
- * flat sun shows.
+ * It moves the way the mark is drawn: the mark is a sun with a stripe cut
+ * out of it, and here stripes are cut out of the sun. They open at the band
+ * and rise slowly, thinning to nothing before the copy, one after another,
+ * like a sunset. The glow breathes, growing and shrinking as one ring. It
+ * pauses off screen and in a background tab, and under reduced motion holds
+ * still with its stripes in place. Without script the flat CSS sun shows;
+ * once this has painted it takes the sun over, so the stripes cut through.
  *
  * The geometry mirrors .sun, .band and the copy in landing.module.css.
  */
 const SOL = "#ffc02e";
-/** The sun's edge, a little deeper, and the rim dots in the same colour. */
-const LIMB = "#f9b524";
-/** The drifting light. */
-const LIGHT = "255, 222, 128";
-/** Seconds for the light to drift round once. */
-const DRIFT = 16;
 const AMBER = "rgba(206, 132, 0, 0.5)";
 /** Frames a second; the motion is slow, so 30 is plenty. */
 const FPS = 30;
-/** Seconds for the dot screen to turn once. */
-const TURN = 300;
 /** Seconds for one breath of the glow. */
 const BREATH = 7;
+/** Seconds for a stripe to rise from the band to nothing, and between stripes. */
+const RISE = 7;
+const EVERY = 1.4;
 
 type Zone = [x: number, y: number, rx: number, ry: number];
 
@@ -96,32 +89,20 @@ function paint(g: CanvasRenderingContext2D, k: Plan, t: number, still: boolean) 
   const TAU = Math.PI * 2;
   const { R, cx, cy, W, H } = k;
 
-  // The disc: the brand yellow, deeper toward the edge, with a pool of
-  // light drifting across it on a slow loop, above the copy and around it.
-  g.save();
+  // The disc, flat.
+  g.fillStyle = SOL;
   g.beginPath();
   g.arc(cx, cy, R, 0, TAU);
-  g.clip();
-  const limb = g.createRadialGradient(cx, cy, 0, cx, cy, R);
-  limb.addColorStop(0, "#ffcb45");
-  limb.addColorStop(0.7, SOL);
-  limb.addColorStop(0.9, SOL);
-  // Deepest by where the rim dots start, so they match the disc there.
-  limb.addColorStop(0.975, LIMB);
-  limb.addColorStop(1, LIMB);
-  g.fillStyle = limb;
-  g.fillRect(0, cy - R, W, H);
-  g.restore();
+  g.fill();
 
   // The edge: dots past the rim, shrinking to nothing as far out as the
-  // glow reaches in this breath.
-  const breath = still ? 1 : 1 + 0.25 * Math.sin((t / BREATH) * TAU);
+  // glow reaches in this breath. Dots a row or so inside the rim stay full
+  // size, so the first row past it overlaps the disc and no paper shows.
+  const breath = still ? 1 : 1 + 0.2 * Math.sin((t / BREATH) * TAU);
   const reach = k.glow * breath;
   const full = k.s * 0.72;
   const sun = new Path2D();
   for (let i = 0; i < k.edge.length; i += 3) {
-    // Dots a row or so inside the rim stay full size, so the first row
-    // past it overlaps the disc and no paper shows between them.
     const past = k.edge[i + 2];
     if (past < -k.s * 1.5) continue;
     const f = Math.min(1, 1 - past / reach);
@@ -131,32 +112,13 @@ function paint(g: CanvasRenderingContext2D, k: Plan, t: number, still: boolean) 
     sun.moveTo(k.edge[i] + r, k.edge[i + 1]);
     sun.arc(k.edge[i], k.edge[i + 1], r, 0, TAU);
   }
-  g.fillStyle = LIMB;
   g.fill(sun);
 
-  // The light, over the disc and the dots that overlap its rim alike.
-  g.save();
-  g.beginPath();
-  g.arc(cx, cy, R, 0, TAU);
-  g.clip();
-  const a = still ? 0.6 : (t / DRIFT) * TAU;
-  const spread = k.phone ? 150 : 420;
-  const lx = cx + spread * Math.sin(a);
-  const ly = cy - R + (k.phone ? 130 : 170) + (k.phone ? 40 : 70) * Math.sin(a * 2);
-  const lr = k.phone ? 240 : 460;
-  const light = g.createRadialGradient(lx, ly, 0, lx, ly, lr);
-  light.addColorStop(0, `rgba(${LIGHT}, 0.75)`);
-  light.addColorStop(0.45, `rgba(${LIGHT}, 0.32)`);
-  light.addColorStop(1, `rgba(${LIGHT}, 0)`);
-  g.fillStyle = light;
-  g.fillRect(0, cy - R, W, H);
-  g.restore();
-
-  // The screen: a square grid of dots, set at 45 degrees and turning about
-  // the sun's centre. Only the part on the page is walked.
+  // The screen: a square grid of dots at 45 degrees about the sun's
+  // centre. Only the part on the page is walked.
   const p = k.phone ? 6 : 7;
   const top = cy - R + (k.phone ? 40 : 60);
-  const angle = Math.PI / 4 + (still ? 0 : (t / TURN) * TAU);
+  const angle = Math.PI / 4;
   const cos = Math.cos(angle);
   const sin = Math.sin(angle);
   const n = Math.ceil(R / p);
@@ -183,6 +145,25 @@ function paint(g: CanvasRenderingContext2D, k: Plan, t: number, still: boolean) 
   }
   g.fillStyle = AMBER;
   g.fill(screen);
+
+  // The stripes, cut through everything above, as in the mark. Each opens
+  // at the band, rises and thins to nothing; a new one follows every
+  // EVERY seconds. Still, they rest where a few would be mid-rise.
+  const low = k.band;
+  const high = k.phone ? 504 : 548;
+  const thick = k.phone ? 9 : 14;
+  const g0 = g.globalCompositeOperation;
+  g.globalCompositeOperation = "destination-out";
+  g.fillStyle = "#000";
+  const count = Math.ceil(RISE / EVERY);
+  for (let n = 0; n < count; n++) {
+    const u = still ? (n + 0.35) / count : ((t + n * EVERY) % RISE) / RISE;
+    const h = thick * Math.pow(1 - u, 1.6);
+    if (h < 0.5) continue;
+    const y = low + thick / 2 - u * (low + thick / 2 - high);
+    g.fillRect(0, y - h / 2, W, h);
+  }
+  g.globalCompositeOperation = g0;
 }
 
 export function SunPrint({ className }: { className?: string }) {
@@ -207,6 +188,7 @@ export function SunPrint({ className }: { className?: string }) {
       canvas.width = Math.round(k.W * k.dpr);
       canvas.height = Math.round(k.H * k.dpr);
       paint(g, k, now(), calm.matches);
+      canvas.dataset.live = "";
     };
 
     const tick = (ms: number) => {

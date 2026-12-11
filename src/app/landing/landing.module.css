@@ -158,7 +158,13 @@
   right: -14px;
 }
 
-/* The halftone printed over the sun (sun-print.tsx). It rises with it. */
+/* Once the canvas has painted the sun it takes over from the flat one, so
+   the stripes it cuts show the paper through. */
+.hero:has(.print[data-live]) .sun {
+  visibility: hidden;
+}
+
+/* The sun printed on a canvas (sun-print.tsx). It rises with the flat one. */
 .print {
   position: absolute;
   z-index: 1;
