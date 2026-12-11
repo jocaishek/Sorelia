@@ -6,8 +6,8 @@ import { useEffect, useRef } from "react";
  * The sun, printed. A canvas over the flat sun that adds what a print run
  * would: a halftone edge that spills past the rim as glow, and inside, a
  * 45-degree dot screen in deep amber that grows toward the horizon band.
- * The dots stay clear of the copy and the caption. Still, so the figure in
- * the band is the one thing that moves. Without script the flat sun shows.
+ * The dots stay clear of the copy and the example wallet. Still, so the
+ * answer in the band is the one thing that moves. Without script the flat sun shows.
  *
  * The geometry mirrors .sun, .band and the copy in landing.module.css.
  */
@@ -34,8 +34,8 @@ function draw(canvas: HTMLCanvasElement) {
   const cy = (phone ? 300 : 372) + R;
   const band = phone ? 540 : 668;
   const zones: Zone[] = phone
-    ? [[cx, 442, 190, 140], [cx, 664, 200, 26]]
-    : [[cx, 522, 340, 110], [cx, 822, 470, 56]];
+    ? [[cx, 442, 190, 140], [cx, 680, 200, 40]]
+    : [[cx, 522, 340, 110], [cx, 806, 440, 40], [cx, 872, 300, 16]];
 
   const dot = (x: number, y: number, r: number) => {
     g.beginPath();

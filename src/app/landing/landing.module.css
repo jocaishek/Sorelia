@@ -1,7 +1,7 @@
 /* The landing page. The hero is the mark at the size of the page: a sun
-   rising behind the copy, cut by the ink band, and the band is where you ask.
-   One store is typed into it at a time and the card that pays most there
-   comes back. Pure CSS, so it runs before any script loads. */
+   rising behind the copy, printed in halftone on a proof-sheet grid, and cut
+   by the ink band where you ask. Below it: how it works, the store rules it
+   carries, the fee check, and the sun again at the end. */
 
 /* The landing is always the light page: the sun needs ink on it. Pinning the
    tokens here keeps a saved dark theme from turning the copy pale. */
@@ -108,7 +108,7 @@
 
 /* The paper as a printed plate: a faint graph grid, 16px with every
    fourth line stronger, fading in toward the sun, and crop marks at the
-   frame. Fig. 1 because the band below is a figure. */
+   frame, like a proof sheet. */
 .plate {
   position: absolute;
   z-index: 0;
@@ -156,23 +156,6 @@
 
 .markR {
   right: -14px;
-}
-
-.plateL,
-.plateR {
-  position: absolute;
-  top: 12px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: rgb(20 21 23 / 0.5);
-}
-
-.plateL {
-  left: 16px;
-}
-
-.plateR {
-  right: 16px;
 }
 
 /* The halftone printed over the sun (sun-print.tsx). It rises with it. */
@@ -229,132 +212,188 @@
   gap: 12px;
 }
 
-/* The figure. The band holds every store Sorelia knows as one thin line,
-   grouped by kind of place. The four sample cards take turns: for 4s the
-   lines of the stores where one card pays most are lit with the sun, the
-   kinds it wins light up, and the caption under the band counts them.
-   Delays are set inline per card and per line, so the light sweeps across. */
+/* The band through the sun is where you ask. Tap a kind of place and the
+   example wallet under it lights the card that pays most there, with its
+   rate. It runs through the kinds by itself until the visitor taps one. */
 .band {
-  position: absolute;
-  z-index: 2;
-  left: 0;
-  right: 0;
-  top: 668px;
-  height: 84px;
-  margin: 0;
-  overflow: hidden;
-  background: var(--color-ink);
-  color: var(--color-paper);
-}
-
-.fig {
-  position: relative;
-  max-width: 1312px;
-  height: 100%;
-  margin: 0 auto;
-  padding: 0 32px;
-}
-
-.bars {
-  display: block;
-  width: 100%;
-  height: 34px;
-  margin-top: 14px;
-}
-
-.tick {
-  fill: rgb(243 243 241 / 0.12);
-  animation: lit 16s var(--ease-out) infinite;
-}
-
-.none {
-  fill: rgb(243 243 241 / 0.06);
-}
-
-@keyframes lit {
-  0% {
-    fill: rgb(243 243 241 / 0.12);
-  }
-  2.5%,
-  22% {
-    fill: var(--color-sol);
-  }
-  25%,
-  100% {
-    fill: rgb(243 243 241 / 0.12);
-  }
-}
-
-.kinds {
-  display: flex;
-  margin-top: 8px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 14px;
-  color: rgb(243 243 241 / 0.42);
-}
-
-.kinds > span {
-  position: relative;
-  overflow: hidden;
-  white-space: nowrap;
-  padding-left: 6px;
-  border-left: 1px solid rgb(243 243 241 / 0.2);
-}
-
-.kindLit {
-  position: absolute;
-  left: 6px;
-  top: 0;
-  font-weight: inherit;
-  color: var(--color-paper);
-  opacity: 0;
-  animation: phase 16s linear infinite;
-}
-
-/* The caption under the band, one per card, taking turns with the lines. */
-.caps {
   position: absolute;
   z-index: 3;
   left: 0;
   right: 0;
-  top: 792px;
-  height: 32px;
+  top: 668px;
+  height: 84px;
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
 
-.cap {
-  position: absolute;
-  inset: 0;
-  margin: 0;
+.bandIn {
+  max-width: 1312px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 32px;
   display: flex;
-  justify-content: center;
+  align-items: center;
+  gap: 24px;
+}
+
+.where {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: nowrap;
+  color: rgb(243 243 241 / 0.5);
+}
+
+.kinds {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.kind {
+  flex: none;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 16px;
+  font-size: 14px;
+  white-space: nowrap;
+  color: rgb(243 243 241 / 0.62);
+  transition:
+    background-color 200ms var(--ease-out),
+    color 200ms var(--ease-out);
+}
+
+.kind:hover {
+  color: var(--color-paper);
+  background: rgb(243 243 241 / 0.08);
+}
+
+.kind[aria-pressed="true"] {
+  background: var(--color-sol);
+  color: var(--color-ink);
+}
+
+.kind:focus-visible {
+  outline: 2px solid var(--color-sol);
+  outline-offset: 2px;
+}
+
+.answer {
+  margin: 0;
+  min-width: 300px;
+  display: flex;
+  justify-content: flex-end;
   align-items: baseline;
   gap: 12px;
-  font-size: 19px;
-  letter-spacing: -0.01em;
   white-space: nowrap;
-  animation: phase 16s linear infinite;
 }
 
-@keyframes phase {
-  0%,
-  23% {
-    opacity: 1;
-  }
-  25%,
-  100% {
-    opacity: 0;
-  }
+.use {
+  font-size: 17px;
+  color: rgb(243 243 241 / 0.7);
 }
 
-.big {
+.use b {
+  display: inline-block;
+  font-weight: 500;
+  color: var(--color-paper);
+  animation: arrive 360ms var(--ease-out) both;
+}
+
+.pct {
   font-family: var(--font-mono);
-  font-size: 28px;
+  font-size: 32px;
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--color-sol);
+  animation: arrive 360ms var(--ease-out) both;
 }
 
-.why {
-  color: rgb(20 21 23 / 0.62);
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2px);
+  }
+}
+
+/* The example wallet, on the sun under the band: four plain cards, named
+   for what each is best at. The one that pays most is filled with ink. */
+.wallet {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 784px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 44px auto;
+  column-gap: 12px;
+  align-items: center;
+  opacity: 0.6;
+  transition: opacity 300ms var(--ease-out);
+}
+
+.card[data-on] {
+  opacity: 1;
+}
+
+.plain {
+  position: relative;
+  grid-row: span 2;
+  width: 44px;
+  height: 28px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1.5px var(--color-ink);
+  transition:
+    background-color 300ms var(--ease-out),
+    transform 300ms var(--ease-out);
+}
+
+.plain::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  width: 9px;
+  height: 7px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1.5px var(--color-ink);
+}
+
+.card[data-on] .plain {
+  background: var(--color-ink);
+  transform: translateY(-2px);
+}
+
+.card[data-on] .plain::after {
+  background: var(--color-sol);
+  box-shadow: none;
+}
+
+.cardName {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.cardRate {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  color: rgb(20 21 23 / 0.72);
 }
 
 .note {
@@ -387,6 +426,7 @@
 
 .h2 {
   margin: 0;
+  text-wrap: balance;
   font-size: 48px;
   font-weight: 500;
   line-height: 1.08;
@@ -450,23 +490,406 @@
   display: none;
 }
 
+/* --------------------------------------------------------- the sections */
+
+.secIn {
+  max-width: 1312px;
+  margin: 0 auto;
+  padding: 128px 32px;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: end;
+}
+
+.secLede {
+  margin: 0;
+  max-width: 520px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--color-ink-2);
+}
+
+.secNote {
+  margin: 40px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-ink-3);
+}
+
+/* Store rules, on ink: three counts, then the rules as a ledger. */
+.rules {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.rules .secLede {
+  color: rgb(243 243 241 / 0.62);
+}
+
+.stats {
+  margin: 72px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid rgb(243 243 241 / 0.14);
+}
+
+.stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 12px;
+  padding: 32px 32px 0 0;
+}
+
+.stats dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-sol);
+}
+
+.stats dt {
+  font-size: 14px;
+  color: rgb(243 243 241 / 0.62);
+}
+
+.ledger {
+  list-style: none;
+  margin: 80px 0 0;
+  padding: 0;
+  border-top: 1px solid rgb(243 243 241 / 0.14);
+}
+
+.ledger li {
+  display: grid;
+  grid-template-columns: 200px 1fr 120px;
+  gap: 24px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-bottom: 1px solid rgb(243 243 241 / 0.14);
+}
+
+.lKind,
+.lCount {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgb(243 243 241 / 0.5);
+}
+
+.lRule {
+  font-size: 24px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.lCount {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The fee check: per card, the rewards over a 2% card and the credits used,
+   with the fee taken back off them, hatched, to where the card nets out. */
+.feeGrid {
+  margin-top: 72px;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 48px;
+  align-items: start;
+}
+
+.feeRows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid rgb(20 21 23 / 0.1);
+}
+
+.feeRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 16px;
+  padding: 28px 0;
+  border-top: 1px solid rgb(20 21 23 / 0.1);
+}
+
+.feeRow:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.feeHead,
+.feeNet {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.feeNet {
+  align-items: flex-end;
+}
+
+.feeName {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.feeMeta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-ink-3);
+}
+
+.netNum {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.verdict {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.verdict[data-v="keep"] {
+  color: var(--color-gain);
+}
+
+.verdict[data-v="close"] {
+  color: var(--color-sol-deep);
+}
+
+.verdict[data-v="review"] {
+  color: var(--color-miss);
+}
+
+.track {
+  grid-column: 1 / -1;
+  position: relative;
+  height: 20px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgb(20 21 23 / 0.06);
+}
+
+.track span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.segExtra,
+.keyExtra {
+  background: var(--color-sol);
+}
+
+.segCredits,
+.keyCredits {
+  background: var(--color-sol-soft);
+  box-shadow: inset 0 0 0 1px var(--color-sol);
+}
+
+.segFee,
+.keyFee {
+  background: repeating-linear-gradient(135deg, rgb(20 21 23 / 0.6) 0 1.5px, transparent 1.5px 5px);
+}
+
+.netMark {
+  width: 2px;
+  margin-left: -1px;
+  background: var(--color-ink);
+}
+
+.feeSum {
+  grid-column: 1 / -1;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-ink-2);
+}
+
+.feeSum span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.feeSum i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.credits {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px;
+  border-radius: 16px;
+  background: var(--color-sol);
+  color: var(--color-ink);
+}
+
+.creditsNum {
+  font-family: var(--font-mono);
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.creditsLabel {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.creditsSoon {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgb(20 21 23 / 0.72);
+}
+
+/* The end: the sun again, low, rising as it scrolls in, with the footer
+   standing on it. */
+.end {
+  position: relative;
+  height: 720px;
+  overflow: hidden;
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.endCopy {
+  position: relative;
+  z-index: 2;
+  padding: 128px 32px 0;
+  text-align: center;
+}
+
+.endH {
+  margin: 0 auto;
+  max-width: 760px;
+  font-size: 72px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.endLede {
+  margin: 20px auto 0;
+  font-size: 18px;
+  color: rgb(243 243 241 / 0.62);
+}
+
+.sol {
+  background: var(--color-sol);
+  color: var(--color-ink);
+}
+
+.sol:hover {
+  background: #ffcb52;
+}
+
+.ghostDark {
+  color: var(--color-paper);
+  box-shadow: inset 0 0 0 1px rgb(243 243 241 / 0.28);
+}
+
+.ghostDark:hover {
+  background: rgb(243 243 241 / 0.08);
+}
+
+.endSun {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 448px;
+  width: 2800px;
+  height: 2800px;
+  margin-left: -1400px;
+  border-radius: 50%;
+  background: var(--color-sol);
+}
+
+/* Its edge breaks into halftone dots that fade into the ink. */
+.endSun::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-sol) 0 2.6px, transparent 3px) center / 8px 8px;
+  mask-image: radial-gradient(closest-side, #000 calc(100% - 40px), transparent);
+}
+
+/* Timed by the section scrolling in, not by the sun, which is far taller
+   than the screen. Done when the section's bottom reaches the screen's. */
+@supports (animation-timeline: view()) {
+  .end {
+    view-timeline: --end block;
+  }
+  .endSun {
+    animation: set linear both;
+    animation-timeline: --end;
+    animation-range: entry 0% entry 100%;
+  }
+}
+
+@keyframes set {
+  from {
+    transform: translateY(200px);
+  }
+}
+
+.foot {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-width: 1312px;
+  margin: 0 auto;
+  padding: 0 32px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  color: var(--color-ink);
+}
+
+.footMark {
+  font-family: var(--font-brand);
+  font-size: 28px;
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.footNote {
+  font-size: 13px;
+  color: rgb(20 21 23 / 0.72);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sun,
   .print,
-  .tick,
-  .kindLit,
-  .cap {
+  .use b,
+  .pct,
+  .endSun {
     animation: none;
-  }
-  /* Still: the first card's stores stay lit. */
-  .tick.first {
-    fill: var(--color-sol);
-  }
-  .kindLit.first {
-    opacity: 1;
-  }
-  .cap + .cap {
-    display: none;
   }
 }
 
@@ -514,44 +937,64 @@
     left: 34px;
     right: 34px;
   }
-  .plateL,
-  .plateR {
-    display: none;
-  }
   .band {
     top: 540px;
     height: 96px;
   }
-  .fig {
-    padding: 0 20px;
+  .bandIn {
+    padding: 0;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 8px;
   }
-  .bars {
-    height: 52px;
-    margin-top: 22px;
+  .where {
+    display: none;
   }
   .kinds {
-    display: none;
+    flex: 0 0 100%;
+    padding: 0 20px;
   }
-  .caps {
-    top: 648px;
-    height: 24px;
+  .answer {
+    flex: 0 0 100%;
+    min-width: 0;
+    justify-content: center;
   }
-  .cap {
-    gap: 8px;
+  .use {
     font-size: 15px;
   }
-  .big {
-    font-size: 20px;
+  .pct {
+    font-size: 24px;
   }
-  .why {
-    display: none;
+  .wallet {
+    top: 652px;
+    padding: 0 12px;
+    gap: 4px;
+  }
+  .card {
+    flex: 1;
+    max-width: 96px;
+    grid-template-columns: auto;
+    justify-items: center;
+    row-gap: 4px;
+    text-align: center;
+  }
+  .plain {
+    grid-row: auto;
+    width: 36px;
+    height: 22px;
+  }
+  .plain::after {
+    left: 5px;
+    top: 6px;
+    width: 7px;
+    height: 5px;
+  }
+  .cardName,
+  .cardRate {
+    font-size: 12px;
+    line-height: 14px;
   }
   .note {
-    bottom: 16px;
-    padding: 0 24px;
-    font-size: 12px;
-  }
-  .noteMore {
     display: none;
   }
 
@@ -585,5 +1028,73 @@
     border: 8px solid var(--color-ink);
     border-bottom: 0;
     border-radius: 40px 40px 0 0;
+  }
+
+  .secIn {
+    padding: 80px 20px;
+  }
+  .head {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .secLede {
+    font-size: 16px;
+  }
+  .stats {
+    margin-top: 48px;
+    grid-template-columns: 1fr;
+  }
+  .stats > div {
+    padding: 24px 0 0;
+  }
+  .stats dd {
+    font-size: 48px;
+  }
+  .ledger {
+    margin-top: 56px;
+  }
+  .ledger li {
+    grid-template-columns: 1fr auto;
+    gap: 6px 16px;
+  }
+  .lRule {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: 19px;
+  }
+  .feeGrid {
+    margin-top: 48px;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .feeName {
+    font-size: 18px;
+  }
+  .netNum {
+    font-size: 26px;
+  }
+  .end {
+    height: 640px;
+  }
+  .endCopy {
+    padding: 96px 20px 0;
+  }
+  .endH {
+    max-width: 340px;
+    font-size: 40px;
+    text-wrap: balance;
+  }
+  .endLede {
+    max-width: 300px;
+    font-size: 16px;
+  }
+  .endSun {
+    top: 440px;
+  }
+  .foot {
+    padding: 0 24px 32px;
+  }
+  .footNote {
+    font-size: 12px;
   }
 }

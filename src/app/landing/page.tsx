@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { storeFigure } from "./figure";
 import { Landing } from "./landing";
+import { feeChecks, kindAnswers, storeRules } from "./sections";
 
 export const metadata: Metadata = {
   title: "Sorelia · The card that pays most, at every store",
@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function LandingPage() {
-  return <Landing figure={storeFigure()} />;
+  return <Landing answers={kindAnswers()} rules={storeRules()} fees={feeChecks()} />;
 }
