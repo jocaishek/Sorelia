@@ -243,6 +243,30 @@
   }
 }
 
+/* The four cards in the answer: plain chips, the one that pays most lit
+   with the sun and lifted. */
+.cards {
+  display: flex;
+  gap: 6px;
+  align-self: center;
+}
+
+.plain {
+  width: 30px;
+  height: 20px;
+  border-radius: 4px;
+  background: rgb(243 243 241 / 0.16);
+}
+
+.win {
+  background: var(--color-sol);
+  transform: translateY(-4px);
+}
+
+.back {
+  color: rgb(243 243 241 / 0.6);
+}
+
 .pct {
   font-family: var(--font-mono);
   font-size: 24px;
@@ -402,6 +426,10 @@
   }
   .pct {
     font-size: 17px;
+  }
+  .plain {
+    width: 24px;
+    height: 16px;
   }
   .rule {
     display: none;
