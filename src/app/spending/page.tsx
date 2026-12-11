@@ -136,8 +136,8 @@ function MonthHero({
               Spent in {month.long}
               {month.partial ? " so far" : ""}
             </p>
-            <p className="mt-3 text-[52px] text-day">
-              <Num value={value} format={money0} className="figure" />
+            <p className="mt-2 text-[52px] leading-none text-day">
+              <Num value={value} format={money} className="figure" cents />
             </p>
             {against !== undefined && (
               <div className="mt-4">
@@ -219,7 +219,9 @@ function WhereItWent({ month }: { month: MonthSummary }) {
           : "Where it went"
       }
     >
-      <ul className="flex flex-col">
+      {/* Beside the purchases on wide screens, the rows spread to the
+          same height, so neither tile ends in an empty band. */}
+      <ul className="flex flex-1 flex-col justify-between">
         {rows.map((r) => (
           <li
             key={r.cat}

@@ -38,7 +38,7 @@ function Wallet() {
         </Link>
       }
     >
-      <Tile span={12} title="Your cards" action={<span className="pt-1 text-[13px] text-ink-3">Open one for its pros and cons</span>}>
+      <Tile span={12} title="Your cards" action={<span className="text-[13px] text-ink-3">Open one for its pros and cons</span>}>
         <ul className="grid grid-cols-1 gap-y-4 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-7 md:grid-cols-3 xl:grid-cols-5">
           {WALLET.map((c) => (
             <li key={c.id}>
