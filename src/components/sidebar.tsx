@@ -113,7 +113,7 @@ export function Sidebar({
           )}
         >
           {rail ? (
-            <Mark size={26} className="text-sol" />
+            <Mark size={28} />
           ) : (
             <Wordmark tone="light" />
           )}

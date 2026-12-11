@@ -241,6 +241,31 @@
 }
 
 /* Small entrances, used once per state change. */
+/* Welcome flow: the fanned cards bob, the search caret blinks, a picked
+   card drops onto the wallet stack. */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-48px) rotate(-4deg) scale(1.04);
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;
