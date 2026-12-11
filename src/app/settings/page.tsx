@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import Link from "next/link";
 import { CaretDown } from "@phosphor-icons/react";
 import { Shell } from "@/components/shell";
 import { Logo } from "@/components/logo";
@@ -157,13 +158,21 @@ function Settings() {
               </button>
             </div>
           ) : (
-            <button
-              type="button"
-              onClick={() => setConfirming(true)}
-              className="press h-10 shrink-0 rounded-full bg-sunk px-4 text-[14px] font-medium text-ink shadow-[inset_0_0_0_1px_rgb(var(--hair)/0.08)] hover:bg-well"
-            >
-              Start over
-            </button>
+            <div className="flex shrink-0 items-center gap-2">
+              <Link
+                href="/welcome"
+                className="press inline-flex h-10 items-center rounded-full px-4 text-[14px] font-medium text-ink-2 hover:bg-sunk hover:text-ink"
+              >
+                Replay the welcome
+              </Link>
+              <button
+                type="button"
+                onClick={() => setConfirming(true)}
+                className="press h-10 shrink-0 rounded-full bg-sunk px-4 text-[14px] font-medium text-ink shadow-[inset_0_0_0_1px_rgb(var(--hair)/0.08)] hover:bg-well"
+              >
+                Start over
+              </button>
+            </div>
           )}
         </div>
       </Tile>
