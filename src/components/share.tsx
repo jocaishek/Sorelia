@@ -2,6 +2,7 @@
 
 import { useRef, useState, useSyncExternalStore } from "react";
 import { Check, Copy, DownloadSimple, Export } from "@phosphor-icons/react";
+import { MARK_BOTTOM, MARK_TOP } from "./shell";
 import { cx } from "./ui";
 
 /**
@@ -74,7 +75,7 @@ function ridge(rand: () => number, base: number, rise: number, cliffs: number) {
 /**
  * The scene behind the number: a desert at the hour the sun sits low,
  * layered buttes fading into haze, and the sun itself cut by the same
- * slanted band as Sorelia's mark.
+ * split as Sorelia's mark, its halves slid past each other.
  */
 function scene(ctx: CanvasRenderingContext2D) {
   const rand = seeded(11);
@@ -101,8 +102,8 @@ function scene(ctx: CanvasRenderingContext2D) {
   ctx.translate(sx - 88, sy - 88);
   ctx.scale(176 / 64, 176 / 64);
   ctx.fillStyle = "#ffd36b";
-  ctx.fill(new Path2D("M10.1 34.1 52.86 25.01A22 22 0 0 0 10.1 34.1z"));
-  ctx.fill(new Path2D("M53.9 29.9 11.14 38.99A22 22 0 0 0 53.9 29.9z"));
+  ctx.fill(new Path2D(MARK_TOP));
+  ctx.fill(new Path2D(MARK_BOTTOM));
   ctx.restore();
 
   // Buttes, back to front: each layer nearer, darker and sharper.
@@ -166,21 +167,28 @@ async function draw(canvas: HTMLCanvasElement, s: ShareStory) {
 
   scene(ctx);
 
-  // The mark top left, the name top right.
+  // The mark top left, on its tile of sun; the name top right.
   ctx.save();
   ctx.translate(64, 52);
   ctx.scale(52 / 64, 52 / 64);
   ctx.fillStyle = SUN;
-  ctx.fill(new Path2D("M10.1 34.1 52.86 25.01A22 22 0 0 0 10.1 34.1z"));
-  ctx.fill(new Path2D("M53.9 29.9 11.14 38.99A22 22 0 0 0 53.9 29.9z"));
+  ctx.beginPath();
+  ctx.roundRect(0, 0, 64, 64, 16);
+  ctx.fill();
+  ctx.translate(32, 32);
+  ctx.scale(0.8, 0.8);
+  ctx.translate(-32, -32);
+  ctx.fillStyle = INK;
+  ctx.fill(new Path2D(MARK_TOP));
+  ctx.fill(new Path2D(MARK_BOTTOM));
   ctx.restore();
   ctx.fillStyle = "#f3f0ea";
-  ctx.font = `900 30px ${brand}`;
-  stretch("expanded");
-  ctx.letterSpacing = "4px";
+  ctx.font = `800 38px ${brand}`;
+  stretch("semi-expanded");
+  ctx.letterSpacing = "-1px";
   ctx.textBaseline = "middle";
   ctx.textAlign = "right";
-  ctx.fillText("SORELIA", W - 64, 78);
+  ctx.fillText("sorelia", W - 64, 76);
   stretch("normal");
   ctx.letterSpacing = "0px";
   ctx.textAlign = "left";

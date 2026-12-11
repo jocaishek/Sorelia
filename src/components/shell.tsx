@@ -17,12 +17,31 @@ const NAV = [
   { href: "/wallet", label: "Cards", icon: CreditCard },
 ];
 
-/** The split sun: a circle cut by one slanted band through its centre. */
-export function Mark({ size = 26, className }: { size?: number; className?: string }) {
+/**
+ * The mark: the sun cut in two, its halves slid past each other. It reads
+ * as a sun and as an S, and the shift is the switch to the better card.
+ * By default it sits on a tile of sun like an app icon; `bare` draws just
+ * the shape in the current colour.
+ */
+export const MARK_TOP = "M6 31a19 19 0 0 1 38 0z";
+export const MARK_BOTTOM = "M58 33a19 19 0 0 1-38 0z";
+
+export function Mark({ size = 26, bare = false, className }: { size?: number; bare?: boolean; className?: string }) {
+  if (bare) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden className={className} fill="currentColor">
+        <path d={MARK_TOP} />
+        <path d={MARK_BOTTOM} />
+      </svg>
+    );
+  }
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden className={className}>
-      <path d="M10.1 34.1 52.86 25.01A22 22 0 0 0 10.1 34.1z" fill="currentColor" />
-      <path d="M53.9 29.9 11.14 38.99A22 22 0 0 0 53.9 29.9z" fill="currentColor" />
+      <rect width="64" height="64" rx="16" fill="var(--color-sol)" />
+      <g fill="#141517" transform="translate(32 32) scale(0.8) translate(-32 -32)">
+        <path d={MARK_TOP} />
+        <path d={MARK_BOTTOM} />
+      </g>
     </svg>
   );
 }
@@ -30,9 +49,9 @@ export function Mark({ size = 26, className }: { size?: number; className?: stri
 export function Wordmark({ tone = "dark" }: { tone?: "dark" | "light" }) {
   return (
     <span className={cx("inline-flex items-center gap-2.5", tone === "light" ? "text-day" : "text-ink")}>
-      <Mark size={26} className="text-sol" />
-      <span className="font-brand text-[17px] font-black tracking-[0.08em]" style={{ fontStretch: "125%" }}>
-        SORELIA
+      <Mark size={28} />
+      <span className="font-brand text-[22px] font-extrabold leading-none tracking-[-0.035em]" style={{ fontStretch: "112%" }}>
+        sorelia
       </span>
     </span>
   );
