@@ -343,7 +343,7 @@ function PayHere() {
             kinds, the answer), what it means on the right (the card, then
             the ranking). Narrower, the wrappers dissolve and the pieces
             fall into one column in reading order. */}
-        <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:justify-between lg:gap-10">
+        <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-10">
           <div className="order-1 flex min-w-0 flex-col gap-5 md:order-none md:col-span-2">
             <div className="relative">
               <label className="flex h-14 items-center gap-3 rounded-[16px] bg-frame-2 px-4 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06)] focus-within:shadow-[inset_0_0_0_1.5px_var(--color-day)]">
