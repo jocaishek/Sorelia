@@ -619,7 +619,7 @@ export function Logo({
         className={cx(
           "shrink-0 object-contain",
           dark &&
-            "[.on-dark_&]:brightness-0 [.on-dark_&]:invert [[data-theme=dark]_&]:brightness-0 [[data-theme=dark]_&]:invert",
+            "[[data-theme=dark]_&]:brightness-0 [[data-theme=dark]_&]:invert",
         )}
         style={{
           width: size,

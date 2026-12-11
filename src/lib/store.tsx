@@ -91,7 +91,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     const apply = () => {
       const dark = state.theme === "dark" || (state.theme === "auto" && media.matches);
       document.documentElement.dataset.theme = dark ? "dark" : "light";
-      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#000000" : "#121315");
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#000000" : "#e5e5e1");
     };
     apply();
     if (state.theme !== "auto") return;
