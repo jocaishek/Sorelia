@@ -2,7 +2,7 @@
 
 import { useRef, useState, useSyncExternalStore } from "react";
 import { Check, Copy, DownloadSimple, Export } from "@phosphor-icons/react";
-import { MARK_BOTTOM, MARK_TOP } from "./shell";
+import { markSvg } from "./shell";
 import { cx } from "./ui";
 
 /**
@@ -36,7 +36,9 @@ const SUN = "#ffc02e";
 const INK = "#141517";
 
 function fontVar(name: string, fallback: string) {
-  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const v = getComputedStyle(document.documentElement)
+    .getPropertyValue(name)
+    .trim();
   return v || fallback;
 }
 
@@ -63,9 +65,13 @@ function ridge(rand: () => number, base: number, rise: number, cliffs: number) {
     const y = pts[pts.length - 1][1];
     x += flat;
     // a flat top with a little grit along it
-    for (let i = 1; i <= 4; i++) pts.push([x - flat + (flat * i) / 4, y + (rand() - 0.5) * 6]);
+    for (let i = 1; i <= 4; i++)
+      pts.push([x - flat + (flat * i) / 4, y + (rand() - 0.5) * 6]);
     // then a cliff, up or down
-    const ny = Math.min(base + rise * 0.2, Math.max(base - rise, y + (rand() - 0.5) * rise * 1.3));
+    const ny = Math.min(
+      base + rise * 0.2,
+      Math.max(base - rise, y + (rand() - 0.5) * rise * 1.3),
+    );
     x += 8 + rand() * 22;
     pts.push([x, ny]);
   }
@@ -74,8 +80,7 @@ function ridge(rand: () => number, base: number, rise: number, cliffs: number) {
 
 /**
  * The scene behind the number: a desert at the hour the sun sits low,
- * layered buttes fading into haze, and the sun itself cut by the same
- * split as Sorelia's mark, its halves slid past each other.
+ * layered buttes fading into haze, and the sun low over them.
  */
 function scene(ctx: CanvasRenderingContext2D) {
   const rand = seeded(11);
@@ -102,15 +107,34 @@ function scene(ctx: CanvasRenderingContext2D) {
   ctx.translate(sx - 88, sy - 88);
   ctx.scale(176 / 64, 176 / 64);
   ctx.fillStyle = "#ffd36b";
-  ctx.fill(new Path2D(MARK_TOP));
-  ctx.fill(new Path2D(MARK_BOTTOM));
+  ctx.beginPath();
+  ctx.arc(32, 32, 24, 0, Math.PI * 2);
+  ctx.fill();
   ctx.restore();
 
   // Buttes, back to front: each layer nearer, darker and sharper.
   const layers = [
-    { base: horizon - 4, rise: 64, cliffs: 3, top: "#cf7d52", bottom: "#b0623f" },
-    { base: horizon + 40, rise: 92, cliffs: 2.4, top: "#8a4632", bottom: "#62342b" },
-    { base: horizon + 104, rise: 78, cliffs: 3.2, top: "#3e2422", bottom: "#271a1b" },
+    {
+      base: horizon - 4,
+      rise: 64,
+      cliffs: 3,
+      top: "#cf7d52",
+      bottom: "#b0623f",
+    },
+    {
+      base: horizon + 40,
+      rise: 92,
+      cliffs: 2.4,
+      top: "#8a4632",
+      bottom: "#62342b",
+    },
+    {
+      base: horizon + 104,
+      rise: 78,
+      cliffs: 3.2,
+      top: "#3e2422",
+      bottom: "#271a1b",
+    },
     { base: H - 24, rise: 60, cliffs: 4, top: "#1c1416", bottom: "#120e10" },
   ];
   for (const l of layers) {
@@ -167,21 +191,13 @@ async function draw(canvas: HTMLCanvasElement, s: ShareStory) {
 
   scene(ctx);
 
-  // The mark top left, on its tile of sun; the name top right.
-  ctx.save();
-  ctx.translate(64, 52);
-  ctx.scale(52 / 64, 52 / 64);
-  ctx.fillStyle = SUN;
-  ctx.beginPath();
-  ctx.roundRect(0, 0, 64, 64, 16);
-  ctx.fill();
-  ctx.translate(32, 32);
-  ctx.scale(0.8, 0.8);
-  ctx.translate(-32, -32);
-  ctx.fillStyle = INK;
-  ctx.fill(new Path2D(MARK_TOP));
-  ctx.fill(new Path2D(MARK_BOTTOM));
-  ctx.restore();
+  // The mark top left, the name top right.
+  const mark = new Image();
+  mark.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${markSvg("s")}</svg>`,
+  )}`;
+  await mark.decode().catch(() => {});
+  if (mark.complete && mark.naturalWidth) ctx.drawImage(mark, 64, 50, 56, 56);
   ctx.fillStyle = "#f3f0ea";
   ctx.font = `800 38px ${brand}`;
   stretch("semi-expanded");
@@ -214,7 +230,10 @@ async function draw(canvas: HTMLCanvasElement, s: ShareStory) {
   const rows = s.rows ?? [];
   let y = 404;
   ctx.font = `400 28px ${sans}`;
-  const col = x + 12 + Math.max(200, ...rows.map((r) => ctx.measureText(r.label).width + 48));
+  const col =
+    x +
+    12 +
+    Math.max(200, ...rows.map((r) => ctx.measureText(r.label).width + 48));
   for (const r of rows) {
     ctx.fillStyle = "#d9d1c6";
     ctx.font = `400 28px ${sans}`;
@@ -255,7 +274,11 @@ export function ShareButton({
   const [png, setPng] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   // The system share sheet exists on phones and some desktops; elsewhere Save and Copy carry it.
-  const canShare = useSyncExternalStore(noop, () => "share" in navigator, () => false);
+  const canShare = useSyncExternalStore(
+    noop,
+    () => "share" in navigator,
+    () => false,
+  );
 
   async function open() {
     dialog.current?.showModal();
@@ -267,14 +290,19 @@ export function ShareButton({
   }
 
   async function file() {
-    const blob = await new Promise<Blob | null>((r) => canvas.current?.toBlob(r, "image/png"));
-    return blob ? new File([blob], `${story.file}.png`, { type: "image/png" }) : null;
+    const blob = await new Promise<Blob | null>((r) =>
+      canvas.current?.toBlob(r, "image/png"),
+    );
+    return blob
+      ? new File([blob], `${story.file}.png`, { type: "image/png" })
+      : null;
   }
 
   async function share() {
     const f = await file();
     try {
-      if (f && navigator.canShare?.({ files: [f] })) await navigator.share({ files: [f], text: story.text });
+      if (f && navigator.canShare?.({ files: [f] }))
+        await navigator.share({ files: [f], text: story.text });
       else await navigator.share({ text: story.text });
     } catch {
       // Closing the share sheet is not an error worth showing.
@@ -318,7 +346,11 @@ export function ShareButton({
         <div className="p-5">
           <div className="mb-4 flex items-center justify-between gap-4">
             <h2 className="text-[16px] font-medium">Share a picture</h2>
-            <button type="button" onClick={() => dialog.current?.close()} className="press rounded-full px-3 py-1.5 text-[13px] text-ink-2 hover:bg-sunk">
+            <button
+              type="button"
+              onClick={() => dialog.current?.close()}
+              className="press rounded-full px-3 py-1.5 text-[13px] text-ink-2 hover:bg-sunk"
+            >
               Close
             </button>
           </div>
@@ -327,14 +359,24 @@ export function ShareButton({
           <div className="aspect-[1200/630] overflow-hidden rounded-[14px] bg-frame">
             {png && (
               // eslint-disable-next-line @next/next/no-img-element -- a picture drawn on this page
-              <img src={png} alt={`${story.label}: ${story.value}. ${story.detail}`} className="size-full" />
+              <img
+                src={png}
+                alt={`${story.label}: ${story.value}. ${story.detail}`}
+                className="size-full"
+              />
             )}
           </div>
-          <p className="mt-3 text-[12px] text-ink-3">Only the amount goes in the picture. No card numbers, no purchases.</p>
+          <p className="mt-3 text-[12px] text-ink-3">
+            Only the amount goes in the picture. No card numbers, no purchases.
+          </p>
 
           <div className="mt-4 flex flex-wrap gap-2">
             {canShare && (
-              <button type="button" onClick={share} className="press inline-flex h-10 items-center gap-2 rounded-full bg-ink px-4 text-[14px] font-medium text-paper hover:bg-ink/85">
+              <button
+                type="button"
+                onClick={share}
+                className="press inline-flex h-10 items-center gap-2 rounded-full bg-ink px-4 text-[14px] font-medium text-paper hover:bg-ink/85"
+              >
                 <Export size={16} aria-hidden />
                 Share
               </button>
@@ -344,7 +386,9 @@ export function ShareButton({
               download={`${story.file}.png`}
               className={cx(
                 "press inline-flex h-10 items-center gap-2 rounded-full px-4 text-[14px] font-medium",
-                canShare ? "bg-sunk text-ink shadow-[inset_0_0_0_1px_rgb(var(--hair)/0.08)] hover:bg-well" : "bg-ink text-paper hover:bg-ink/85",
+                canShare
+                  ? "bg-sunk text-ink shadow-[inset_0_0_0_1px_rgb(var(--hair)/0.08)] hover:bg-well"
+                  : "bg-ink text-paper hover:bg-ink/85",
               )}
             >
               <DownloadSimple size={16} aria-hidden />
@@ -355,7 +399,11 @@ export function ShareButton({
               onClick={copy}
               className="press inline-flex h-10 items-center gap-2 rounded-full bg-sunk px-4 text-[14px] font-medium text-ink shadow-[inset_0_0_0_1px_rgb(var(--hair)/0.08)] hover:bg-well"
             >
-              {copied ? <Check size={16} weight="bold" aria-hidden /> : <Copy size={16} aria-hidden />}
+              {copied ? (
+                <Check size={16} weight="bold" aria-hidden />
+              ) : (
+                <Copy size={16} aria-hidden />
+              )}
               {copied ? "Copied" : "Copy text"}
             </button>
           </div>
