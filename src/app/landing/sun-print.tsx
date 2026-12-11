@@ -7,9 +7,11 @@ import { useEffect, useRef } from "react";
  * print run would: a halftone edge that spills evenly past the rim as glow,
  * and inside, a dot screen in deep amber that grows toward the band.
  *
- * It moves slowly. The sun breathes, its ring of glow growing and shrinking
- * as one circle, and the dot screen inside turns about the sun's centre, so
- * the sun reads as turning. Dot sizes are set by where a dot is, not which
+ * It moves slowly. The disc is painted here too, deeper toward its edge as
+ * the real sun is, with a pool of brighter light drifting across it. The
+ * sun breathes, its ring of glow growing and shrinking as one circle, and
+ * the dot screen inside turns about the sun's centre, so the sun reads as
+ * turning. Dot sizes are set by where a dot is, not which
  * dot it is, so the shading stays put while the screen turns, and stays
  * clear of the copy and the example wallet. It pauses off screen and in a
  * background tab, and holds still under reduced motion. Without script the
@@ -18,6 +20,12 @@ import { useEffect, useRef } from "react";
  * The geometry mirrors .sun, .band and the copy in landing.module.css.
  */
 const SOL = "#ffc02e";
+/** The sun's edge, a little deeper, and the rim dots in the same colour. */
+const LIMB = "#f9b524";
+/** The drifting light. */
+const LIGHT = "255, 222, 128";
+/** Seconds for the light to drift round once. */
+const DRIFT = 16;
 const AMBER = "rgba(206, 132, 0, 0.5)";
 /** Frames a second; the motion is slow, so 30 is plenty. */
 const FPS = 30;
@@ -88,26 +96,61 @@ function paint(g: CanvasRenderingContext2D, k: Plan, t: number, still: boolean) 
   const TAU = Math.PI * 2;
   const { R, cx, cy, W, H } = k;
 
-  // The edge: full dots inside the rim, then shrinking to nothing as far
-  // out as the glow reaches in this breath.
+  // The disc: the brand yellow, deeper toward the edge, with a pool of
+  // light drifting across it on a slow loop, above the copy and around it.
+  g.save();
+  g.beginPath();
+  g.arc(cx, cy, R, 0, TAU);
+  g.clip();
+  const limb = g.createRadialGradient(cx, cy, 0, cx, cy, R);
+  limb.addColorStop(0, "#ffcb45");
+  limb.addColorStop(0.7, SOL);
+  limb.addColorStop(0.9, SOL);
+  // Deepest by where the rim dots start, so they match the disc there.
+  limb.addColorStop(0.975, LIMB);
+  limb.addColorStop(1, LIMB);
+  g.fillStyle = limb;
+  g.fillRect(0, cy - R, W, H);
+  g.restore();
+
+  // The edge: dots past the rim, shrinking to nothing as far out as the
+  // glow reaches in this breath.
   const breath = still ? 1 : 1 + 0.25 * Math.sin((t / BREATH) * TAU);
   const reach = k.glow * breath;
   const full = k.s * 0.72;
   const sun = new Path2D();
   for (let i = 0; i < k.edge.length; i += 3) {
+    // Dots a row or so inside the rim stay full size, so the first row
+    // past it overlaps the disc and no paper shows between them.
     const past = k.edge[i + 2];
-    let r = full;
-    if (past > 0) {
-      const f = 1 - past / reach;
-      if (f <= 0) continue;
-      r = full * Math.sqrt(f * f * (3 - 2 * f));
-      if (r < 0.4) continue;
-    }
+    if (past < -k.s * 1.5) continue;
+    const f = Math.min(1, 1 - past / reach);
+    if (f <= 0) continue;
+    const r = full * Math.sqrt(f * f * (3 - 2 * f));
+    if (r < 0.4) continue;
     sun.moveTo(k.edge[i] + r, k.edge[i + 1]);
     sun.arc(k.edge[i], k.edge[i + 1], r, 0, TAU);
   }
-  g.fillStyle = SOL;
+  g.fillStyle = LIMB;
   g.fill(sun);
+
+  // The light, over the disc and the dots that overlap its rim alike.
+  g.save();
+  g.beginPath();
+  g.arc(cx, cy, R, 0, TAU);
+  g.clip();
+  const a = still ? 0.6 : (t / DRIFT) * TAU;
+  const spread = k.phone ? 150 : 420;
+  const lx = cx + spread * Math.sin(a);
+  const ly = cy - R + (k.phone ? 130 : 170) + (k.phone ? 40 : 70) * Math.sin(a * 2);
+  const lr = k.phone ? 240 : 460;
+  const light = g.createRadialGradient(lx, ly, 0, lx, ly, lr);
+  light.addColorStop(0, `rgba(${LIGHT}, 0.75)`);
+  light.addColorStop(0.45, `rgba(${LIGHT}, 0.32)`);
+  light.addColorStop(1, `rgba(${LIGHT}, 0)`);
+  g.fillStyle = light;
+  g.fillRect(0, cy - R, W, H);
+  g.restore();
 
   // The screen: a square grid of dots, set at 45 degrees and turning about
   // the sun's centre. Only the part on the page is walked.
