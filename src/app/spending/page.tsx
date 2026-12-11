@@ -158,7 +158,7 @@ function MonthHero({
 
           {/* What the cards paid back on it: the reason this app exists. */}
           <p className="flex items-baseline gap-2 text-[14px] text-day-2">
-            <span className="text-[22px] font-medium tracking-[-0.02em] text-sol tabular-nums">
+            <span className="text-[22px] font-medium tracking-[-0.02em] text-sun-ink tabular-nums">
               {money(month.earned)}
             </span>
             earned back · {pct(back)}

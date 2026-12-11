@@ -119,7 +119,7 @@ export function Shell({ children, notFound = false }: { children: ReactNode; not
       </div>
 
       {/* Phones: the four pages along the bottom, on the frame. */}
-      <nav aria-label="Main" className="on-dark fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-40 grid grid-cols-4 rounded-[20px] bg-frame p-1 shadow-[0_10px_30px_-10px_rgb(0_0_0/0.5)] md:hidden">
+      <nav aria-label="Main" className="on-dark fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-40 grid grid-cols-4 rounded-[20px] bg-frame p-1 shadow-[0_10px_30px_-10px_rgb(0_0_0/0.5)] md:hidden [[data-theme=light]_&]:bg-tile [[data-theme=light]_&]:shadow-[0_0_0_1px_rgb(20_21_23/0.06),0_10px_28px_-10px_rgb(20_21_23/0.3)]">
         {NAV.map((n) => {
           const Icon = n.icon;
           const on = active(path, n.href);
@@ -130,7 +130,7 @@ export function Shell({ children, notFound = false }: { children: ReactNode; not
               aria-current={on ? "page" : undefined}
               className={cx(
                 "press flex h-[52px] flex-col items-center justify-center gap-0.5 rounded-[16px] text-[12px] font-medium",
-                on ? "bg-paper text-ink" : "text-day-2",
+                on ? "bg-day text-frame" : "text-day-2",
               )}
             >
               <Icon size={20} weight={on ? "fill" : "regular"} aria-hidden />
