@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Shell } from "@/components/shell";
 import { PurchaseList } from "@/components/purchase-list";
+import { ShareButton } from "@/components/share";
 import { Delta, Dot, More, Num, Page, Tile } from "@/components/ui";
 import { MonthBars, ShareBar } from "@/components/charts";
 import {
@@ -130,12 +131,33 @@ function MonthHero({
   return (
     <Tile dark span={12} label={`${month.long} summary`}>
       <div className="grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12">
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col justify-between gap-6">
           <div>
-            <p className="text-[14px] text-day-2">
-              Spent in {month.long}
-              {month.partial ? " so far" : ""}
-            </p>
+            <div className="flex items-center justify-between gap-4">
+              <p className="text-[14px] text-day-2">
+                Spent in {month.long}
+                {month.partial ? " so far" : ""}
+              </p>
+              <ShareButton
+                dark
+                icon
+                className="-my-2 -mr-2"
+                story={{
+                  label: `Earned back in ${month.long}${month.partial ? " so far" : ""}`,
+                  value: `+${money(month.earned)}`,
+                  detail: `${pct(back)} back on ${money(value)} spent`,
+                  rows: [
+                    { label: "Back", value: pct(back), sun: true },
+                    { label: "Spent", value: money0(value) },
+                    ...(rows[0]
+                      ? [{ label: "Most on", value: CAT_LABEL[rows[0].cat] }]
+                      : []),
+                  ],
+                  text: `My cards paid me back ${money(month.earned)} in ${month.long}, ${pct(back)} of what I spent.`,
+                  file: `sorelia-${month.long.toLowerCase()}`,
+                }}
+              />
+            </div>
             <p className="mt-2 text-[52px] leading-none text-day">
               <Num value={value} format={money} className="figure" cents />
             </p>
@@ -156,16 +178,20 @@ function MonthHero({
             )}
           </div>
 
-          {/* What the cards paid back on it: the reason this app exists. */}
-          <p className="flex items-baseline gap-2 text-[14px] text-day-2">
-            <span className="text-[22px] font-medium tracking-[-0.02em] text-sun-ink tabular-nums">
-              {money(month.earned)}
+          {/* What the cards paid back on it, the reason this app exists,
+              set on a block of sun like a trader's result card. */}
+          <div className="flex items-center gap-3">
+            <span className="bg-sol px-2.5 py-1 text-[22px] font-medium leading-none tracking-[-0.02em] text-[#141517] tabular-nums">
+              +{money(month.earned)}
             </span>
-            earned back · {pct(back)}
-          </p>
+            <span className="flex flex-col text-[13px] leading-[1.3]">
+              <span className="text-day">earned back</span>
+              <span className="text-day-3 tabular-nums">{pct(back)} of spending</span>
+            </span>
+          </div>
 
           {/* Where it went, in the category colours, biggest first. */}
-          <div className="mt-auto">
+          <div>
             <ShareBar
               height={12}
               parts={rows.map((r) => ({
