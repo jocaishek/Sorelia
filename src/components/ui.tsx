@@ -76,7 +76,7 @@ export function Tile({
       aria-label={label ?? (typeof title === "string" ? title : undefined)}
       className={cx(
         "relative flex min-w-0 flex-col rounded-[var(--radius-tile)] p-5 lg:p-6",
-        dark ? "on-dark bg-frame text-day" : "bg-tile text-ink shadow-[var(--shadow-tile)]",
+        dark ? "on-dark bg-frame text-day shadow-[var(--shadow-tile)]" : "bg-tile text-ink shadow-[var(--shadow-tile)]",
         SPAN[span],
         className,
       )}
@@ -126,7 +126,7 @@ export function Segmented<T extends string>({
               "press h-11 rounded-full px-4 text-[14px] font-medium lg:h-8 lg:px-3.5 lg:text-[13px]",
               on
                 ? dark
-                  ? "bg-day text-ink"
+                  ? "bg-day text-frame"
                   : "bg-raised text-ink shadow-[0_1px_2px_rgb(var(--hair)/0.12)]"
                 : dark
                   ? "text-day-2 hover:text-day"
