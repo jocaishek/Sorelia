@@ -1,0 +1,106 @@
+.page {
+  color-scheme: light;
+  --color-paper: #f3f3f1;
+  --color-ink: #141517;
+  --color-ink-2: #53565c;
+  --color-ink-3: #696c73;
+  min-height: 100svh;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.nav {
+  max-width: 1312px;
+  margin: 0 auto;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--radius-control);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.doc {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 96px 32px 128px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-ink-2);
+}
+
+.h1 {
+  margin: 0;
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: var(--color-ink);
+}
+
+.updated {
+  margin: 20px 0 40px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-ink-3);
+}
+
+.doc h2 {
+  margin: 48px 0 12px;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+
+.doc p {
+  margin: 0 0 16px;
+}
+
+.foot {
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: 24px 0 40px;
+  display: flex;
+  gap: 24px;
+  border-top: 1px solid rgb(20 21 23 / 0.1);
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+
+.foot span {
+  margin-left: auto;
+}
+
+.foot a:hover {
+  color: var(--color-ink);
+}
+
+@media (max-width: 900px) {
+  .nav {
+    padding: 20px;
+  }
+  .doc {
+    padding: 64px 20px 96px;
+    font-size: 16px;
+  }
+  .h1 {
+    font-size: 40px;
+  }
+  .foot {
+    margin: 0 20px;
+    padding: 24px 0 32px;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+}

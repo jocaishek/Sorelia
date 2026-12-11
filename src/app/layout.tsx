@@ -23,13 +23,13 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-const THEME_SCRIPT = `try{var s=JSON.parse(localStorage.getItem("sorelia:v1")||"{}");if(location.pathname==="/"&&!s.onboarded){location.replace("/welcome")}var t=s.theme||"light";if(t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}`;
+const THEME_SCRIPT = `try{var s=JSON.parse(localStorage.getItem("sorelia:v1")||"{}");if(location.pathname==="/"&&!s.onboarded){location.replace("/landing")}var t=s.theme||"light";if(t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable} ${brand.variable}`} data-theme="light" suppressHydrationWarning>
       <head>
-        {/* Before the first paint: send first visits to the welcome flow, and
+        {/* Before the first paint: send first visits to the landing page, and
             set the saved theme so a dark page never flashes light. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
