@@ -4,7 +4,11 @@ import { useState } from "react";
 import type { Cat } from "@/lib/sample";
 import { CAT_COLOR } from "@/lib/sample";
 import { CHAINS } from "@/lib/chains";
-import TONE from "./logo-tone.json";
+import TONE_D from "./logo-tone.json";
+import TONE_W from "./logo-tone-w.json";
+
+/** Marks drawn in near-black, from both logo folders. */
+const TONE: Record<string, string> = { ...TONE_D, ...TONE_W };
 import { cx } from "./ui";
 
 /**
@@ -1291,9 +1295,7 @@ export function Logo({
 
   // Near-black marks would vanish on the dark tile, so there they turn white.
   const dark =
-    (TONE as Record<string, string>)[
-      src?.replace(/^\/logos\//, "").replace(/\.\w+$/, "") ?? ""
-    ] === "dark";
+    TONE[src?.replace(/^\/logos\//, "").replace(/\.\w+$/, "") ?? ""] === "dark";
   if (src && !failed) {
     return (
       // eslint-disable-next-line @next/next/no-img-element -- remote brand icons at a fixed small size
