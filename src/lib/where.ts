@@ -3,7 +3,11 @@
  * what the engine needs, and the engine's answer back into wallet cards.
  * The rules live in pick.ts; the store codes in place-codes.ts.
  */
+import { chainCodes } from "./chain-codes";
 import { CODES } from "./place-codes";
+
+/** A store's codes: researched where we have them, else from its kind. */
+const codesOf = (name: string) => CODES[name] ?? chainCodes(name);
 import {
   decide,
   hedge,
@@ -20,6 +24,7 @@ import {
   CARD,
   DECEMBER,
   PLACES,
+  placeNamed,
   PROGRAM,
   USUAL,
   WALLET,
@@ -34,8 +39,8 @@ const KEYS = WALLET.map((c) => c.id as CardKey);
 
 /** A listed store: its ways of paying, hedged by how sure the research is. */
 export function placeFor(name: string): Place | undefined {
-  const codes = CODES[name];
-  const p = PLACES.find((x) => x.name === name);
+  const codes = codesOf(name);
+  const p = placeNamed(name);
   if (!codes || !p) return undefined;
   return {
     outcomes: hedge(codes.ways, codes.conf, codes.alt),
@@ -122,11 +127,15 @@ export const KIND_CHIPS: {
 /** How many kinds show before "More": the everyday ones. */
 export const COMMON_KINDS = 6;
 
-/** Every listed store of a category, equally likely, for kinds with no fixed code. */
+/**
+ * Every researched store of a category, equally likely, for kinds with no
+ * fixed code. The wider list only knows a code per kind of business, so it
+ * stays out of the average.
+ */
 function categoryOutcomes(cat: Cat): Outcome[] {
-  const names = PLACES.filter((p) => p.cat === cat && !p.only && !p.fee).map(
-    (p) => p.name,
-  );
+  const names = PLACES.filter(
+    (p) => p.cat === cat && !p.only && !p.fee && CODES[p.name],
+  ).map((p) => p.name);
   return names.flatMap((n) =>
     CODES[n].ways.map((w) => ({ ...w, p: w.p / names.length })),
   );

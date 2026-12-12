@@ -3,7 +3,12 @@
 import { useState } from "react";
 import type { Cat } from "@/lib/sample";
 import { CAT_COLOR } from "@/lib/sample";
-import TONE from "./logo-tone.json";
+import { CHAINS } from "@/lib/chains";
+import TONE_D from "./logo-tone.json";
+import TONE_W from "./logo-tone-w.json";
+
+/** Marks drawn in near-black, from both logo folders. */
+const TONE: Record<string, string> = { ...TONE_D, ...TONE_W };
 import { cx } from "./ui";
 
 /**
@@ -1020,7 +1025,7 @@ const DOMAIN: Record<string, string> = {
   "lane bryant": "lanebryant.com",
   torrid: "local:torrid-com",
   hollister: "hollisterco.com",
-  "aéropostale": "local:aeropostale-com",
+  aéropostale: "local:aeropostale-com",
   zumiez: "zumiez.com",
   "hot topic": "hottopic.com",
   aritzia: "aritzia.com",
@@ -1041,7 +1046,7 @@ const DOMAIN: Record<string, string> = {
   "louis vuitton": "louisvuitton.com",
   gucci: "gucci.com",
   chanel: "chanel.com",
-  "hermès": "hermes.com",
+  hermès: "hermes.com",
   prada: "prada.com",
   cartier: "cartier.com",
   "kay jewelers": "kay.com",
@@ -1153,7 +1158,7 @@ const DOMAIN: Record<string, string> = {
   "marcus theatres": "marcustheatres.com",
   "harkins theatres": "harkins.com",
   "studio movie grill": "studiomoviegrill.com",
-  "cinépolis": "cinepolisusa.com",
+  cinépolis: "cinepolisusa.com",
   golfnow: "golfnow.com",
   "24 hour fitness": "24hourfitness.com",
   "gold's gym": "goldsgym.com",
@@ -1242,13 +1247,21 @@ const DOMAIN: Record<string, string> = {
 
 /** Sharper copies than the favicon service has for these brands. */
 
+/** The wider store list's sites, by name; only exact names use them. */
+let chainSite: Map<string, string> | undefined;
+const KEYS = Object.keys(DOMAIN).sort((a, b) => b.length - a.length);
+
 /** Which brand a name is about: "Uber Cash" is Uber, "Chase Travel hotel credit" is Chase. */
 function brandOf(name: string) {
   const n = name.toLowerCase();
   if (DOMAIN[n]) return n;
-  const keys = Object.keys(DOMAIN).sort((a, b) => b.length - a.length);
+  // A listed chain uses its own site's logo or none: "Apple Annie's"
+  // must not borrow Apple's.
+  chainSite ??= new Map(CHAINS.map((c) => [c[0].toLowerCase(), c[4]]));
+  const site = chainSite.get(n);
+  if (site !== undefined) return site ? `site:${site}` : undefined;
   return (
-    keys.find((k) => n.startsWith(k) || n.includes(` ${k}`)) ??
+    KEYS.find((k) => n.startsWith(k) || n.includes(` ${k}`)) ??
     (n.includes("disney") ? "disney" : undefined)
   );
 }
@@ -1259,6 +1272,9 @@ const VECTOR = new Set(["starbucks.com"]);
 export function logoUrl(name: string) {
   const brand = brandOf(name);
   if (!brand) return undefined;
+  // The wider list's logos are small WebP files of their own.
+  if (brand.startsWith("site:"))
+    return `/logos/w/${brand.slice(5).replace(/[^a-z0-9]+/g, "-")}.webp`;
   const domain = DOMAIN[brand];
   if (domain.startsWith("local:")) return `/logos/${domain.slice(6)}.png`;
   if (VECTOR.has(domain)) return `/logos/d/${domain.replace(/\./g, "-")}.svg`;
@@ -1279,7 +1295,7 @@ export function Logo({
 
   // Near-black marks would vanish on the dark tile, so there they turn white.
   const dark =
-    (TONE as Record<string, string>)[src?.slice(7, -4) ?? ""] === "dark";
+    TONE[src?.replace(/^\/logos\//, "").replace(/\.\w+$/, "") ?? ""] === "dark";
   if (src && !failed) {
     return (
       // eslint-disable-next-line @next/next/no-img-element -- remote brand icons at a fixed small size
