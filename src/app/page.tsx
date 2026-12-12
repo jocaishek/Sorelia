@@ -478,20 +478,34 @@ function PayHere() {
             aria-live="polite"
             aria-atomic="true"
           >
-            <div>
+            {/* On a phone the big card sits below the fold, so the card to
+                use also shows here, beside its name. */}
+            <div className="flex items-center gap-4">
+            <div className="min-w-0 flex-1">
               <p className="flex items-center gap-2 text-[14px] text-day-2">
                 {place && <Logo name={place} cat={cat} size={22} />}
                 {place
                   ? `At ${place}${noCard || losing ? "" : ", use"}`
                   : `${kindInfo.phrase}, use`}
               </p>
-              <p className="mt-1 text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-day md:text-[36px] lg:text-[44px]">
+              <p className="mt-1 text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-day md:text-[36px] lg:text-[44px]">
                 {noCard
                   ? "No card works here"
                   : losing
                     ? "Pay from your bank"
                     : best.short}
               </p>
+            </div>
+            <div
+              key={best.id}
+              aria-hidden
+              className={cx(
+                "w-[46%] max-w-[240px] shrink-0 [animation:rise_360ms_var(--ease-out)] md:hidden",
+                (noCard || losing) && "brightness-[0.55] saturate-[0.4]",
+              )}
+            >
+              <CardArt card={best} priority />
+            </div>
             </div>
             {/* Two figures under the answer, like the balance and due-date
                 tiles under a card in a wallet app. */}
@@ -578,7 +592,7 @@ function PayHere() {
           )}
         </div>
         <div className="contents">
-          <div className="order-4 flex items-center justify-center md:order-none md:col-start-2 md:row-start-2 md:self-center">
+          <div className="order-4 hidden items-center justify-center md:order-none md:col-start-2 md:row-start-2 md:flex md:self-center">
             {/* Just the card to use, on its own. The ranked list under it
                 shows the rest of the wallet. A blurred copy underneath stands in for the light the
                 card throws on the table. */}

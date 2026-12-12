@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Wordmark } from "@/components/shell";
@@ -262,10 +262,6 @@ function Rules({ rules }: { rules: StoreRules }) {
 /* --------------------------------------------------------------- fee check */
 
 function Fees({ fees }: { fees: FeeChecks }) {
-  const top = Math.ceil(Math.max(...fees.rows.map((r) => r.extra + r.credits)) / 100) * 100;
-  const x = (n: number) => `${(Math.max(0, n) / top) * 100}%`;
-  const span = (from: number, to: number): CSSProperties => ({ left: x(from), width: x(to - from) });
-
   return (
     <section id="fees" className={s.fees}>
       <div className={s.secIn}>
@@ -278,47 +274,39 @@ function Fees({ fees }: { fees: FeeChecks }) {
         </div>
 
         <div className={s.feeGrid}>
-          <ol className={s.feeRows}>
-            {fees.rows.map((r) => {
-              const gross = r.extra + r.credits;
-              return (
-                <li key={r.no} className={s.feeRow}>
-                  <div className={s.feeHead}>
+          {/* One row per card, read across: what it earned over a 2% card,
+              the credits used, the fee, and where that leaves it. */}
+          <table className={s.feeTable}>
+            <thead>
+              <tr>
+                <th scope="col">Card</th>
+                <th scope="col" className={s.spent}>Spent on it</th>
+                <th scope="col">Extra vs 2%</th>
+                <th scope="col">Credits</th>
+                <th scope="col">Fee</th>
+                <th scope="col">Net</th>
+              </tr>
+            </thead>
+            <tbody>
+              {fees.rows.map((r) => (
+                <tr key={r.no}>
+                  <th scope="row">
                     <span className={s.feeName}>{CARD_NAMES[r.no - 1]}</span>
-                    <span className={s.feeMeta}>
-                      {money0(r.fee)} fee · {money0(r.spent)} spent on it
-                    </span>
-                  </div>
-                  <div className={s.feeNet}>
-                    <span className={s.netNum}>{signed(r.net)}</span>
                     <span className={s.verdict} data-v={r.verdict}>
                       {VERDICT[r.verdict]}
                     </span>
-                  </div>
-                  <div className={s.track} aria-hidden>
-                    <span className={s.segExtra} style={span(0, r.extra)} />
-                    <span className={s.segCredits} style={span(r.extra, gross)} />
-                    <span className={s.segFee} style={span(r.net, gross)} />
-                    <span className={s.netMark} style={{ left: x(r.net) }} />
-                  </div>
-                  <p className={s.feeSum}>
-                    <span>
-                      <i className={s.keyExtra} />
-                      {signed(r.extra)} over a 2% card
-                    </span>
-                    <span>
-                      <i className={s.keyCredits} />
-                      {signed(r.credits)} credits used
-                    </span>
-                    <span>
-                      <i className={s.keyFee} />
-                      {signed(-r.fee)} fee
-                    </span>
-                  </p>
-                </li>
-              );
-            })}
-          </ol>
+                  </th>
+                  <td className={s.spent}>{money0(r.spent)}</td>
+                  <td>{signed(r.extra)}</td>
+                  <td>{signed(r.credits)}</td>
+                  <td>{signed(-r.fee)}</td>
+                  <td className={s.net} data-v={r.verdict}>
+                    {signed(r.net)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
 
           <aside className={s.credits}>
             <span className={s.creditsNum}>{money(fees.creditsLeft)}</span>
@@ -338,17 +326,16 @@ function Fees({ fees }: { fees: FeeChecks }) {
 
 /* ------------------------------------------------------------------- end */
 
-/** The mark in ink, for standing on the sun, where the yellow one vanishes. */
+/**
+ * The mark in ink, for standing on the sun, where the yellow one vanishes:
+ * the disc above the horizon band and the sliver below it, drawn as two
+ * shapes rather than a mask, which some phone browsers skip.
+ */
 function InkMark() {
   return (
     <svg width={28} height={28} viewBox="0 0 64 64" aria-hidden>
-      <defs>
-        <mask id="ink-mark">
-          <rect width="64" height="64" fill="#fff" />
-          <rect y="41" width="64" height="5" fill="#000" />
-        </mask>
-      </defs>
-      <circle cx="32" cy="32" r="26" fill="currentColor" mask="url(#ink-mark)" />
+      <path d="M7.61 41A26 26 0 1 1 56.39 41Z" fill="currentColor" />
+      <path d="M10.09 46H53.91A26 26 0 0 1 10.09 46Z" fill="currentColor" />
     </svg>
   );
 }
@@ -369,6 +356,7 @@ function End({ tryIt }: { tryIt: () => void }) {
         </div>
       </div>
       <div className={s.endSun} aria-hidden />
+      <SunPrint kind="end" className={s.endPrint} />
       <footer className={s.foot}>
         <div className={s.footTop}>
           <div className={s.footBrand}>

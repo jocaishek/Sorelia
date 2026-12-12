@@ -632,8 +632,8 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* The fee check: per card, the rewards over a 2% card and the credits used,
-   with the fee taken back off them, hatched, to where the card nets out. */
+/* The fee check, as a table: one row per card, read across from what it
+   earned over a 2% card to where it nets out once the fee comes off. */
 .feeGrid {
   margin-top: 64px;
   display: grid;
@@ -642,55 +642,57 @@
   align-items: start;
 }
 
-.feeRows {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.feeTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.feeTable th,
+.feeTable td {
+  padding: 20px 0 20px 16px;
   border-bottom: 1px solid rgb(20 21 23 / 0.1);
+  text-align: right;
+  vertical-align: baseline;
+  white-space: nowrap;
 }
 
-.feeRow {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  row-gap: 16px;
-  padding: 28px 0;
-  border-top: 1px solid rgb(20 21 23 / 0.1);
+.feeTable th:first-child {
+  padding-left: 0;
+  text-align: left;
 }
 
-.feeRow:first-child {
+.feeTable thead th {
   padding-top: 0;
-  border-top: 0;
-}
-
-.feeHead,
-.feeNet {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.feeNet {
-  align-items: flex-end;
-}
-
-.feeName {
-  font-size: 20px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-
-.feeMeta {
-  font-family: var(--font-mono);
-  font-size: 12px;
+  padding-bottom: 12px;
+  font-size: 13px;
+  font-weight: 400;
   color: var(--color-ink-3);
 }
 
-.netNum {
+.feeTable td {
   font-family: var(--font-mono);
-  font-size: 32px;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  color: var(--color-ink-2);
+}
+
+.feeTable tbody th {
+  font-weight: 400;
+}
+
+.feeTable tbody th > span {
+  display: block;
+}
+
+.feeTable tbody th > span + span {
+  margin-top: 4px;
+}
+
+.feeName {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
 }
 
 .verdict {
@@ -698,76 +700,25 @@
   font-weight: 500;
 }
 
-.verdict[data-v="keep"] {
+.verdict[data-v="keep"],
+.net[data-v="keep"] {
   color: var(--color-gain);
 }
 
-.verdict[data-v="close"] {
+.verdict[data-v="close"],
+.net[data-v="close"] {
   color: var(--color-sol-deep);
 }
 
-.verdict[data-v="review"] {
+.verdict[data-v="review"],
+.net[data-v="review"] {
   color: var(--color-miss);
 }
 
-.track {
-  grid-column: 1 / -1;
-  position: relative;
-  height: 20px;
-  border-radius: 4px;
-  overflow: hidden;
-  background: rgb(20 21 23 / 0.06);
-}
-
-.track span {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-}
-
-.segExtra,
-.keyExtra {
-  background: var(--color-sol);
-}
-
-.segCredits,
-.keyCredits {
-  background: var(--color-sol-soft);
-  box-shadow: inset 0 0 0 1px var(--color-sol);
-}
-
-.segFee,
-.keyFee {
-  background: repeating-linear-gradient(135deg, rgb(20 21 23 / 0.6) 0 1.5px, transparent 1.5px 5px);
-}
-
-.netMark {
-  width: 2px;
-  margin-left: -1px;
-  background: var(--color-ink);
-}
-
-.feeSum {
-  grid-column: 1 / -1;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--color-ink-2);
-}
-
-.feeSum span {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.feeSum i {
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
+.feeTable .net {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 .credits {
@@ -862,6 +813,22 @@
   background: var(--color-sol);
 }
 
+/* Once the canvas has painted the sun it takes over, breathing like the
+   one at the top. */
+.end:has(.endPrint[data-live]) .endSun {
+  visibility: hidden;
+}
+
+.endPrint {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 /* Its edge breaks into halftone dots that fade into the ink. */
 .endSun::before {
   content: "";
@@ -878,7 +845,8 @@
   .end {
     view-timeline: --end block;
   }
-  .endSun {
+  .endSun,
+  .endPrint {
     animation: set linear both;
     animation-timeline: --end;
     animation-range: entry 0% entry 100%;
@@ -973,7 +941,8 @@
   .print,
   .use b,
   .pct,
-  .endSun {
+  .endSun,
+  .endPrint {
     animation: none;
   }
 }
@@ -1038,6 +1007,8 @@
   .kinds {
     flex: 0 0 100%;
     padding: 0 20px;
+    scroll-padding: 0 20px;
+    mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 32px), transparent);
   }
   .answer {
     flex: 0 0 100%;
@@ -1168,11 +1139,24 @@
     grid-template-columns: 1fr;
     gap: 40px;
   }
-  .feeName {
-    font-size: 18px;
+  .feeTable th,
+  .feeTable td {
+    padding: 16px 0 16px 10px;
   }
-  .netNum {
-    font-size: 26px;
+  .feeTable td {
+    font-size: 13px;
+  }
+  .feeTable .net {
+    font-size: 16px;
+  }
+  .feeName {
+    font-size: 16px;
+  }
+  .verdict {
+    font-size: 12px;
+  }
+  .spent {
+    display: none;
   }
   .end {
     height: 880px;
