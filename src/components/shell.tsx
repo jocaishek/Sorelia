@@ -168,7 +168,7 @@ export function Shell({
           </Link>
         </header>
 
-        <div className="flex-1 rounded-t-[28px] bg-paper pb-28 md:rounded-[22px] md:pb-0">
+        <div className="flex-1 rounded-t-[28px] bg-paper pb-[calc(7.5rem+env(safe-area-inset-bottom))] md:rounded-[22px] md:pb-0">
           {carriesBalance && (
             <aside
               role="note"
@@ -193,7 +193,12 @@ export function Shell({
         </div>
       </div>
 
-      {/* Phones: the four pages along the bottom, on the frame. */}
+      {/* Phones: the four pages along the bottom, on the frame. The page
+          fades out under the bar, so no text shows in the gap below it. */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-[calc(56px+max(12px,env(safe-area-inset-bottom)))] bg-linear-to-t from-paper from-60% to-transparent md:hidden"
+      />
       <nav
         aria-label="Main"
         className="on-dark fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-40 grid grid-cols-4 rounded-[20px] bg-frame p-1 shadow-[0_10px_30px_-10px_rgb(0_0_0/0.5)] md:hidden [[data-theme=light]_&]:bg-tile [[data-theme=light]_&]:shadow-[0_0_0_1px_rgb(20_21_23/0.06),0_10px_28px_-10px_rgb(20_21_23/0.3)]"

@@ -44,19 +44,29 @@ interface Plan {
   glow: number;
   /** How far the disc draws in at the bottom of a breath. */
   ebb: number;
+  /** Whether to paint the turning dot screen inside the disc. */
+  screen: boolean;
 }
 
-function plan(W: number, H: number): Plan {
+/**
+ * "hero" is the sun behind the headline. "end" is the low sun the footer
+ * stands on: the same breathing disc and halftone edge, far bigger, with no
+ * dot screen inside so the footer text stays clean. Mirrors .endSun.
+ */
+export type SunKind = "hero" | "end";
+
+function plan(W: number, H: number, kind: SunKind): Plan {
   const phone = W <= 900;
-  const R = phone ? 450 : 820;
+  const end = kind === "end";
+  const R = end ? 2000 : phone ? 450 : 820;
   const cx = W / 2;
-  const cy = (phone ? 300 : 372) + R;
+  const cy = (end ? (phone ? 432 : 488) : phone ? 300 : 372) + R;
   const s = phone ? 6 : 7;
   // Even all the way round, and short enough at the top to stay off the
   // headline even at the top of a breath. The disc only ever draws in from
   // its resting size, never past it, so it never nears the headline.
-  const glow = phone ? 30 : 40;
-  const ebb = phone ? 10 : 16;
+  const glow = end ? (phone ? 44 : 56) : phone ? 30 : 40;
+  const ebb = end ? (phone ? 16 : 22) : phone ? 10 : 16;
   const lap = s * 3;
   const edge: number[] = [];
   for (let y = Math.max(0, cy - R - glow * 1.3); y < H; y += s) {
@@ -83,6 +93,7 @@ function plan(W: number, H: number): Plan {
     s,
     glow,
     ebb,
+    screen: !end,
   };
 }
 
@@ -120,6 +131,7 @@ function paint(g: CanvasRenderingContext2D, k: Plan, t: number, still: boolean) 
     sun.arc(k.edge[i], k.edge[i + 1], r, 0, TAU);
   }
   g.fill(sun);
+  if (!k.screen) return;
 
   // The screen: a square grid of dots at 45 degrees, turning about the
   // sun's centre. Only the part on the page is walked.
@@ -154,7 +166,7 @@ function paint(g: CanvasRenderingContext2D, k: Plan, t: number, still: boolean) 
   g.fill(screen);
 }
 
-export function SunPrint({ className }: { className?: string }) {
+export function SunPrint({ className, kind = "hero" }: { className?: string; kind?: SunKind }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -172,7 +184,7 @@ export function SunPrint({ className }: { className?: string }) {
     const now = () => (performance.now() - start) / 1000;
 
     const size = () => {
-      k = plan(host.clientWidth, host.clientHeight);
+      k = plan(host.clientWidth, host.clientHeight, kind);
       canvas.width = Math.round(k.W * k.dpr);
       canvas.height = Math.round(k.H * k.dpr);
       paint(g, k, now(), calm.matches);
@@ -215,7 +227,7 @@ export function SunPrint({ className }: { className?: string }) {
       document.removeEventListener("visibilitychange", run);
       calm.removeEventListener("change", run);
     };
-  }, []);
+  }, [kind]);
 
   return <canvas ref={ref} className={className} aria-hidden />;
 }

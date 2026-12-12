@@ -205,10 +205,10 @@ export function Welcome() {
       <div className="mx-auto flex w-full max-w-[1280px] gap-4 md:p-4 lg:gap-6 lg:p-6">
         {/* The picture for each step. Wide screens only; phones get it inline. */}
         <section
-          aria-hidden
+          aria-hidden={step !== 2}
           className="relative hidden min-w-0 flex-1 overflow-hidden rounded-[28px] bg-well md:block"
         >
-          <Stage step={step} picked={picked} mode={mode} />
+          <Stage step={step} picked={picked} mode={mode} onToggle={toggle} />
         </section>
 
         <section className="flex w-full min-w-0 flex-col px-5 pb-[max(env(safe-area-inset-bottom),16px)] pt-[max(env(safe-area-inset-top),12px)] md:w-[420px] md:shrink-0 md:px-4 md:py-4 lg:w-[460px]">
@@ -226,7 +226,7 @@ export function Welcome() {
             <div
               className={cx(
                 "flex flex-col gap-3",
-                step >= 2 ? "pt-8 md:pt-16" : "md:mt-auto",
+                step >= 2 ? "pt-4 md:pt-16" : "md:mt-auto",
               )}
             >
               {step === 0 && (
@@ -340,10 +340,12 @@ function Stage({
   step,
   picked,
   mode,
+  onToggle,
 }: {
   step: number;
   picked: string[];
   mode: Mode;
+  onToggle?: (id: string) => void;
 }) {
   const ids = picked.length ? picked : SAMPLE;
   return (
@@ -353,7 +355,7 @@ function Stage({
     >
       {step === 0 && <Stack ids={["citi-dc", "csp", "bcp", "amex-gold"]} />}
       {step === 1 && <Demo />}
-      {step === 2 && <WalletStack ids={picked} />}
+      {step === 2 && <WalletStack ids={picked} onToggle={onToggle} />}
       {step === 3 && <PointsWorth mode={mode} />}
       {step === 4 && <Stack ids={ids} />}
     </div>
@@ -472,8 +474,9 @@ function Stack({ ids }: { ids: string[] }) {
       onPointerLeave={onLeave}
       className="absolute inset-0 flex flex-col items-center justify-center [perspective:1800px]"
     >
-      {/* Where the card that just slid out wins. */}
-      <div className="mb-[12%] h-10">
+      {/* Where the card that just slid out wins, under the stack, so the
+          card sliding out never runs over it. */}
+      <div className="relative z-10 order-last mt-[14%] h-10">
         {win && WinIcon && (
           <p
             key={win.cat}
@@ -490,7 +493,7 @@ function Stack({ ids }: { ids: string[] }) {
       </div>
       <div
         ref={tilt}
-        className="relative w-[52%] max-w-[380px] -translate-x-[16%] transition-transform duration-700 ease-[var(--ease-out)] [transform-style:preserve-3d] sm:w-[56%]"
+        className="relative w-[52%] max-w-[380px] -translate-x-[22%] transition-transform duration-700 ease-[var(--ease-out)] [transform-style:preserve-3d] sm:w-[56%]"
       >
         <div className="animate-[float_7s_ease-in-out_infinite] [transform-style:preserve-3d] motion-reduce:animate-none">
           <div className="relative [transform-style:preserve-3d] [transform:translateY(8%)_rotateX(56deg)_rotateZ(-34deg)]">
@@ -514,7 +517,7 @@ function Stack({ ids }: { ids: string[] }) {
                     i === 0 ? "relative" : "absolute inset-0",
                   )}
                   style={{
-                    transform: `translateZ(${i * 22}px) translateX(${up ? 62 : 0}%)`,
+                    transform: `translateZ(${i * 34}px) translateX(${up ? 64 : 0}%)`,
                     transitionDelay: up ? "320ms" : "0ms",
                   }}
                 >
@@ -663,8 +666,43 @@ function Demo() {
 /* ---------------------------------------------------------------- wallet */
 
 /** The cards you've picked, stacked like a wallet; each new one drops in front. */
-function WalletStack({ ids }: { ids: string[] }) {
+/** The four best-known cards, offered as quick picks before any are chosen. */
+const QUICK = CARDS.filter((c) => c.popular && cardArt(c.id)).slice(0, 4);
+
+function WalletStack({
+  ids,
+  onToggle,
+}: {
+  ids: string[];
+  onToggle?: (id: string) => void;
+}) {
   const shown = ids.slice(-4).reverse();
+  // Nothing picked yet: the most common cards, to tap straight in.
+  if (shown.length === 0 && onToggle) {
+    return (
+      <div className="flex w-[72%] max-w-[520px] flex-col items-center gap-6">
+        <p className="text-[14px] text-ink-2">Tap the ones you have</p>
+        <ul className="grid w-full grid-cols-2 gap-4">
+          {QUICK.map((c) => (
+            <li key={c.id}>
+              <button
+                type="button"
+                aria-pressed={false}
+                onClick={() => onToggle(c.id)}
+                className="press group flex w-full flex-col gap-2 text-left [container-type:inline-size]"
+              >
+                <Face
+                  card={c}
+                  className="shadow-[var(--shadow-card)] transition-transform duration-200 ease-[var(--ease-out)] group-hover:-translate-y-1"
+                />
+                <span className="text-[13px] text-ink-2">{cardName(c)}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
   return (
     <div className="flex w-[62%] max-w-[380px] flex-col items-center gap-8">
       <div
@@ -795,7 +833,7 @@ function CardPicker({
           className="min-w-0 flex-1 bg-transparent text-[16px] text-ink outline-none placeholder:text-ink-3"
         />
       </label>
-      <ul className="-mx-1 grid min-h-0 flex-1 grid-cols-2 content-start gap-x-3 gap-y-4 overflow-y-auto px-1 pb-2 pt-1">
+      <ul className="-mx-2 grid min-h-0 flex-1 grid-cols-2 content-start gap-x-3 gap-y-4 overflow-y-auto overflow-x-hidden px-2 pb-2 pt-2">
         {list.map((c) => {
           const on = picked.includes(c.id);
           return (
@@ -924,28 +962,28 @@ function CheatSheet({ picked, mode }: { picked: string[]; mode: Mode }) {
     <div className="mt-5 flex min-h-0 flex-1 flex-col">
       {/* One grid for every row, so the card pictures sit in one column and
           the names start on one line, however long each name is. */}
-      <ul className="-mx-1 grid min-h-0 flex-1 auto-rows-min grid-cols-[auto_1fr_auto] content-start overflow-y-auto px-1 sm:grid-cols-[auto_1fr_auto_auto]">
+      <ul className="-mx-1 grid min-h-0 flex-1 auto-rows-min grid-cols-[auto_minmax(0,1fr)_auto_minmax(0,auto)] content-start overflow-y-auto overflow-x-hidden px-1">
         {rows.map((r) => {
           const I = CAT_ICON[r.cat];
           return (
             <li
               key={r.cat}
               data-in
-              className="col-span-full grid min-h-14 grid-cols-subgrid items-center gap-x-3 border-b border-ink/[0.07] py-2 last:border-b-0"
+              className="col-span-full grid min-h-[52px] grid-cols-subgrid items-center gap-x-3 border-b border-ink/[0.07] py-2 last:border-b-0"
             >
               <I size={20} className="shrink-0 text-ink-3" aria-hidden />
               <span className="min-w-0 text-[14px] text-ink-2">
                 {CAT_LABEL[r.cat]}
               </span>
-              <span className="hidden w-10 [container-type:inline-size] sm:block">
+              <span className="block w-10 [container-type:inline-size]">
                 <Face
                   card={r.card}
                   className="shadow-[0_1px_2px_rgb(20_21_23/0.2)]"
                 />
               </span>
               {/* Name over rate, so a long card name never gets cut off. */}
-              <span className="flex flex-col items-start">
-                <span className="text-[14px] font-medium text-ink">
+              <span className="flex max-w-[9.5rem] flex-col items-start sm:max-w-none">
+                <span className="text-[14px] font-medium leading-[1.25] text-ink">
                   {r.card.name}
                 </span>
                 <span className="text-[12px] tabular-nums text-sol-deep">
