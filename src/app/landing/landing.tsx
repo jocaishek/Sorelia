@@ -78,33 +78,75 @@ function Hero({
     return () => clearInterval(id);
   }, [touched, answers.length]);
 
-  // On a phone the kinds scroll sideways: keep the current one in view.
+  // On a phone the kinds scroll sideways. The row then holds three copies
+  // of the kinds and moves on around them like a ring: after the last kind
+  // it carries on to the first one's next copy, then quietly jumps back to
+  // the middle copy, so it never runs back across the whole row.
   const row = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = row.current?.children[at] as HTMLElement | undefined;
-    if (
-      !row.current ||
-      !el ||
-      row.current.scrollWidth <= row.current.clientWidth
-    )
-      return;
-    row.current.scrollTo({
-      left: el.offsetLeft - (row.current.clientWidth - el.offsetWidth) / 2,
-      behavior: "smooth",
-    });
-  }, [at]);
-
-  // Fade the row's edges only when it is wider than the band and scrolls.
   const [scrolls, setScrolls] = useState(false);
+  const slot = useRef(-1);
+  const n = answers.length;
+
   useEffect(() => {
     const el = row.current;
     if (!el) return;
-    const ro = new ResizeObserver(() =>
-      setScrolls(el.scrollWidth > el.clientWidth + 1),
-    );
+    const measure = () => {
+      const kids = el.children;
+      const first = kids[0] as HTMLElement | undefined;
+      const last = kids[n - 1] as HTMLElement | undefined;
+      if (!first || !last) return;
+      const pad = parseFloat(getComputedStyle(el).paddingLeft) * 2;
+      setScrolls(
+        last.offsetLeft + last.offsetWidth - first.offsetLeft + pad >
+          el.clientWidth + 1,
+      );
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [n]);
+
+  useEffect(() => {
+    const el = row.current;
+    if (!el || !scrolls) {
+      slot.current = -1;
+      return;
+    }
+    const centre = (i: number, behavior: ScrollBehavior) => {
+      const chip = el.children[i] as HTMLElement | undefined;
+      if (chip)
+        el.scrollTo({
+          left: chip.offsetLeft - (el.clientWidth - chip.offsetWidth) / 2,
+          behavior,
+        });
+    };
+    // First time in, or back from a wide window: sit in the middle copy.
+    if (slot.current < 0) {
+      slot.current = n + at;
+      centre(slot.current, "instant");
+      return;
+    }
+    // Go to the nearest copy of the kind, forward when it's a tie.
+    const from = slot.current;
+    const options = [at, at + n, at + 2 * n];
+    const to = options.reduce((best, o) =>
+      Math.abs(o - from) < Math.abs(best - from) ||
+      (Math.abs(o - from) === Math.abs(best - from) && o > best)
+        ? o
+        : best,
+    );
+    slot.current = to;
+    centre(to, "smooth");
+    if (to >= n && to < 2 * n) return;
+    // Once there, swap to the same kind in the middle copy, which looks the same.
+    const home = () => {
+      slot.current = n + at;
+      centre(slot.current, "instant");
+    };
+    const t = setTimeout(home, 700);
+    return () => clearTimeout(t);
+  }, [at, scrolls, n]);
 
   const a = answers[at];
   const name = CARD_NAMES[a.pick - 1];
@@ -170,20 +212,24 @@ function Hero({
             role="group"
             aria-label="Kind of place"
           >
-            {answers.map((k, i) => (
-              <button
-                key={k.key}
-                type="button"
-                className={s.kind}
-                aria-pressed={i === at}
-                onClick={() => {
-                  setTouched(true);
-                  setAt(i);
-                }}
-              >
-                {k.label}
-              </button>
-            ))}
+            {(scrolls ? [0, 1, 2] : [1]).flatMap((copy) =>
+              answers.map((k, i) => (
+                <button
+                  key={`${copy}-${k.key}`}
+                  type="button"
+                  className={s.kind}
+                  aria-pressed={i === at}
+                  aria-hidden={copy !== 1 || undefined}
+                  tabIndex={copy !== 1 ? -1 : undefined}
+                  onClick={() => {
+                    setTouched(true);
+                    setAt(i);
+                  }}
+                >
+                  {k.label}
+                </button>
+              )),
+            )}
           </div>
           <p className={s.answer} aria-live="polite">
             <span className={s.use}>
