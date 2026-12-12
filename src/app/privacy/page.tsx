@@ -18,9 +18,8 @@ export default function Privacy() {
 
       <h2>No analytics, ads or trackers</h2>
       <p>
-        Sorelia loads no third-party scripts, and its fonts are served with the site. Some card pictures load from the
-        card issuers&rsquo; and other public sites, which see an ordinary image request from your browser, the same as
-        any web page.
+        Sorelia loads no third-party scripts, and its fonts and card pictures are served with the site, so no other site
+        sees your visit.
       </p>
 
       <h2>Hosting</h2>
