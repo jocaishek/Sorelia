@@ -52,6 +52,7 @@ import {
   pct,
   placeNamed,
   PLACES,
+  type Place,
   TODAY,
   totals,
   USUAL,
@@ -322,7 +323,16 @@ function PayHere() {
   const matches = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return [];
-    return PLACES.filter((p) => p.name.toLowerCase().includes(q)).slice(0, 5);
+    // Names that start with what you typed first, then any that contain it.
+    const starts: Place[] = [];
+    const within: Place[] = [];
+    for (const p of PLACES) {
+      const n = p.name.toLowerCase();
+      if (n.startsWith(q)) starts.push(p);
+      else if (n.includes(q)) within.push(p);
+      if (starts.length >= 5) break;
+    }
+    return [...starts, ...within].slice(0, 5);
   }, [query]);
 
   // Four cards and a handful of ways of paying: cheap to rank every render.
