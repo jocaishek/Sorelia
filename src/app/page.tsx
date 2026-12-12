@@ -1,6 +1,13 @@
 "use client";
 
-import { Suspense, useMemo, useState } from "react";
+import {
+  Suspense,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { useSearchParams } from "next/navigation";
 import {
   AirplaneTilt,
@@ -348,6 +355,33 @@ function PayHere() {
     setQuery("");
   };
 
+  // Wide screens: the card stands as tall as the answer beside it, from
+  // "At a supermarket, use" down to the bottom of the figures, whether the
+  // name takes one line or two. Its width follows from that height.
+  const answer = useRef<HTMLDivElement>(null);
+  const [cardW, setCardW] = useState<number>();
+  const answerKey = best.id + kind + (place ?? "") + (way ?? "");
+  useEffect(() => {
+    const el = answer.current;
+    if (!el) return;
+    const fit = () => {
+      // At most 45% of the row, so the text keeps room to stay on its lines
+      // and the two can't push each other wider and taller.
+      // The nearest box with a width: the answer sits in a "contents" wrapper.
+      let box = el.parentElement;
+      while (box && box.clientWidth === 0) box = box.parentElement;
+      const row = box?.clientWidth || Infinity;
+      const w = Math.round(Math.min(el.offsetHeight * 1.586, row * 0.45));
+      // Ignore a pixel or two, so a name on the edge of wrapping can't
+      // set the card and the text nudging each other back and forth.
+      setCardW((prev) => (prev && Math.abs(prev - w) < 3 ? prev : w));
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [answerKey]);
+
   // Two figures under the answer, like the balance and due-date tiles under
   // a card in a wallet app.
   const figures = (className: string) =>
@@ -395,7 +429,7 @@ function PayHere() {
 
   return (
     <Tile dark span={12} label="Pick your card" bodyClassName="gap-0">
-      <div className="grid gap-6 md:grid-cols-[200px_minmax(0,1fr)] md:gap-x-8 md:gap-y-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-x-10 xl:grid-cols-[300px_minmax(0,1fr)]">
+      <div className="grid gap-6 md:grid-cols-[auto_minmax(0,1fr)] md:gap-x-8 md:gap-y-6 lg:gap-x-10">
         {/* Wider screens: search and kinds across the top; then the answer
             and its two figures beside the card, the card sized to their
             height so the two sides share a top and a bottom edge; then the
@@ -521,7 +555,8 @@ function PayHere() {
           </div>
 
           <div
-            key={best.id + kind + (place ?? "") + (way ?? "")}
+            key={answerKey}
+            ref={answer}
             className="order-2 flex w-full flex-col gap-4 [animation:rise_280ms_var(--ease-out)] md:order-none md:col-start-2 md:row-start-2 md:self-center"
             aria-live="polite"
             aria-atomic="true"
@@ -533,7 +568,7 @@ function PayHere() {
                   ? `At ${place}${noCard || losing ? "" : ", use"}`
                   : `${kindInfo.phrase}, use`}
               </p>
-              <p className="mt-1 text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-day md:text-[36px] lg:text-[44px]">
+              <p className="mt-1 text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-day md:text-[28px] xl:text-[40px]">
                 {noCard
                   ? "No card works here"
                   : losing
@@ -602,12 +637,18 @@ function PayHere() {
           )}
         </div>
         <div className="contents">
-          <div className="order-4 hidden items-center justify-center md:order-none md:col-start-1 md:row-start-2 md:flex md:self-center">
+          <div
+            className="order-4 hidden items-center justify-center md:order-none md:col-start-1 md:row-start-2 md:flex md:self-center"
+            style={
+              { "--card-w": cardW ? `${cardW}px` : undefined } as CSSProperties
+            }
+          >
+            {" "}
             {/* Just the card to use, on its own. The ranked list under it
                 shows the rest of the wallet. A blurred copy underneath stands in for the light the
                 card throws on the table. */}
             <div
-              className="relative w-full max-w-[300px] py-6 sm:max-w-[340px] sm:py-10 md:max-w-none md:py-0"
+              className="relative w-full max-w-[300px] py-6 sm:max-w-[340px] sm:py-10 md:w-[var(--card-w,220px)] md:max-w-none md:py-0"
               aria-hidden
             >
               <div
