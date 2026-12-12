@@ -741,7 +741,7 @@ function Stat({
       <dt className="truncate text-[12px] text-day-3">{label}</dt>
       <dd
         className={cx(
-          "mt-1 truncate text-[20px] font-medium tracking-[-0.02em] tabular-nums lg:text-[22px]",
+          "mt-1 text-balance text-[20px] font-medium leading-[1.15] tracking-[-0.02em] tabular-nums lg:text-[22px]",
           tone === "sun"
             ? "text-sun-ink"
             : tone === "miss"
