@@ -6,7 +6,12 @@ import { useRouter } from "next/navigation";
 import { Wordmark } from "@/components/shell";
 import { money, money0 } from "@/lib/sample";
 import { useStore } from "@/lib/store";
-import { CARD_NAMES, type FeeChecks, type KindAnswer, type StoreRules } from "./sections";
+import {
+  CARD_NAMES,
+  type FeeChecks,
+  type KindAnswer,
+  type StoreRules,
+} from "./sections";
 import { SunPrint } from "./sun-print";
 import s from "./landing.module.css";
 
@@ -67,7 +72,8 @@ function Hero({
 
   // Runs through the kinds of place by itself until the visitor taps one.
   useEffect(() => {
-    if (touched || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (touched || matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
     const id = setInterval(() => setAt((i) => (i + 1) % answers.length), STEP);
     return () => clearInterval(id);
   }, [touched, answers.length]);
@@ -76,9 +82,29 @@ function Hero({
   const row = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = row.current?.children[at] as HTMLElement | undefined;
-    if (!row.current || !el || row.current.scrollWidth <= row.current.clientWidth) return;
-    row.current.scrollTo({ left: el.offsetLeft - (row.current.clientWidth - el.offsetWidth) / 2, behavior: "smooth" });
+    if (
+      !row.current ||
+      !el ||
+      row.current.scrollWidth <= row.current.clientWidth
+    )
+      return;
+    row.current.scrollTo({
+      left: el.offsetLeft - (row.current.clientWidth - el.offsetWidth) / 2,
+      behavior: "smooth",
+    });
   }, [at]);
+
+  // Fade the row's edges only when it is wider than the band and scrolls.
+  const [scrolls, setScrolls] = useState(false);
+  useEffect(() => {
+    const el = row.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() =>
+      setScrolls(el.scrollWidth > el.clientWidth + 1),
+    );
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const a = answers[at];
   const name = CARD_NAMES[a.pick - 1];
@@ -117,13 +143,18 @@ function Hero({
 
       <div className={s.onSun}>
         <p className={s.lede}>
-          Sorelia knows which one it is for {stores.toLocaleString("en-US")} stores, from the cards already in your wallet.
+          Sorelia knows which one it is for {stores.toLocaleString("en-US")}{" "}
+          stores, from the cards already in your wallet.
         </p>
         <div className={s.ctas}>
           <Link href="/welcome" className={`${s.btn} ${s.primary} ${s.lg}`}>
             Add your cards
           </Link>
-          <button type="button" onClick={tryIt} className={`${s.btn} ${s.ghost} ${s.lg}`}>
+          <button
+            type="button"
+            onClick={tryIt}
+            className={`${s.btn} ${s.ghost} ${s.lg}`}
+          >
             Try a store
           </button>
         </div>
@@ -132,7 +163,13 @@ function Hero({
       <div className={s.band}>
         <div className={s.bandIn}>
           <span className={s.where}>Where are you?</span>
-          <div ref={row} className={s.kinds} role="group" aria-label="Kind of place">
+          <div
+            ref={row}
+            className={s.kinds}
+            data-scrolls={scrolls || undefined}
+            role="group"
+            aria-label="Kind of place"
+          >
             {answers.map((k, i) => (
               <button
                 key={k.key}
@@ -161,7 +198,11 @@ function Hero({
 
       <ul className={s.wallet} aria-label="Example wallet">
         {CARD_NAMES.map((n, i) => (
-          <li key={n} className={s.card} data-on={i === a.pick - 1 || undefined}>
+          <li
+            key={n}
+            className={s.card}
+            data-on={i === a.pick - 1 || undefined}
+          >
             <span className={s.plain} aria-hidden />
             <span className={s.cardName}>{n}</span>
             <span className={s.cardRate}>{rate(a.rates[i])}</span>
@@ -169,7 +210,9 @@ function Hero({
         ))}
       </ul>
 
-      <p className={s.note}>An example wallet of four cards. Add yours and it answers for them.</p>
+      <p className={s.note}>
+        An example wallet of four cards. Add yours and it answers for them.
+      </p>
     </section>
   );
 }
@@ -182,24 +225,31 @@ function How({ stores }: { stores: number }) {
       <div className={s.howIn}>
         <div>
           <h2 className={s.h2}>Ask it at the register</h2>
-          <p className={s.howLede}>Type the store, or tap the kind of place. You get one card back, and why.</p>
+          <p className={s.howLede}>
+            Type the store, or tap the kind of place. You get one card back, and
+            why.
+          </p>
           <ol className={s.steps}>
             <li>
               <span className={s.n}>01</span>
               <span>
-                <b>Add the cards you carry</b>Pick them from a list. No bank login.
+                <b>Add the cards you carry</b>Pick them from a list. No bank
+                login.
               </span>
             </li>
             <li>
               <span className={s.n}>02</span>
               <span>
-                <b>Name the store</b>Sorelia knows {stores.toLocaleString("en-US")} stores and their quirks, like Costco taking only Visa.
+                <b>Name the store</b>Sorelia knows{" "}
+                {stores.toLocaleString("en-US")} stores and their quirks, like
+                Costco taking only Visa.
               </span>
             </li>
             <li>
               <span className={s.n}>03</span>
               <span>
-                <b>Pay with the card it names</b>With the next best card beside it, so you see the gap.
+                <b>Pay with the card it names</b>With the next best card beside
+                it, so you see the gap.
               </span>
             </li>
           </ol>
@@ -214,7 +264,13 @@ function How({ stores }: { stores: number }) {
             alt="Sorelia answering at Whole Foods Market: use Blue Cash Preferred, 5.1% back, with Amex Gold next at 4.2%"
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className={s.shotM} src="/landing/app-m.webp" width={300} height={649} alt="" />
+          <img
+            className={s.shotM}
+            src="/landing/app-m.webp"
+            width={300}
+            height={649}
+            alt=""
+          />
         </div>
       </div>
     </section>
@@ -230,8 +286,8 @@ function Rules({ rules }: { rules: StoreRules }) {
         <div className={s.head}>
           <h2 className={s.h2}>It knows where the rules bend</h2>
           <p className={s.secLede}>
-            The fine print in card terms changes the answer more often than you&rsquo;d think. Sorelia carries it, store by
-            store.
+            The fine print in card terms changes the answer more often than
+            you&rsquo;d think. Sorelia carries it, store by store.
           </p>
         </div>
 
@@ -275,8 +331,8 @@ function Fees({ fees }: { fees: FeeChecks }) {
         <div className={s.head}>
           <h2 className={s.h2}>And whether each fee pays for itself</h2>
           <p className={s.secLede}>
-            Every year it sets what a card earned against a no-fee 2% card on the same spending, adds the credits you
-            used, and takes off the fee.
+            Every year it sets what a card earned against a no-fee 2% card on
+            the same spending, adds the credits you used, and takes off the fee.
           </p>
         </div>
 
@@ -287,7 +343,9 @@ function Fees({ fees }: { fees: FeeChecks }) {
             <thead>
               <tr>
                 <th scope="col">Card</th>
-                <th scope="col" className={s.spent}>Spent on it</th>
+                <th scope="col" className={s.spent}>
+                  Spent on it
+                </th>
                 <th scope="col">Extra vs 2%</th>
                 <th scope="col">Credits</th>
                 <th scope="col">Fee</th>
@@ -319,13 +377,16 @@ function Fees({ fees }: { fees: FeeChecks }) {
             <span className={s.creditsNum}>{money(fees.creditsLeft)}</span>
             <span className={s.creditsLabel}>in card credits not used yet</span>
             <span className={s.creditsSoon}>
-              {fees.creditsSoon} of them reset in {fees.soonDays} days. Sorelia shows what&rsquo;s left on each one, and
-              when it goes.
+              {fees.creditsSoon} of them reset in {fees.soonDays} days. Sorelia
+              shows what&rsquo;s left on each one, and when it goes.
             </span>
           </aside>
         </div>
 
-        <p className={s.secNote}>Twelve months of spending on the example wallet, to the end of November</p>
+        <p className={s.secNote}>
+          Twelve months of spending on the example wallet, to the end of
+          November
+        </p>
       </div>
     </section>
   );
@@ -352,12 +413,18 @@ function End({ tryIt }: { tryIt: () => void }) {
     <section className={s.end}>
       <div className={s.endCopy}>
         <h2 className={s.endH}>Know the card before you&nbsp;pay</h2>
-        <p className={s.endLede}>Add the cards you carry. No bank login, nothing to connect.</p>
+        <p className={s.endLede}>
+          Add the cards you carry. No bank login, nothing to connect.
+        </p>
         <div className={s.ctas}>
           <Link href="/welcome" className={`${s.btn} ${s.sol} ${s.lg}`}>
             Add your cards
           </Link>
-          <button type="button" onClick={tryIt} className={`${s.btn} ${s.ghostDark} ${s.lg}`}>
+          <button
+            type="button"
+            onClick={tryIt}
+            className={`${s.btn} ${s.ghostDark} ${s.lg}`}
+          >
             Try a store
           </button>
         </div>
@@ -387,7 +454,10 @@ function End({ tryIt }: { tryIt: () => void }) {
           </nav>
         </div>
         <div className={s.footBase}>
-          <span>The example wallet, rates and credits are sample data. Check each card&rsquo;s terms.</span>
+          <span>
+            The example wallet, rates and credits are sample data. Check each
+            card&rsquo;s terms.
+          </span>
           <span>© 2026 Sorelia</span>
         </div>
       </footer>
