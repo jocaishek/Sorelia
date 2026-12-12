@@ -146,8 +146,10 @@
   width: 28px;
   height: 28px;
   background:
-    linear-gradient(rgb(20 21 23 / 0.35), rgb(20 21 23 / 0.35)) center / 1px 100% no-repeat,
-    linear-gradient(rgb(20 21 23 / 0.35), rgb(20 21 23 / 0.35)) center / 100% 1px no-repeat;
+    linear-gradient(rgb(20 21 23 / 0.35), rgb(20 21 23 / 0.35)) center / 1px
+      100% no-repeat,
+    linear-gradient(rgb(20 21 23 / 0.35), rgb(20 21 23 / 0.35)) center / 100%
+      1px no-repeat;
 }
 
 .markL {
@@ -254,6 +256,7 @@
   flex: 1;
   min-width: 0;
   display: flex;
+  justify-content: safe center;
   gap: 4px;
   overflow-x: auto;
   scrollbar-width: none;
@@ -289,7 +292,7 @@
 
 .answer {
   margin: 0;
-  min-width: 300px;
+  min-width: 248px;
   display: flex;
   justify-content: flex-end;
   align-items: baseline;
@@ -835,8 +838,13 @@
   position: absolute;
   inset: -40px;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--color-sol) 0 2.6px, transparent 3px) center / 8px 8px;
-  mask-image: radial-gradient(closest-side, #000 calc(100% - 40px), transparent);
+  background: radial-gradient(circle, var(--color-sol) 0 2.6px, transparent 3px)
+    center / 8px 8px;
+  mask-image: radial-gradient(
+    closest-side,
+    #000 calc(100% - 40px),
+    transparent
+  );
 }
 
 /* Timed by the section scrolling in, not by the sun, which is far taller
@@ -935,7 +943,6 @@
   color: rgb(20 21 23 / 0.72);
 }
 
-
 @media (prefers-reduced-motion: reduce) {
   .sun,
   .print,
@@ -944,6 +951,12 @@
   .endSun,
   .endPrint {
     animation: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .where {
+    display: none;
   }
 }
 
@@ -1008,7 +1021,15 @@
     flex: 0 0 100%;
     padding: 0 20px;
     scroll-padding: 0 20px;
-    mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 32px), transparent);
+  }
+  .kinds[data-scrolls] {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 20px,
+      #000 calc(100% - 32px),
+      transparent
+    );
   }
   .answer {
     flex: 0 0 100%;
