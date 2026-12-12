@@ -395,7 +395,7 @@ function PayHere() {
 
   return (
     <Tile dark span={12} label="Pick your card" bodyClassName="gap-0">
-      <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_300px] md:gap-x-8 md:gap-y-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-x-10">
+      <div className="grid gap-6 md:grid-cols-[200px_minmax(0,1fr)] md:gap-x-8 md:gap-y-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-x-10 xl:grid-cols-[300px_minmax(0,1fr)]">
         {/* Wider screens: search and kinds across the top; then the answer
             and its two figures beside the card, the card sized to their
             height so the two sides share a top and a bottom edge; then the
@@ -522,7 +522,7 @@ function PayHere() {
 
           <div
             key={best.id + kind + (place ?? "") + (way ?? "")}
-            className="order-2 flex w-full flex-col gap-4 [animation:rise_280ms_var(--ease-out)] md:order-none md:col-start-1 md:row-start-2 md:self-center"
+            className="order-2 flex w-full flex-col gap-4 [animation:rise_280ms_var(--ease-out)] md:order-none md:col-start-2 md:row-start-2 md:self-center"
             aria-live="polite"
             aria-atomic="true"
           >
@@ -559,10 +559,10 @@ function PayHere() {
               <CardArt card={best} priority className="relative" />
             </div>
             {/* Phones: the two figures under the card. */}
-            {figures("grid grid-cols-2 gap-2 md:hidden")}
+            {figures("grid grid-cols-2 gap-2")}
           </div>
           {extra && (
-            <div className="order-3 flex flex-col gap-3 md:order-none md:col-span-2 md:row-start-4">
+            <div className="order-3 flex flex-col gap-3 md:order-none md:col-span-2 md:row-start-3">
               {ways.length > 0 && (
                 <div>
                   <p className="text-[13px] text-day-3">
@@ -601,11 +601,8 @@ function PayHere() {
             </div>
           )}
         </div>
-        {figures(
-          "hidden md:col-span-2 md:row-start-3 md:grid md:grid-cols-2 md:gap-3",
-        )}
         <div className="contents">
-          <div className="order-4 hidden items-center justify-center md:order-none md:col-start-2 md:row-start-2 md:flex md:self-center">
+          <div className="order-4 hidden items-center justify-center md:order-none md:col-start-1 md:row-start-2 md:flex md:self-center">
             {/* Just the card to use, on its own. The ranked list under it
                 shows the rest of the wallet. A blurred copy underneath stands in for the light the
                 card throws on the table. */}
@@ -634,7 +631,7 @@ function PayHere() {
           <ol
             className={cx(
               "order-5 flex flex-col md:order-none md:col-span-2",
-              extra ? "md:row-start-5" : "md:row-start-4",
+              extra ? "md:row-start-4" : "md:row-start-3",
             )}
             aria-label={`Your cards ranked for ${place ?? kindInfo.label.toLowerCase()}${fee ? ", after the fee" : ""}`}
           >
