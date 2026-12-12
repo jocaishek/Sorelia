@@ -13,10 +13,11 @@
 const LOCAL = [
   "amex-gold", "amex-green", "amex-plat", "apple", "bce", "bcp", "boa-cc",
   "cff", "cfr", "cfu", "citi-custom", "citi-dc", "citi-premier", "citi-strata",
-  "costco", "csp", "csr", "discover-it", "discover-student", "fidelity",
-  "prime-visa", "quicksilver", "quicksilver-one", "robinhood-gold", "savor",
-  "target-circle", "usb-altgo", "usb-cashplus", "venture", "venture-one",
-  "venture-x", "wf-active", "wf-autograph",
+  "citi-strata-elite", "costco", "csp", "csr", "discover-it", "discover-miles",
+  "discover-student", "fidelity", "prime-visa", "quicksilver", "quicksilver-one",
+  "robinhood-gold", "savor", "target-circle", "usb-altgo", "usb-cashplus",
+  "usb-connect", "venture", "venture-one", "venture-x", "wf-active",
+  "wf-autograph", "wf-journey",
 ];
 
 /** Cards that share another card's art on the issuer's own page. */
