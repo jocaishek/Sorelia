@@ -10,9 +10,6 @@ import { CARD_NAMES, type FeeChecks, type KindAnswer, type StoreRules } from "./
 import { SunPrint } from "./sun-print";
 import s from "./landing.module.css";
 
-/** How many stores the search knows (PLACES in lib/sample.ts). */
-const STORES = 547;
-
 /** Milliseconds each kind of place stays up while the hero runs by itself. */
 const STEP = 3200;
 
@@ -26,12 +23,14 @@ const VERDICT = {
 } as const;
 
 interface Props {
+  /** How many stores the search knows (PLACES in lib/sample.ts). */
+  stores: number;
   answers: KindAnswer[];
   rules: StoreRules;
   fees: FeeChecks;
 }
 
-export function Landing({ answers, rules, fees }: Props) {
+export function Landing({ stores, answers, rules, fees }: Props) {
   const store = useStore();
   const router = useRouter();
 
@@ -43,8 +42,8 @@ export function Landing({ answers, rules, fees }: Props) {
 
   return (
     <main className={s.page}>
-      <Hero answers={answers} tryIt={tryIt} />
-      <How />
+      <Hero stores={stores} answers={answers} tryIt={tryIt} />
+      <How stores={stores} />
       <Rules rules={rules} />
       <Fees fees={fees} />
       <End tryIt={tryIt} />
@@ -54,7 +53,15 @@ export function Landing({ answers, rules, fees }: Props) {
 
 /* ------------------------------------------------------------------ hero */
 
-function Hero({ answers, tryIt }: { answers: KindAnswer[]; tryIt: () => void }) {
+function Hero({
+  stores,
+  answers,
+  tryIt,
+}: {
+  stores: number;
+  answers: KindAnswer[];
+  tryIt: () => void;
+}) {
   const [at, setAt] = useState(0);
   const [touched, setTouched] = useState(false);
 
@@ -110,7 +117,7 @@ function Hero({ answers, tryIt }: { answers: KindAnswer[]; tryIt: () => void }) 
 
       <div className={s.onSun}>
         <p className={s.lede}>
-          Sorelia knows which one it is for {STORES} stores, from the cards already in your wallet.
+          Sorelia knows which one it is for {stores.toLocaleString("en-US")} stores, from the cards already in your wallet.
         </p>
         <div className={s.ctas}>
           <Link href="/welcome" className={`${s.btn} ${s.primary} ${s.lg}`}>
@@ -169,7 +176,7 @@ function Hero({ answers, tryIt }: { answers: KindAnswer[]; tryIt: () => void }) 
 
 /* ------------------------------------------------------------ how it works */
 
-function How() {
+function How({ stores }: { stores: number }) {
   return (
     <section id="how" className={s.how}>
       <div className={s.howIn}>
@@ -186,7 +193,7 @@ function How() {
             <li>
               <span className={s.n}>02</span>
               <span>
-                <b>Name the store</b>Sorelia knows {STORES} stores and their quirks, like Costco taking only Visa.
+                <b>Name the store</b>Sorelia knows {stores.toLocaleString("en-US")} stores and their quirks, like Costco taking only Visa.
               </span>
             </li>
             <li>

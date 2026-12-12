@@ -9904,5 +9904,12837 @@ export const CODES: Record<string, StoreCodes> = {
     "label": "Purchase"
    }
   ]
+ },
+ "Jewel-Osco": {
+  "conf": "high",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Acme Markets": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Shaw's": {
+  "conf": "high",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Star Market": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Tom Thumb": {
+  "conf": "high",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Randalls": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Pavilions": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Smith's Food and Drug": {
+  "conf": "high",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "QFC": {
+  "conf": "high",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Dillons": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Mariano's": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Pick 'n Save": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Baker's": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "City Market": {
+  "conf": "high",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Ingles": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.82,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.12,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   },
+   {
+    "p": 0.06,
+    "charge": {
+     "mcc": 5542,
+     "superstore": true
+    },
+    "label": "Fuel center"
+   }
+  ]
+ },
+ "Schnucks": {
+  "conf": "high",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.82,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.12,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   },
+   {
+    "p": 0.06,
+    "charge": {
+     "mcc": 5542,
+     "superstore": true
+    },
+    "label": "Fuel center"
+   }
+  ]
+ },
+ "Market Basket": {
+  "conf": "high",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Stater Bros.": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Save Mart": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Lucky Supermarkets": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "FoodMaxx": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Food City": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Brookshire's": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.82,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.12,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   },
+   {
+    "p": 0.06,
+    "charge": {
+     "mcc": 5542,
+     "superstore": true
+    },
+    "label": "Fuel center"
+   }
+  ]
+ },
+ "Weis Markets": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Tops Markets": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Bashas'": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Cub Foods": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Fareway": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Woodman's Markets": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Festival Foods": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Dierbergs": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Harmons": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Big Y": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Rouses Markets": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Bristol Farms": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "New Seasons Market": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "PCC Community Markets": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "The Fresh Market": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Save A Lot": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "El Super": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Cardenas Markets": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Vallarta Supermarkets": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Seafood City": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Uwajimaya": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Tokyo Central": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Lotte Plaza Market": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Lazy Acres": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Earth Fare": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Pete's Fresh Market": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Foodtown": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Stew Leonard's": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Lunds & Byerlys": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Sedano's": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Super King Markets": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Shipt": {
+  "conf": "low",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Grocery delivery"
+   }
+  ]
+ },
+ "Martin's Food Markets": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "WinCo Foods": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Hornbacher's": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Kowalski's Markets": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Mollie Stone's": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Draeger's": {
+  "conf": "medium",
+  "alt": [
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.86,
+    "charge": {
+     "mcc": 5411
+    },
+    "label": "In store"
+   },
+   {
+    "p": 0.14,
+    "charge": {
+     "mcc": 5411,
+     "online": true
+    },
+    "label": "Pickup or delivery"
+   }
+  ]
+ },
+ "Applebee's": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "IHOP": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "TGI Fridays": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Texas Roadhouse": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "LongHorn Steakhouse": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Carrabba's Italian Grill": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Bonefish Grill": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "P.F. Chang's": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "BJ's Restaurant & Brewhouse": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Maggiano's": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Bob Evans": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Perkins": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Ruby Tuesday": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Hooters": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Twin Peaks": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "California Pizza Kitchen": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "The Capital Grille": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Morton's The Steakhouse": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Fogo de Chão": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "STK Steakhouse": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Seasons 52": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Bahama Breeze": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Eddie V's": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "First Watch": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Another Broken Egg Cafe": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Snooze": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Huddle House": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Golden Corral": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Logan's Roadhouse": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Miller's Ale House": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Hard Rock Cafe": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Rainforest Cafe": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Bubba Gump Shrimp Co.": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Chuy's": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Black Bear Diner": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Cheddar's Scratch Kitchen": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Ocean Prime": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Del Frisco's": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Fleming's Steakhouse": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Gyu-Kaku": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Hillstone": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "True Food Kitchen": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Lazy Dog Restaurant": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Cooper's Hawk": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "North Italia": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Carl's Jr.": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Hardee's": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Culver's": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Checkers": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Krystal": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "White Castle": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Church's Texas Chicken": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Long John Silver's": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Dairy Queen": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Baskin-Robbins": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Little Caesars": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Papa Johns": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Papa Murphy's": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Marco's Pizza": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "MOD Pizza": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Blaze Pizza": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Jimmy John's": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Jason's Deli": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "McAlister's Deli": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Schlotzsky's": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Which Wich": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Moe's Southwest Grill": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Taco Cabana": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Taco John's": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Torchy's Tacos": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Tijuana Flats": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Rubio's": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Chuck E. Cheese": {
+  "conf": "low",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Pollo Tropical": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Slim Chickens": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Captain D's": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Freddy's Frozen Custard & Steakburgers": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "A&W": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Fatburger": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Smashburger": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Wahlburgers": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Mendocino Farms": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Just Salad": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Salad and Go": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Chopt": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Dig": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Roti": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Menchie's": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Yogurtland": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Rita's Italian Ice": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Bruegger's Bagels": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Einstein Bros. Bagels": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Corner Bakery": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "La Madeleine": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Le Pain Quotidien": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Wetzel's Pretzels": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Duck Donuts": {
+  "conf": "low",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Shipley Do-Nuts": {
+  "conf": "low",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Biggby Coffee": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Ziggi's Coffee": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "7 Brew": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "PJ's Coffee": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "The Coffee Bean & Tea Leaf": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "La Colombe": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Gong cha": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Kung Fu Tea": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "85°C Bakery Cafe": {
+  "conf": "low",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5462
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Bonchon": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Pieology": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "&pizza": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Round Table Pizza": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Hungry Howie's": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Jet's Pizza": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Cicis Pizza": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Sbarro": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Donatos": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Mellow Mushroom": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Dickey's Barbecue Pit": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Sonny's BBQ": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Famous Dave's": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Mission BBQ": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Nando's": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "The Halal Guys": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Hattie B's": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Jack's Family Restaurants": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Runza": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Cook Out": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Biscuitville": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Golden Krust": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Teriyaki Madness": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Pinkberry": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Krispy Krunchy Chicken": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Velvet Taco": {
+  "conf": "medium",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Tupelo Honey": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Eggs Up Grill": {
+  "conf": "medium",
+  "alt": [
+   5814,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5812
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Slice": {
+  "conf": "low",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Wonder": {
+  "conf": "low",
+  "alt": [
+   5812,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Texaco": {
+  "conf": "medium",
+  "alt": [
+   5541,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.7,
+    "charge": {
+     "mcc": 5542
+    },
+    "label": "Gas pumps"
+   },
+   {
+    "p": 0.3,
+    "charge": {
+     "mcc": 5541
+    },
+    "label": "Inside the store"
+   }
+  ]
+ },
+ "Conoco": {
+  "conf": "medium",
+  "alt": [
+   5541,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.7,
+    "charge": {
+     "mcc": 5542
+    },
+    "label": "Gas pumps"
+   },
+   {
+    "p": 0.3,
+    "charge": {
+     "mcc": 5541
+    },
+    "label": "Inside the store"
+   }
+  ]
+ },
+ "76": {
+  "conf": "medium",
+  "alt": [
+   5541,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.7,
+    "charge": {
+     "mcc": 5542
+    },
+    "label": "Gas pumps"
+   },
+   {
+    "p": 0.3,
+    "charge": {
+     "mcc": 5541
+    },
+    "label": "Inside the store"
+   }
+  ]
+ },
+ "Sinclair": {
+  "conf": "medium",
+  "alt": [
+   5541,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.7,
+    "charge": {
+     "mcc": 5542
+    },
+    "label": "Gas pumps"
+   },
+   {
+    "p": 0.3,
+    "charge": {
+     "mcc": 5541
+    },
+    "label": "Inside the store"
+   }
+  ]
+ },
+ "QuickChek": {
+  "conf": "medium",
+  "alt": [
+   5541,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.7,
+    "charge": {
+     "mcc": 5542
+    },
+    "label": "Gas pumps"
+   },
+   {
+    "p": 0.3,
+    "charge": {
+     "mcc": 5541
+    },
+    "label": "Inside the store"
+   }
+  ]
+ },
+ "Rutter's": {
+  "conf": "medium",
+  "alt": [
+   5541,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.7,
+    "charge": {
+     "mcc": 5542
+    },
+    "label": "Gas pumps"
+   },
+   {
+    "p": 0.3,
+    "charge": {
+     "mcc": 5541
+    },
+    "label": "Inside the store"
+   }
+  ]
+ },
+ "Allsup's": {
+  "conf": "medium",
+  "alt": [
+   5541,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.7,
+    "charge": {
+     "mcc": 5542
+    },
+    "label": "Gas pumps"
+   },
+   {
+    "p": 0.3,
+    "charge": {
+     "mcc": 5541
+    },
+    "label": "Inside the store"
+   }
+  ]
+ },
+ "Spinx": {
+  "conf": "medium",
+  "alt": [
+   5541,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.7,
+    "charge": {
+     "mcc": 5542
+    },
+    "label": "Gas pumps"
+   },
+   {
+    "p": 0.3,
+    "charge": {
+     "mcc": 5541
+    },
+    "label": "Inside the store"
+   }
+  ]
+ },
+ "Kwik Fill": {
+  "conf": "medium",
+  "alt": [
+   5541,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.7,
+    "charge": {
+     "mcc": 5542
+    },
+    "label": "Gas pumps"
+   },
+   {
+    "p": 0.3,
+    "charge": {
+     "mcc": 5541
+    },
+    "label": "Inside the store"
+   }
+  ]
+ },
+ "Weigel's": {
+  "conf": "medium",
+  "alt": [
+   5541,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.7,
+    "charge": {
+     "mcc": 5542
+    },
+    "label": "Gas pumps"
+   },
+   {
+    "p": 0.3,
+    "charge": {
+     "mcc": 5541
+    },
+    "label": "Inside the store"
+   }
+  ]
+ },
+ "Parker's Kitchen": {
+  "conf": "medium",
+  "alt": [
+   5541,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.7,
+    "charge": {
+     "mcc": 5542
+    },
+    "label": "Gas pumps"
+   },
+   {
+    "p": 0.3,
+    "charge": {
+     "mcc": 5541
+    },
+    "label": "Inside the store"
+   }
+  ]
+ },
+ "Twice Daily": {
+  "conf": "medium",
+  "alt": [
+   5541,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.7,
+    "charge": {
+     "mcc": 5542
+    },
+    "label": "Gas pumps"
+   },
+   {
+    "p": 0.3,
+    "charge": {
+     "mcc": 5541
+    },
+    "label": "Inside the store"
+   }
+  ]
+ },
+ "MAPCO": {
+  "conf": "medium",
+  "alt": [
+   5541,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.7,
+    "charge": {
+     "mcc": 5542
+    },
+    "label": "Gas pumps"
+   },
+   {
+    "p": 0.3,
+    "charge": {
+     "mcc": 5541
+    },
+    "label": "Inside the store"
+   }
+  ]
+ },
+ "Enmarket": {
+  "conf": "medium",
+  "alt": [
+   5541,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.7,
+    "charge": {
+     "mcc": 5542
+    },
+    "label": "Gas pumps"
+   },
+   {
+    "p": 0.3,
+    "charge": {
+     "mcc": 5541
+    },
+    "label": "Inside the store"
+   }
+  ]
+ },
+ "Loaf 'N Jug": {
+  "conf": "medium",
+  "alt": [
+   5541,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.7,
+    "charge": {
+     "mcc": 5542
+    },
+    "label": "Gas pumps"
+   },
+   {
+    "p": 0.3,
+    "charge": {
+     "mcc": 5541
+    },
+    "label": "Inside the store"
+   }
+  ]
+ },
+ "TravelCenters of America": {
+  "conf": "medium",
+  "alt": [
+   5541,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.7,
+    "charge": {
+     "mcc": 5542
+    },
+    "label": "Gas pumps"
+   },
+   {
+    "p": 0.3,
+    "charge": {
+     "mcc": 5541
+    },
+    "label": "Inside the store"
+   }
+  ]
+ },
+ "Jacksons": {
+  "conf": "medium",
+  "alt": [
+   5541,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.7,
+    "charge": {
+     "mcc": 5542
+    },
+    "label": "Gas pumps"
+   },
+   {
+    "p": 0.3,
+    "charge": {
+     "mcc": 5541
+    },
+    "label": "Inside the store"
+   }
+  ]
+ },
+ "Stripes": {
+  "conf": "medium",
+  "alt": [
+   5541,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.7,
+    "charge": {
+     "mcc": 5542
+    },
+    "label": "Gas pumps"
+   },
+   {
+    "p": 0.3,
+    "charge": {
+     "mcc": 5541
+    },
+    "label": "Inside the store"
+   }
+  ]
+ },
+ "Family Express": {
+  "conf": "medium",
+  "alt": [
+   5541,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.7,
+    "charge": {
+     "mcc": 5542
+    },
+    "label": "Gas pumps"
+   },
+   {
+    "p": 0.3,
+    "charge": {
+     "mcc": 5541
+    },
+    "label": "Inside the store"
+   }
+  ]
+ },
+ "Kwik Star": {
+  "conf": "medium",
+  "alt": [
+   5541,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.7,
+    "charge": {
+     "mcc": 5542
+    },
+    "label": "Gas pumps"
+   },
+   {
+    "p": 0.3,
+    "charge": {
+     "mcc": 5541
+    },
+    "label": "Inside the store"
+   }
+  ]
+ },
+ "Fastrip": {
+  "conf": "medium",
+  "alt": [
+   5541,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.7,
+    "charge": {
+     "mcc": 5542
+    },
+    "label": "Gas pumps"
+   },
+   {
+    "p": 0.3,
+    "charge": {
+     "mcc": 5541
+    },
+    "label": "Inside the store"
+   }
+  ]
+ },
+ "United Pacific": {
+  "conf": "medium",
+  "alt": [
+   5541,
+   5499
+  ],
+  "ways": [
+   {
+    "p": 0.7,
+    "charge": {
+     "mcc": 5542
+    },
+    "label": "Gas pumps"
+   },
+   {
+    "p": 0.3,
+    "charge": {
+     "mcc": 5541
+    },
+    "label": "Inside the store"
+   }
+  ]
+ },
+ "EVgo": {
+  "conf": "medium",
+  "alt": [
+   5541,
+   7523
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5552
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Blink Charging": {
+  "conf": "medium",
+  "alt": [
+   5541,
+   7523
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5552
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Shell Recharge": {
+  "conf": "low",
+  "alt": [
+   5541,
+   7523
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5552
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Air New Zealand": {
+  "conf": "medium",
+  "alt": [
+   4511
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 3025
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Etihad Airways": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4511
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Swiss": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4511
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Austrian Airlines": {
+  "conf": "medium",
+  "alt": [
+   4511
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 3051
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Finnair": {
+  "conf": "medium",
+  "alt": [
+   4511
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 3042
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "SAS Scandinavian Airlines": {
+  "conf": "medium",
+  "alt": [
+   4511
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 3016
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "TAP Air Portugal": {
+  "conf": "medium",
+  "alt": [
+   4511
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 3035
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "LATAM Airlines": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4511
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Philippine Airlines": {
+  "conf": "medium",
+  "alt": [
+   4511
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 3022
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "China Airlines": {
+  "conf": "medium",
+  "alt": [
+   4511
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 3078
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Asiana Airlines": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4511
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Vietnam Airlines": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4511
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Thai Airways": {
+  "conf": "medium",
+  "alt": [
+   4511
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 3077
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Air India": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4511
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "El Al": {
+  "conf": "medium",
+  "alt": [
+   4511
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 3032
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Ethiopian Airlines": {
+  "conf": "medium",
+  "alt": [
+   4511
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 3294
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Porter Airlines": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4511
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Cape Air": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4511
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Southern Airways Express": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4511
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Condor": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4511
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Norse Atlantic Airways": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4511
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Viva Aerobus": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4511
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "STARLUX Airlines": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4511
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Fiji Airways": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4511
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "ZIPAIR": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4511
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Caribbean Airlines": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4511
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Cayman Airways": {
+  "conf": "medium",
+  "alt": [
+   4511
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 3228
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Saudia": {
+  "conf": "medium",
+  "alt": [
+   4511
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 3014
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Ritz-Carlton": {
+  "conf": "medium",
+  "alt": [
+   7011
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 3710
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Red Roof": {
+  "conf": "medium",
+  "alt": [
+   4722
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7011
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Sonesta": {
+  "conf": "medium",
+  "alt": [
+   7011
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 3591
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Drury Hotels": {
+  "conf": "medium",
+  "alt": [
+   7011
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 3693
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Kimpton Hotels": {
+  "conf": "medium",
+  "alt": [
+   4722
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7011
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Ace Hotel": {
+  "conf": "medium",
+  "alt": [
+   4722
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7011
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Aman": {
+  "conf": "medium",
+  "alt": [
+   4722
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7011
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Rosewood Hotels": {
+  "conf": "medium",
+  "alt": [
+   4722
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7011
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Mandarin Oriental": {
+  "conf": "medium",
+  "alt": [
+   7011
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 3577
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "The Peninsula Hotels": {
+  "conf": "medium",
+  "alt": [
+   4722
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7011
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Fairmont": {
+  "conf": "medium",
+  "alt": [
+   7011
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 3590
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Shangri-La": {
+  "conf": "medium",
+  "alt": [
+   7011
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 3545
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Montage": {
+  "conf": "medium",
+  "alt": [
+   4722
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7011
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Auberge Resorts": {
+  "conf": "medium",
+  "alt": [
+   4722
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7011
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "1 Hotels": {
+  "conf": "medium",
+  "alt": [
+   4722
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7011
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "citizenM": {
+  "conf": "medium",
+  "alt": [
+   4722
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7011
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Wynn Las Vegas": {
+  "conf": "medium",
+  "alt": [
+   4722
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7011
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "The Venetian Resort": {
+  "conf": "medium",
+  "alt": [
+   4722
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7011
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Resorts World Las Vegas": {
+  "conf": "medium",
+  "alt": [
+   4722
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7011
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Hard Rock Hotels": {
+  "conf": "medium",
+  "alt": [
+   4722
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7011
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Kalahari Resorts": {
+  "conf": "medium",
+  "alt": [
+   4722
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7011
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Club Med": {
+  "conf": "medium",
+  "alt": [
+   7011
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 3742
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Hostelworld": {
+  "conf": "low",
+  "alt": [
+   7011,
+   4511
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4722
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Dollar Rent A Car": {
+  "conf": "medium",
+  "alt": [
+   7512
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 3390
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Fox Rent A Car": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7512
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Payless Car Rental": {
+  "conf": "medium",
+  "alt": [
+   7512
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 3359
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Holland America Line": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4411
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Oceania Cruises": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4411
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Regent Seven Seas Cruises": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4411
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Silversea": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4411
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Cunard": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4411
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Virgin Voyages": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4411
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Windstar Cruises": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4411
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Seabourn": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4411
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Azamara": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4411
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "American Cruise Lines": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4411
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Orbitz": {
+  "conf": "medium",
+  "alt": [
+   7011,
+   4511
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4722
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Travelocity": {
+  "conf": "medium",
+  "alt": [
+   7011,
+   4511
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4722
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "CheapOair": {
+  "conf": "medium",
+  "alt": [
+   7011,
+   4511
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4722
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Hotwire": {
+  "conf": "medium",
+  "alt": [
+   7011,
+   4511
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4722
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Costco Travel": {
+  "conf": "low",
+  "alt": [
+   7011,
+   4511
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4722
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Klook": {
+  "conf": "low",
+  "alt": [
+   7011,
+   4511
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4722
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Vacasa": {
+  "conf": "low",
+  "alt": [
+   7011,
+   4722
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 6513,
+     "online": true,
+     "brand": "vacasa"
+    },
+    "label": "Booking"
+   }
+  ]
+ },
+ "Outdoorsy": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7519
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "RVshare": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7519
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Hipcamp": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7033
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "KOA": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7033
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Recreation.gov": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7033
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Priority Pass": {
+  "conf": "low",
+  "alt": [
+   7011,
+   4511
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4722
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Funjet Vacations": {
+  "conf": "medium",
+  "alt": [
+   7011,
+   4511
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4722
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Delta Vacations": {
+  "conf": "medium",
+  "alt": [
+   7011,
+   4511
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4722
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Southwest Vacations": {
+  "conf": "medium",
+  "alt": [
+   7011,
+   4511
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4722
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Margaritaville Resorts": {
+  "conf": "medium",
+  "alt": [
+   4722
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7011
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Atlantis Paradise Island": {
+  "conf": "medium",
+  "alt": [
+   4722
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7011
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Gaylord Hotels": {
+  "conf": "medium",
+  "alt": [
+   4722
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7011
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Clipper": {
+  "conf": "low",
+  "alt": [
+   4112,
+   4131
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4111
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "ORCA": {
+  "conf": "low",
+  "alt": [
+   4112,
+   4131
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4111
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "MARTA": {
+  "conf": "medium",
+  "alt": [
+   4112,
+   4131
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4111
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "DART": {
+  "conf": "medium",
+  "alt": [
+   4112,
+   4131
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4111
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Metro Transit": {
+  "conf": "medium",
+  "alt": [
+   4112,
+   4131
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4111
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "TriMet": {
+  "conf": "medium",
+  "alt": [
+   4112,
+   4131
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4111
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Sound Transit": {
+  "conf": "medium",
+  "alt": [
+   4112,
+   4131
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4111
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "RTD Denver": {
+  "conf": "medium",
+  "alt": [
+   4112,
+   4131
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4111
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Valley Metro": {
+  "conf": "medium",
+  "alt": [
+   4112,
+   4131
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4111
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Metrolink": {
+  "conf": "medium",
+  "alt": [
+   4112,
+   4131
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4111
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Tri-Rail": {
+  "conf": "medium",
+  "alt": [
+   4112,
+   4131
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4111
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "San Diego MTS": {
+  "conf": "medium",
+  "alt": [
+   4112,
+   4131
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4111
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "SFMTA Muni": {
+  "conf": "medium",
+  "alt": [
+   4112,
+   4131
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4111
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Megabus": {
+  "conf": "medium",
+  "alt": [
+   4111
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4131
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Peter Pan Bus": {
+  "conf": "medium",
+  "alt": [
+   4111
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4131
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Wanderu": {
+  "conf": "low",
+  "alt": [
+   7011,
+   4511
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4722
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Alto": {
+  "conf": "medium",
+  "alt": [
+   4789,
+   7999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4121
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Veo": {
+  "conf": "low",
+  "alt": [
+   4789,
+   7999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4121
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Divvy": {
+  "conf": "low",
+  "alt": [
+   4789,
+   7999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4121
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Capital Bikeshare": {
+  "conf": "low",
+  "alt": [
+   4789,
+   7999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4121
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Bluebikes": {
+  "conf": "low",
+  "alt": [
+   4789,
+   7999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4121
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Premium Parking": {
+  "conf": "medium",
+  "alt": [
+   4784,
+   7399
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7523
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "SP+ Parking": {
+  "conf": "medium",
+  "alt": [
+   4784,
+   7399
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7523
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "PayByPhone": {
+  "conf": "low",
+  "alt": [
+   4784,
+   7399
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7523
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "E-ZPass": {
+  "conf": "high",
+  "alt": [
+   9399
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4784
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "I-PASS": {
+  "conf": "medium",
+  "alt": [
+   7523,
+   4900
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4784
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "TxTag": {
+  "conf": "medium",
+  "alt": [
+   7523,
+   4900
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4784
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Peach Pass": {
+  "conf": "medium",
+  "alt": [
+   7523,
+   4900
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4784
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "EZ TAG": {
+  "conf": "medium",
+  "alt": [
+   7523,
+   4900
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4784
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "NC Quick Pass": {
+  "conf": "medium",
+  "alt": [
+   7523,
+   4900
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4784
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "E-PASS": {
+  "conf": "medium",
+  "alt": [
+   7523,
+   4900
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4784
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Good To Go": {
+  "conf": "medium",
+  "alt": [
+   7523,
+   4900
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4784
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Washington State Ferries": {
+  "conf": "medium",
+  "alt": [
+   4112,
+   4131
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4111
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Ace Parking": {
+  "conf": "medium",
+  "alt": [
+   4784,
+   7399
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7523
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Metropolis": {
+  "conf": "low",
+  "alt": [
+   4784,
+   7399
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7523
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "iHeartRadio": {
+  "conf": "low",
+  "alt": [
+   4899,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 0.85,
+    "charge": {
+     "mcc": 5815,
+     "online": true,
+     "brand": "iheartradio"
+    },
+    "label": "Subscription"
+   },
+   {
+    "p": 0.15,
+    "charge": {
+     "mcc": 5815,
+     "online": true,
+     "brand": "iheartradio",
+     "thirdParty": true
+    },
+    "label": "Billed through Apple or Google"
+   }
+  ]
+ },
+ "Luminary": {
+  "conf": "low",
+  "alt": [
+   4899,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 0.85,
+    "charge": {
+     "mcc": 5815,
+     "online": true,
+     "brand": "luminary"
+    },
+    "label": "Subscription"
+   },
+   {
+    "p": 0.15,
+    "charge": {
+     "mcc": 5815,
+     "online": true,
+     "brand": "luminary",
+     "thirdParty": true
+    },
+    "label": "Billed through Apple or Google"
+   }
+  ]
+ },
+ "Acorn TV": {
+  "conf": "medium",
+  "alt": [
+   5815,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 0.85,
+    "charge": {
+     "mcc": 4899,
+     "online": true
+    },
+    "label": "Subscription"
+   },
+   {
+    "p": 0.15,
+    "charge": {
+     "mcc": 4899,
+     "online": true,
+     "thirdParty": true
+    },
+    "label": "Billed through Apple or Google"
+   }
+  ]
+ },
+ "Sundance Now": {
+  "conf": "medium",
+  "alt": [
+   5815,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 0.85,
+    "charge": {
+     "mcc": 4899,
+     "online": true
+    },
+    "label": "Subscription"
+   },
+   {
+    "p": 0.15,
+    "charge": {
+     "mcc": 4899,
+     "online": true,
+     "thirdParty": true
+    },
+    "label": "Billed through Apple or Google"
+   }
+  ]
+ },
+ "CuriosityStream": {
+  "conf": "medium",
+  "alt": [
+   5815,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 0.85,
+    "charge": {
+     "mcc": 4899,
+     "online": true
+    },
+    "label": "Subscription"
+   },
+   {
+    "p": 0.15,
+    "charge": {
+     "mcc": 4899,
+     "online": true,
+     "thirdParty": true
+    },
+    "label": "Billed through Apple or Google"
+   }
+  ]
+ },
+ "Nebula": {
+  "conf": "low",
+  "alt": [
+   5815,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 0.85,
+    "charge": {
+     "mcc": 4899,
+     "online": true
+    },
+    "label": "Subscription"
+   },
+   {
+    "p": 0.15,
+    "charge": {
+     "mcc": 4899,
+     "online": true,
+     "thirdParty": true
+    },
+    "label": "Billed through Apple or Google"
+   }
+  ]
+ },
+ "Dropout": {
+  "conf": "low",
+  "alt": [
+   5815,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 0.85,
+    "charge": {
+     "mcc": 4899,
+     "online": true
+    },
+    "label": "Subscription"
+   },
+   {
+    "p": 0.15,
+    "charge": {
+     "mcc": 4899,
+     "online": true,
+     "thirdParty": true
+    },
+    "label": "Billed through Apple or Google"
+   }
+  ]
+ },
+ "Frndly TV": {
+  "conf": "medium",
+  "alt": [
+   5815,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 0.85,
+    "charge": {
+     "mcc": 4899,
+     "online": true
+    },
+    "label": "Subscription"
+   },
+   {
+    "p": 0.15,
+    "charge": {
+     "mcc": 4899,
+     "online": true,
+     "thirdParty": true
+    },
+    "label": "Billed through Apple or Google"
+   }
+  ]
+ },
+ "ViX": {
+  "conf": "medium",
+  "alt": [
+   5815,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 0.85,
+    "charge": {
+     "mcc": 4899,
+     "online": true
+    },
+    "label": "Subscription"
+   },
+   {
+    "p": 0.15,
+    "charge": {
+     "mcc": 4899,
+     "online": true,
+     "thirdParty": true
+    },
+    "label": "Billed through Apple or Google"
+   }
+  ]
+ },
+ "NFL+": {
+  "conf": "medium",
+  "alt": [
+   5815,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 0.85,
+    "charge": {
+     "mcc": 4899,
+     "online": true
+    },
+    "label": "Subscription"
+   },
+   {
+    "p": 0.15,
+    "charge": {
+     "mcc": 4899,
+     "online": true,
+     "thirdParty": true
+    },
+    "label": "Billed through Apple or Google"
+   }
+  ]
+ },
+ "NBA League Pass": {
+  "conf": "medium",
+  "alt": [
+   5815,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 0.85,
+    "charge": {
+     "mcc": 4899,
+     "online": true,
+     "brand": "nba league pass"
+    },
+    "label": "Subscription"
+   },
+   {
+    "p": 0.15,
+    "charge": {
+     "mcc": 4899,
+     "online": true,
+     "brand": "nba league pass",
+     "thirdParty": true
+    },
+    "label": "Billed through Apple or Google"
+   }
+  ]
+ },
+ "MLB.TV": {
+  "conf": "medium",
+  "alt": [
+   5815,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 0.85,
+    "charge": {
+     "mcc": 4899,
+     "online": true,
+     "brand": "mlb.tv"
+    },
+    "label": "Subscription"
+   },
+   {
+    "p": 0.15,
+    "charge": {
+     "mcc": 4899,
+     "online": true,
+     "brand": "mlb.tv",
+     "thirdParty": true
+    },
+    "label": "Billed through Apple or Google"
+   }
+  ]
+ },
+ "DAZN": {
+  "conf": "medium",
+  "alt": [
+   5815,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 0.85,
+    "charge": {
+     "mcc": 4899,
+     "online": true
+    },
+    "label": "Subscription"
+   },
+   {
+    "p": 0.15,
+    "charge": {
+     "mcc": 4899,
+     "online": true,
+     "thirdParty": true
+    },
+    "label": "Billed through Apple or Google"
+   }
+  ]
+ },
+ "F1 TV": {
+  "conf": "medium",
+  "alt": [
+   5815,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 0.85,
+    "charge": {
+     "mcc": 4899,
+     "online": true
+    },
+    "label": "Subscription"
+   },
+   {
+    "p": 0.15,
+    "charge": {
+     "mcc": 4899,
+     "online": true,
+     "thirdParty": true
+    },
+    "label": "Billed through Apple or Google"
+   }
+  ]
+ },
+ "Qobuz": {
+  "conf": "low",
+  "alt": [
+   4899,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 0.85,
+    "charge": {
+     "mcc": 5815,
+     "online": true
+    },
+    "label": "Subscription"
+   },
+   {
+    "p": 0.15,
+    "charge": {
+     "mcc": 5815,
+     "online": true,
+     "thirdParty": true
+    },
+    "label": "Billed through Apple or Google"
+   }
+  ]
+ },
+ "SoundCloud": {
+  "conf": "low",
+  "alt": [
+   4899,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 0.85,
+    "charge": {
+     "mcc": 5815,
+     "online": true
+    },
+    "label": "Subscription"
+   },
+   {
+    "p": 0.15,
+    "charge": {
+     "mcc": 5815,
+     "online": true,
+     "thirdParty": true
+    },
+    "label": "Billed through Apple or Google"
+   }
+  ]
+ },
+ "HIDIVE": {
+  "conf": "medium",
+  "alt": [
+   5815,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 0.85,
+    "charge": {
+     "mcc": 4899,
+     "online": true
+    },
+    "label": "Subscription"
+   },
+   {
+    "p": 0.15,
+    "charge": {
+     "mcc": 4899,
+     "online": true,
+     "thirdParty": true
+    },
+    "label": "Billed through Apple or Google"
+   }
+  ]
+ },
+ "Viki": {
+  "conf": "medium",
+  "alt": [
+   5815,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 0.85,
+    "charge": {
+     "mcc": 4899,
+     "online": true
+    },
+    "label": "Subscription"
+   },
+   {
+    "p": 0.15,
+    "charge": {
+     "mcc": 4899,
+     "online": true,
+     "thirdParty": true
+    },
+    "label": "Billed through Apple or Google"
+   }
+  ]
+ },
+ "Fandango at Home": {
+  "conf": "medium",
+  "alt": [
+   5815,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 0.85,
+    "charge": {
+     "mcc": 4899,
+     "online": true
+    },
+    "label": "Subscription"
+   },
+   {
+    "p": 0.15,
+    "charge": {
+     "mcc": 4899,
+     "online": true,
+     "thirdParty": true
+    },
+    "label": "Billed through Apple or Google"
+   }
+  ]
+ },
+ "Libro.fm": {
+  "conf": "low",
+  "alt": [
+   4899,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 0.85,
+    "charge": {
+     "mcc": 5815,
+     "online": true
+    },
+    "label": "Subscription"
+   },
+   {
+    "p": 0.15,
+    "charge": {
+     "mcc": 5815,
+     "online": true,
+     "thirdParty": true
+    },
+    "label": "Billed through Apple or Google"
+   }
+  ]
+ },
+ "Hallmark+": {
+  "conf": "medium",
+  "alt": [
+   5815,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 0.85,
+    "charge": {
+     "mcc": 4899,
+     "online": true
+    },
+    "label": "Subscription"
+   },
+   {
+    "p": 0.15,
+    "charge": {
+     "mcc": 4899,
+     "online": true,
+     "thirdParty": true
+    },
+    "label": "Billed through Apple or Google"
+   }
+  ]
+ },
+ "Apple Arcade": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5816
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "PlayStation Plus": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5816
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Nintendo Switch Online": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5816
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Plex Pass": {
+  "conf": "medium",
+  "alt": [
+   5815,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 0.85,
+    "charge": {
+     "mcc": 4899,
+     "online": true
+    },
+    "label": "Subscription"
+   },
+   {
+    "p": 0.15,
+    "charge": {
+     "mcc": 4899,
+     "online": true,
+     "thirdParty": true
+    },
+    "label": "Billed through Apple or Google"
+   }
+  ]
+ },
+ "Gaia": {
+  "conf": "medium",
+  "alt": [
+   5815,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 0.85,
+    "charge": {
+     "mcc": 4899,
+     "online": true
+    },
+    "label": "Subscription"
+   },
+   {
+    "p": 0.15,
+    "charge": {
+     "mcc": 4899,
+     "online": true,
+     "thirdParty": true
+    },
+    "label": "Billed through Apple or Google"
+   }
+  ]
+ },
+ "Everand": {
+  "conf": "low",
+  "alt": [
+   4899,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 0.85,
+    "charge": {
+     "mcc": 5815,
+     "online": true
+    },
+    "label": "Subscription"
+   },
+   {
+    "p": 0.15,
+    "charge": {
+     "mcc": 5815,
+     "online": true,
+     "thirdParty": true
+    },
+    "label": "Billed through Apple or Google"
+   }
+  ]
+ },
+ "Lenovo": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5732,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "HP": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5732,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Logitech": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5732,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Razer": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5732,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Bose": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5732,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Casper": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5712,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Purple": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5712,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Tempur-Pedic": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5712,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Saatva": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5712,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Brooklinen": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5719,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Parachute": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5719,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Burrow": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5712,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Joybird": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5712,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Castlery": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5712,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Lovesac": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5712,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Everlane": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Bonobos": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5611,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Vuori": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Rent the Runway": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Stitch Fix": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "ThredUp": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "The RealReal": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Grailed": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Shopbop": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Net-a-Porter": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Mytheresa": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Lulus": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5621,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Princess Polly": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5621,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Fashion Nova": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Boohoo": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Fenty Beauty": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5977,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Rare Beauty": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5977,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Ipsy": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5977,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Dermstore": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5977,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Curology": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5977,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Harry's": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5977,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Dollar Shave Club": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5977,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Manscaped": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5977,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Zenni Optical": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8043,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "EyeBuyDirect": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8043,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "1-800 Contacts": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8043,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "BarkBox": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5995,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "The Farmer's Dog": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5995,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Ollie": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5995,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Lovevery": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5945,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "LEGO": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5945,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Bookshop.org": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5942,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "ThriftBooks": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5942,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "AbeBooks": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5942,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Adobe": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5734,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Dropbox": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5734,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Google One": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5734,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "iCloud+": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5734,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Google Play": {
+  "conf": "low",
+  "alt": [
+   5815,
+   5816,
+   5817
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5818,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Canva": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5734,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Notion": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5734,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "ChatGPT": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5734,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Claude": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5734,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "1Password": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5734,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "NordVPN": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5734,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "ExpressVPN": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5734,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Squarespace": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5734,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "GoDaddy": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5734,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Epic Games Store": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5816,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Roblox": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5816,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Battle.net": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5816,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Udemy": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8299,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Skillshare": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8299,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "LinkedIn Premium": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5734,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Babbel": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8299,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Rosetta Stone": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8299,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "The New York Times": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5994,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "The Wall Street Journal": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5994,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "The Washington Post": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5994,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "The Atlantic": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5994,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "The Economist": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5994,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Substack": {
+  "conf": "low",
+  "alt": [
+   4899,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5815,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Medium": {
+  "conf": "low",
+  "alt": [
+   4899,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5815,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Patreon": {
+  "conf": "low",
+  "alt": [
+   4899,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5815,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Tinder": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7273,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Bumble": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7273,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Hinge": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7273,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Match.com": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7273,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Strava": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5734,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Whoop": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5734,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Oura": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5732,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Calm": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5734,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Headspace": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5734,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Noom": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5734,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "MyFitnessPal": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5734,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Edible Arrangements": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5992,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "ProFlowers": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5992,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "FTD": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5992,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Harry & David": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5499,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Omaha Steaks": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5499,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "ButcherBox": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5422,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Goldbelly": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5499,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Wine.com": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5921,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Shutterfly": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7395,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Snapfish": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7395,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Minted": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5947,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Zazzle": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5999,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Vistaprint": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 2741,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "AXS": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7922,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "DICE": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7922,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Fever": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7922,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Ancestry": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5734,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Wish": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5999,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Sweetwater": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5733,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Backcountry": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5941,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Gilt": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Nuuly": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Hanna Andersson": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5641,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Bombas": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Uncommon Goods": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5999,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Function of Beauty": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5977,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Prose": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5977,
+     "online": true
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Dillard's": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5311
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Belk": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5311
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Neiman Marcus": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5311
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Bergdorf Goodman": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5311
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Saks OFF 5TH": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5311
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Von Maur": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5311
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Boscov's": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5311
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Century 21": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5311
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Bealls": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5311
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Ollie's Bargain Outlet": {
+  "conf": "medium",
+  "alt": [
+   5411,
+   5311
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5310
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Sierra": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Homesense": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5719
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Daiso": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5331
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Muji": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5399
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Banana Republic": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Athleta": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Express": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Loft": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5621
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Ann Taylor": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5621
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Talbots": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5621
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Chico's": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5621
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "White House Black Market": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5621
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "J.Jill": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5621
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Lane Bryant": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5621
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Torrid": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5621
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Hollister": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Aéropostale": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "PacSun": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Zumiez": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Hot Topic": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Brandy Melville": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5621
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Aritzia": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5621
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Free People": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5621
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Lucky Brand": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Levi's": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Guess": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Tommy Hilfiger": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Calvin Klein": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Michael Kors": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5948
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Kate Spade": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5948
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Tory Burch": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Brooks Brothers": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5611
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Men's Wearhouse": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5611
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Jos. A. Bank": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5611
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Suitsupply": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5611
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Burberry": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Louis Vuitton": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5948
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Gucci": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Chanel": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Hermès": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5948
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Prada": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Tiffany & Co.": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5944
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Cartier": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5944
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Kay Jewelers": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5944
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Zales": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5944
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Jared": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5944
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Blue Nile": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5944
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Mejuri": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5944
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Kendra Scott": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5944
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Famous Footwear": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Skechers": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Converse": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Vans": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Journeys": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Rack Room Shoes": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Shoe Carnival": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Hoka": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "On Running": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Brooks Running": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Crocs": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Dr. Martens": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "UGG": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Birkenstock": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "The North Face": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Columbia Sportswear": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Under Armour": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Puma": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Reebok": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Champs Sports": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Finish Line": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "JD Sports": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Big 5 Sporting Goods": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5941
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Hibbett": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5941
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Dunham's Sports": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5941
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Sportsman's Warehouse": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5941
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Golf Galaxy": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5941
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "PGA Tour Superstore": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5941
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Orvis": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5941
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "L.L.Bean": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Duluth Trading": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Carhartt": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Yeti": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5941
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Arc'teryx": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Rogue Fitness": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5941
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Ashley": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5712
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Rooms To Go": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5712
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Bob's Discount Furniture": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5712
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Living Spaces": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5712
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Raymour & Flanigan": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5712
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Ethan Allen": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5712
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Mattress Firm": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5712
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Sleep Number": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5712
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "La-Z-Boy": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5712
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Arhaus": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5712
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Room & Board": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5712
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Design Within Reach": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5712
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "CB2": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5712
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Sur La Table": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5719
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "World Market": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5719
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Floor & Decor": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5713
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "84 Lumber": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5211
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "True Value": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5251
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Do it Best": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5251
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Sherwin-Williams": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5231
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Northern Tool": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5251
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Spirit Halloween": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5999
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Blick Art Materials": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5970
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Guitar Center": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5733
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Books-A-Million": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5942
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Half Price Books": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5942
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Build-A-Bear Workshop": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5945
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Cricket Wireless": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Boost Mobile": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Metro by T-Mobile": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Visible": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Consumer Cellular": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Cox": {
+  "conf": "medium",
+  "alt": [
+   5815,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4899
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Optimum": {
+  "conf": "medium",
+  "alt": [
+   5815,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4899
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Frontier": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4814
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Google Fiber": {
+  "conf": "medium",
+  "alt": [
+   5815,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4899
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "DirecTV": {
+  "conf": "medium",
+  "alt": [
+   5815,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4899
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Dish": {
+  "conf": "medium",
+  "alt": [
+   5815,
+   5818
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4899
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "USAA": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 6300
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Liberty Mutual": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 6300
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Farmers Insurance": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 6300
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Nationwide": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 6300
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Travelers": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 6300
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Root Insurance": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 6300
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "GNC": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5499
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "The Vitamin Shoppe": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5499
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "LensCrafters": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8043
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Pearle Vision": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8043
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Visionworks": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8043
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "America's Best": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8043
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Aspen Dental": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8021
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Bluemercury": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5977
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "MAC Cosmetics": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5977
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Lush": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5977
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Kiehl's": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5977
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Aesop": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5977
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Great Clips": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7230
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Supercuts": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7230
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Sport Clips": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7230
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "European Wax Center": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7298
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Drybar": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7230
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Massage Envy": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7298
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Hand & Stone": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7298
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Pep Boys": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5533
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "NAPA Auto Parts": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5533
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Valvoline Instant Oil Change": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7538
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Take 5 Oil Change": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7538
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Meineke": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7538
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Midas": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7538
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Les Schwab": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5532
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Mavis Tires & Brakes": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5532
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Goodyear Auto Service": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5532
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Safelite": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7531
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "AAA": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8699
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Zips Car Wash": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7542
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Main Event": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7994
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Round1": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7994
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Sky Zone": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7999
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Urban Air": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7999
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Cedar Point": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7996
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Knott's Berry Farm": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7996
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Busch Gardens": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7996
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Legoland": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7996
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Hersheypark": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7996
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Dollywood": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7996
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Kings Island": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7996
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Disneyland Resort": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7996
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Universal Studios Hollywood": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7996
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Marcus Theatres": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7832
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Harkins Theatres": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7832
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Studio Movie Grill": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7832
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Cinépolis": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7832
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "GolfNow": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7992
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "24 Hour Fitness": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7997
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Gold's Gym": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7997
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Anytime Fitness": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7997
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "YMCA": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8641
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Pure Barre": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7997
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "F45 Training": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7997
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Barry's": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7997
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Club Pilates": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7997
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "CorePower Yoga": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7997
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Solidcore": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7997
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Blink Fitness": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7997
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "EoS Fitness": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7997
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "H&R Block": {
+  "conf": "medium",
+  "alt": [
+   9311
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7276
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Jackson Hewitt": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7276
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "TaxAct": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7276
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "FreeTaxUSA": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7276
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "LegalZoom": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8111
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Care.com": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7299
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Thumbtack": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7299
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Angi": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7299
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "TaskRabbit": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7299
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Wag!": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7299
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Extra Space Storage": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4225
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "CubeSmart": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4225
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "PODS": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4214
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Penske Truck Rental": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7513
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Budget Truck Rental": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7513
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "DHL": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 4215
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Goodwill": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5931
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Savers": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5931
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Plato's Closet": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5931
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "ABC Fine Wine & Spirits": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5921
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Binny's Beverage Depot": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5921
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Godiva": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5441
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "See's Candies": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5441
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Lindt": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5441
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Ghirardelli": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5441
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Rocky Mountain Chocolate Factory": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5441
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Dylan's Candy Bar": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5441
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Pet Supplies Plus": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5995
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Carter's": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5641
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "The Children's Place": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5641
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Janie and Jack": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5641
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Rural King": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5251
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Atwoods": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5251
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Bomgaars": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5251
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Blain's Farm & Fleet": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5251
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Fleet Farm": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5251
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Camping World": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5561
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "West Marine": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5551
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Altar'd State": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5621
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Buckle": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Tilly's": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5651
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Cato": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5621
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Maurices": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5621
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Soma": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5631
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Aerie": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5631
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Savage X Fenty": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5631
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Spanx": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5631
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Johnston & Murphy": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Allen Edmonds": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Clarks": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Steve Madden": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Aldo": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Cole Haan": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Timberland": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Teva": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5661
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Sunglass Hut": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5999
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Ray-Ban": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5999
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Oakley": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5999
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Swarovski": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5944
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Fossil": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5944
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Brilliant Earth": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5944
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Helzberg Diamonds": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5944
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Hallmark": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5947
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Yankee Candle": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5999
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Pottery Barn Kids": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5712
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Serena & Lily": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5712
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Lamps Plus": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5719
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Batteries Plus": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5065
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "uBreakiFix": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7622
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Kumon": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8299
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Sylvan Learning": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8299
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Mathnasium": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8299
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Goldfish Swim School": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7997
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "The Little Gym": {
+  "conf": "medium",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 7997
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "KinderCare": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8351
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Bright Horizons": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8351
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Rocket Lawyer": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8111
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Zola": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 5999
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "St. Jude": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8398
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "UNICEF USA": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8398
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Salvation Army": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8398
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Feeding America": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8398
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "ASPCA": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8398
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Doctors Without Borders": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8398
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "Wikimedia Foundation": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8398
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "NPR": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8398
+    },
+    "label": "Purchase"
+   }
+  ]
+ },
+ "PBS": {
+  "conf": "low",
+  "alt": [
+   5999
+  ],
+  "ways": [
+   {
+    "p": 1,
+    "charge": {
+     "mcc": 8398
+    },
+    "label": "Purchase"
+   }
+  ]
  }
 };

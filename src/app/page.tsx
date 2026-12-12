@@ -362,7 +362,7 @@ function PayHere() {
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder={`Search ${PLACES.length} stores`}
+                  placeholder={`Search ${PLACES.length.toLocaleString("en-US")} stores`}
                   className="h-full min-w-0 flex-1 bg-transparent text-[17px] text-day outline-none placeholder:text-day-3"
                 />
                 {query && (
