@@ -589,7 +589,7 @@ function PayHere() {
               <CardArt
                 card={best}
                 priority
-                className="absolute inset-0 translate-y-[8%] scale-[0.88] opacity-40 blur-2xl shadow-none"
+                className="absolute inset-0 translate-y-[8%] scale-[0.88] opacity-25 blur-2xl shadow-none"
               />
               <CardArt card={best} priority className="relative" />
             </div>
@@ -661,7 +661,7 @@ function PayHere() {
                 <CardArt
                   card={best}
                   priority
-                  className="absolute inset-0 translate-y-[9%] scale-[0.86] opacity-45 blur-2xl shadow-none"
+                  className="absolute inset-0 translate-y-[9%] scale-[0.86] opacity-30 blur-2xl shadow-none"
                 />
                 <CardArt card={best} priority className="relative" />
                 <span className="pointer-events-none absolute inset-0 rounded-[6%/9.5%] shadow-[inset_0_1px_0_rgb(255_255_255/0.25),inset_0_0_0_1px_rgb(255_255_255/0.07)]" />
