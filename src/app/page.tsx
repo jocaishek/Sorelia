@@ -478,17 +478,14 @@ function PayHere() {
             aria-live="polite"
             aria-atomic="true"
           >
-            {/* On a phone the big card sits below the fold, so the card to
-                use also shows here, beside its name. */}
-            <div className="flex items-center gap-4">
-            <div className="min-w-0 flex-1">
+            <div>
               <p className="flex items-center gap-2 text-[14px] text-day-2">
                 {place && <Logo name={place} cat={cat} size={22} />}
                 {place
                   ? `At ${place}${noCard || losing ? "" : ", use"}`
                   : `${kindInfo.phrase}, use`}
               </p>
-              <p className="mt-1 text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-day md:text-[36px] lg:text-[44px]">
+              <p className="mt-1 text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-day md:text-[36px] lg:text-[44px]">
                 {noCard
                   ? "No card works here"
                   : losing
@@ -496,21 +493,27 @@ function PayHere() {
                     : best.short}
               </p>
             </div>
+            {/* On a phone the card to use comes right under its name, full
+                width; wider screens show it in the column beside. */}
             <div
               key={best.id}
               aria-hidden
               className={cx(
-                "w-[46%] max-w-[240px] shrink-0 [animation:rise_360ms_var(--ease-out)] md:hidden",
+                "relative mx-auto w-full max-w-[400px] [animation:rise_360ms_var(--ease-out)] md:hidden",
                 (noCard || losing) && "brightness-[0.55] saturate-[0.4]",
               )}
             >
-              <CardArt card={best} priority />
-            </div>
+              <CardArt
+                card={best}
+                priority
+                className="absolute inset-0 translate-y-[8%] scale-[0.88] opacity-40 blur-2xl shadow-none"
+              />
+              <CardArt card={best} priority className="relative" />
             </div>
             {/* Two figures under the answer, like the balance and due-date
                 tiles under a card in a wallet app. */}
             {!noCard && (
-              <dl className="grid flex-1 grid-cols-2 gap-2">
+              <dl className="grid grid-cols-2 gap-2 md:flex-1">
                 {losing ? (
                   <>
                     <Stat label={`${best.short} earns`} value={pct(rate)} />
@@ -737,11 +740,11 @@ function Stat({
   tone?: "sun" | "miss";
 }) {
   return (
-    <div className="flex flex-col rounded-[14px] bg-frame-2 p-3.5 lg:p-4">
-      <dt className="truncate text-[12px] text-day-3">{label}</dt>
+    <div className="flex flex-col gap-1 rounded-[14px] bg-frame-2 p-4">
+      <dt className="truncate text-[12px] leading-4 text-day-3">{label}</dt>
       <dd
         className={cx(
-          "mt-1 text-balance text-[20px] font-medium leading-[1.15] tracking-[-0.02em] tabular-nums lg:text-[22px]",
+          "text-balance text-[20px] font-medium leading-[1.15] tracking-[-0.02em] tabular-nums lg:text-[22px]",
           tone === "sun"
             ? "text-sun-ink"
             : tone === "miss"
@@ -752,7 +755,7 @@ function Stat({
         {value}
       </dd>
       {sub && (
-        <dd className="mt-auto pt-1 text-[12px] leading-4 text-day-2">{sub}</dd>
+        <dd className="text-[12px] leading-4 text-day-2">{sub}</dd>
       )}
     </div>
   );
