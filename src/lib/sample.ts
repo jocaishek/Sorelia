@@ -1,3 +1,5 @@
+import { CHAINS } from "./chains";
+
 /**
  * Placeholder data for the redesigned screens. Everything here is sample data
  * and is labelled that way in the interface. Totals are never typed in: each
@@ -954,7 +956,7 @@ export interface Place {
   note?: string;
 }
 
-export const PLACES: Place[] = [
+const RESEARCHED: Place[] = [
   { name: "Whole Foods Market", cat: "groceries" },
   { name: "Trader Joe's", cat: "groceries" },
   { name: "Kroger", cat: "groceries" },
@@ -2688,6 +2690,23 @@ export const PLACES: Place[] = [
   { name: "PBS", cat: "other" },
 ];
 
+/** Rules that hold for every place of a kind, for the wider store list. */
+const NOTE_BY_CODE: Record<number, string> = {
+  5300: "Warehouse clubs count as everything else, even for food",
+  5331: "Discount stores count as everything else, even for food",
+  5921: "Liquor stores count as everything else, not groceries",
+  7996: "Theme parks count as everything else, not travel",
+  5552: "EV charging earns 3x on Sapphire Preferred; other cards count it as everything else",
+};
+
+/** The researched stores first, then the wider list of US chains and places. */
+export const PLACES: Place[] = [
+  ...RESEARCHED,
+  ...CHAINS.map(([name, cat, mcc]) =>
+    NOTE_BY_CODE[mcc] ? { name, cat, note: NOTE_BY_CODE[mcc] } : { name, cat },
+  ),
+];
+
 /* ------------------------------------------------------------ formatting */
 
 const usd = new Intl.NumberFormat("en-US", {
@@ -2722,7 +2741,8 @@ export const USUAL: string[] = [
   "Venmo",
 ];
 
-export const placeNamed = (name: string) => PLACES.find((p) => p.name === name);
+const PLACE_BY_NAME = new Map(PLACES.map((p) => [p.name, p]));
+export const placeNamed = (name: string) => PLACE_BY_NAME.get(name);
 
 export const money = (n: number) => usd.format(n);
 /** $1,235 */
