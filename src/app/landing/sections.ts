@@ -1,4 +1,11 @@
-import { FEE_CHECKS, PLACES, WALLET, CREDITS, CAT_LABEL, creditsLeft } from "@/lib/sample";
+import {
+  FEE_CHECKS,
+  PLACES,
+  WALLET,
+  CREDITS,
+  CAT_LABEL,
+  creditsLeft,
+} from "@/lib/sample";
 import { KIND_CHIPS, kindPlace, pickAt, valuesFor } from "@/lib/where";
 
 /**
@@ -15,10 +22,25 @@ const cardNo = (id: string) => (indexOf.get(id) ?? -1) + 1;
  * lib/sample.ts), so a visitor with no cards added can follow the example
  * without any card brands on the page. In wallet order.
  */
-export const CARD_NAMES = ["Dining card", "Grocery card", "Travel card", "2% card"];
+export const CARD_NAMES = [
+  "Dining card",
+  "Grocery card",
+  "Travel card",
+  "2% card",
+];
 
-/** The kinds of place the hero offers, in the order it cycles them. */
-const HERO_KINDS = ["supermarket", "restaurant", "gas", "coffee & fast food", "online", "streaming", "transit", "travel"];
+/** The kinds of place the hero offers, in the order it cycles them, with the
+    short names that let all eight sit in one row of the band. */
+const HERO_KINDS: Record<string, string> = {
+  supermarket: "Grocery",
+  restaurant: "Dining",
+  gas: "Gas",
+  "coffee & fast food": "Coffee",
+  online: "Online",
+  streaming: "Streaming",
+  transit: "Transit",
+  travel: "Travel",
+};
 
 export interface KindAnswer {
   key: string;
@@ -37,16 +59,18 @@ export interface KindAnswer {
 /** The hero: kinds of place, with each sample card's rate there. */
 export function kindAnswers(): KindAnswer[] {
   const values = valuesFor("balanced");
-  return HERO_KINDS.map((key) => {
+  return Object.entries(HERO_KINDS).map(([key, short]) => {
     const k = KIND_CHIPS.find((c) => c.key === key);
     if (!k) throw new Error(`No kind of place "${key}"`);
     const { pick, ranked } = pickAt(kindPlace(k.key), { values });
-    const rates = WALLET.map((c) => ranked.find((r) => r.key === c.id)?.net ?? 0);
+    const rates = WALLET.map(
+      (c) => ranked.find((r) => r.key === c.id)?.net ?? 0,
+    );
     const top = ranked.find((r) => r.key === pick)!;
     const next = ranked.find((r) => r.key !== pick)!;
     return {
       key: k.key,
-      label: k.label,
+      label: short,
       phrase: k.phrase,
       rates,
       pick: cardNo(pick),
@@ -116,11 +140,14 @@ export function feeChecks() {
     net: f.net,
     verdict: f.verdict,
   }));
-  const soon = Math.min(...CREDITS.filter((c) => c.used < c.amount).map((c) => c.daysLeft));
+  const soon = Math.min(
+    ...CREDITS.filter((c) => c.used < c.amount).map((c) => c.daysLeft),
+  );
   return {
     rows,
     creditsLeft: creditsLeft(),
-    creditsSoon: CREDITS.filter((c) => c.used < c.amount && c.daysLeft === soon).length,
+    creditsSoon: CREDITS.filter((c) => c.used < c.amount && c.daysLeft === soon)
+      .length,
     soonDays: soon,
   };
 }
