@@ -75,7 +75,7 @@ export function Tile({
       data-enter
       aria-label={label ?? (typeof title === "string" ? title : undefined)}
       className={cx(
-        "relative flex min-w-0 flex-col rounded-[var(--radius-tile)] p-5 lg:p-6",
+        "relative flex min-w-0 flex-col rounded-[var(--radius-tile)] p-4 sm:p-5 lg:p-6",
         dark ? "on-dark bg-frame text-day shadow-[var(--shadow-tile)]" : "bg-tile text-ink shadow-[var(--shadow-tile)]",
         SPAN[span],
         className,

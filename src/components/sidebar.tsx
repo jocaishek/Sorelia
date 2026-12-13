@@ -48,6 +48,32 @@ function subscribeNarrow(fn: () => void) {
   return () => media.removeEventListener("change", fn);
 }
 const isNarrow = () => window.matchMedia(NARROW).matches;
+/* Phones get the rail too, in place of a bottom bar (that waits for a
+   phone app). It tucks away completely, and stays as you left it. */
+const PHONE_KEY = "sorelia:phone-rail";
+const PHONE = "(max-width: 767px)";
+function subscribePhone(fn: () => void) {
+  const media = window.matchMedia(PHONE);
+  media.addEventListener("change", fn);
+  const off = subscribe(fn);
+  return () => {
+    media.removeEventListener("change", fn);
+    off();
+  };
+}
+const isPhone = () => window.matchMedia(PHONE).matches;
+const phoneOpen = () => localStorage.getItem(PHONE_KEY) !== "0";
+export function setPhoneRail(open: boolean) {
+  localStorage.setItem(PHONE_KEY, open ? "1" : "0");
+  listeners.forEach((fn) => fn());
+}
+/** Whether the rail shows on a phone; always true on wider screens. */
+export function usePhoneRail() {
+  const phone = useSyncExternalStore(subscribePhone, isPhone, () => false);
+  const open = useSyncExternalStore(subscribePhone, phoneOpen, () => true);
+  return { phone, open: !phone || open };
+}
+
 function setFolded(on: boolean) {
   localStorage.setItem(RAIL_KEY, on ? "1" : "0");
   listeners.forEach((fn) => fn());
@@ -88,36 +114,48 @@ export function Sidebar({
 }) {
   const narrow = useSyncExternalStore(subscribeNarrow, isNarrow, () => false);
   const rail = useSyncExternalStore(subscribe, folded, () => false) || narrow;
+  const { phone, open } = usePhoneRail();
   const [tab, setTab] = useState<"cards" | "places">("cards");
   const onSettings = path.startsWith("/settings");
 
   return (
     <aside
       className={cx(
-        "on-dark sticky top-0 hidden h-dvh shrink-0 flex-col gap-3 p-3 pr-0 text-day transition-[width] duration-300 ease-[var(--ease-out)] md:flex",
-        rail ? "w-[88px]" : "w-[288px]",
+        "on-dark sticky top-0 h-dvh shrink-0 flex-col gap-2 p-2 pr-0 text-day transition-[width] duration-300 ease-[var(--ease-out)] md:flex md:gap-3 md:p-3 md:pr-0",
+        open ? "flex" : "hidden",
+        rail ? "w-[72px] md:w-[88px]" : "w-[288px]",
       )}
     >
       <div
         className={cx(
           "rounded-[22px] bg-frame-2 pb-3 pt-5",
-          rail ? "px-2" : "px-3",
+          rail ? "px-1.5 md:px-2" : "px-3",
+          phone && "pt-3",
         )}
       >
-        <Link
-          href="/"
-          aria-label="Sorelia home"
-          className={cx(
-            "press mb-5 inline-flex w-fit rounded-lg",
-            rail ? "ml-[18px]" : "ml-2",
-          )}
-        >
-          {rail ? (
-            <Mark size={28} />
-          ) : (
-            <Wordmark tone="light" />
-          )}
-        </Link>
+        {phone ? (
+          <button
+            type="button"
+            onClick={() => setPhoneRail(false)}
+            aria-label="Hide the menu"
+            title="Hide the menu"
+            aria-expanded
+            className="press mb-3 flex h-10 w-full items-center justify-center rounded-[12px] text-day-3 hover:bg-frame-3 hover:text-day"
+          >
+            <SidebarSimple size={20} aria-hidden />
+          </button>
+        ) : (
+          <Link
+            href="/"
+            aria-label="Sorelia home"
+            className={cx(
+              "press mb-5 inline-flex w-fit rounded-lg",
+              rail ? "ml-[18px]" : "ml-2",
+            )}
+          >
+            {rail ? <Mark size={28} /> : <Wordmark tone="light" />}
+          </Link>
+        )}
         <nav aria-label="Main" className="flex flex-col gap-1">
           {nav.map((n) => {
             const Icon = n.icon;
@@ -161,7 +199,7 @@ export function Sidebar({
       <div
         className={cx(
           "flex min-h-0 flex-1 flex-col rounded-[22px] bg-frame-2",
-          rail ? "p-2" : "p-3",
+          rail ? "p-1.5 md:p-2" : "p-3",
         )}
       >
         <div
@@ -227,11 +265,13 @@ export function Sidebar({
         )}
 
         <div className="no-scrollbar -mx-1 min-h-0 flex-1 overflow-y-auto">
-          {tab === "cards" || rail ? <Cards rail={rail} path={path} /> : null}
+          {tab === "cards" || rail ? (
+            <Cards rail={rail} small={phone} path={path} />
+          ) : null}
           {rail && <div aria-hidden className="mx-3 my-2 h-px bg-frame-3" />}
           {tab === "places" || rail ? (
             <Suspense fallback={null}>
-              <Places rail={rail} path={path} />
+              <Places rail={rail} small={phone} path={path} />
             </Suspense>
           ) : null}
         </div>
@@ -298,7 +338,15 @@ export function Sidebar({
 }
 
 /** The stores you go to most, each with the card that wins there. */
-function Places({ rail, path }: { rail: boolean; path: string }) {
+function Places({
+  rail,
+  small,
+  path,
+}: {
+  rail: boolean;
+  small: boolean;
+  path: string;
+}) {
   const at = useSearchParams().get("at");
   const { mode } = useStore();
   return (
@@ -330,7 +378,11 @@ function Places({ rail, path }: { rail: boolean; path: string }) {
                 on ? "bg-frame-3" : "hover:bg-frame-3",
               )}
             >
-              <Logo name={name} cat={place.cat} size={rail ? 40 : 36} />
+              <Logo
+                name={name}
+                cat={place.cat}
+                size={rail && !small ? 40 : 36}
+              />
               {!rail && (
                 <>
                   <span className="min-w-0 flex-1">
@@ -369,7 +421,15 @@ function Places({ rail, path }: { rail: boolean; path: string }) {
 }
 
 /** Your cards, each with the kinds of place where it's your best one. */
-function Cards({ rail, path }: { rail: boolean; path: string }) {
+function Cards({
+  rail,
+  small,
+  path,
+}: {
+  rail: boolean;
+  small: boolean;
+  path: string;
+}) {
   return (
     <ul className="flex flex-col">
       {WALLET.map((c) => {
@@ -395,7 +455,10 @@ function Cards({ rail, path }: { rail: boolean; path: string }) {
               <img
                 src={c.art}
                 alt=""
-                className="aspect-[1.586] w-14 shrink-0 rounded-[4px] object-cover"
+                className={cx(
+                  "aspect-[1.586] shrink-0 rounded-[4px] object-cover",
+                  small ? "w-11" : "w-14",
+                )}
               />
               {!rail && (
                 <span className="min-w-0">

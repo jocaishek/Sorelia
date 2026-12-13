@@ -43,6 +43,7 @@ import {
 import { ShareButton } from "@/components/share";
 import { CardArt, cx, Delta, More, Num, Page, Tile } from "@/components/ui";
 import {
+  CAT_COLOR,
   CAT_LABEL,
   cumulativeNovember,
   DECEMBER_SCORED,
@@ -486,7 +487,7 @@ function PayHere() {
                 rest. A picked kind from the hidden ones takes the last spot, so
                 the answer always has its tile showing. */}
             <div
-              className="grid grid-cols-4 gap-2 md:grid-cols-8"
+              className="grid grid-cols-4 gap-1.5 sm:gap-2 md:grid-cols-8"
               role="radiogroup"
               aria-label="Kind of place"
             >
@@ -505,7 +506,7 @@ function PayHere() {
                       setPlace(null);
                     }}
                     className={cx(
-                      "press flex h-[68px] flex-col items-center justify-center gap-1.5 rounded-[14px] text-[12px] font-medium transition-colors md:h-16",
+                      "press flex h-[68px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-[14px] text-[11px] font-medium tracking-[-0.01em] sm:text-[12px] sm:tracking-normal transition-colors md:h-16",
                       on
                         ? "bg-day text-frame"
                         : "bg-frame-2 text-day-2 hover:bg-frame-3 hover:text-day",
@@ -524,7 +525,7 @@ function PayHere() {
                 type="button"
                 onClick={() => setAllKinds(!allKinds)}
                 aria-expanded={allKinds}
-                className="press flex h-[68px] flex-col items-center justify-center gap-1.5 rounded-[14px] text-[12px] font-medium text-day-2 shadow-[inset_0_0_0_1px_rgb(var(--day-hair)/0.1)] hover:text-day md:h-16"
+                className="press flex h-[68px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-[14px] text-[11px] font-medium tracking-[-0.01em] sm:text-[12px] sm:tracking-normal text-day-2 shadow-[inset_0_0_0_1px_rgb(var(--day-hair)/0.1)] hover:text-day md:h-16"
               >
                 {allKinds ? (
                   <CaretUp size={22} aria-hidden />
@@ -562,12 +563,37 @@ function PayHere() {
             aria-atomic="true"
           >
             <div>
-              <p className="flex items-center gap-2 text-[14px] text-day-2">
-                {place && <Logo name={place} cat={cat} size={22} />}
-                {place
-                  ? `At ${place}${noCard || losing ? "" : ", use"}`
-                  : `${kindInfo.phrase}, use`}
-              </p>
+              <div className="flex items-start gap-2 text-[14px] text-day-2">
+                <p className="flex min-h-7 min-w-0 items-center gap-2">
+                  {place && <Logo name={place} cat={cat} size={22} />}
+                  {place
+                    ? `At ${place}${noCard || losing ? "" : ", use"}`
+                    : `${kindInfo.phrase}, use`}
+                </p>
+                {/* What the purchase counts as, so a wrong pick shows at a
+                    glance; a store picked by mistake clears from here. */}
+                <span className="ml-auto inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full bg-frame-2 pl-2.5 pr-2.5 text-[12px] text-day-2 has-[button]:pr-1">
+                  <span
+                    aria-hidden
+                    className="size-2 rounded-full"
+                    style={{ background: CAT_COLOR[cat] }}
+                  />
+                  {CAT_LABEL[cat]}
+                  {place && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPlace(null);
+                        setWay(null);
+                      }}
+                      aria-label={`Clear ${place}`}
+                      className="press -my-1 ml-0.5 inline-flex size-6 items-center justify-center rounded-full text-day-3 hover:bg-paper hover:text-day"
+                    >
+                      <X size={13} strokeWidth={1.75} />
+                    </button>
+                  )}
+                </span>
+              </div>
               <p className="mt-1 text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-day md:text-[28px] xl:text-[40px]">
                 {noCard
                   ? "No card works here"
