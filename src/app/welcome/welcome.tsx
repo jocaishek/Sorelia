@@ -472,11 +472,13 @@ function Stack({ ids }: { ids: string[] }) {
       ref={wrap}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      className="absolute inset-0 flex flex-col items-center justify-center [perspective:1800px]"
+      className="absolute inset-0 flex flex-col items-center justify-center [container-type:size] [perspective:1800px]"
     >
       {/* Where the card that just slid out wins, under the stack, so the
-          card sliding out never runs over it. */}
-      <div className="relative z-10 order-last mt-[14%] h-10">
+          card sliding out never runs over it. The stack is sized by the
+          frame's height as well as its width, so in a short frame the card
+          sliding out stays inside it. */}
+      <div className="relative z-10 order-last mt-[min(14cqw,10cqh)] h-10">
         {win && WinIcon && (
           <p
             key={win.cat}
@@ -493,7 +495,7 @@ function Stack({ ids }: { ids: string[] }) {
       </div>
       <div
         ref={tilt}
-        className="relative w-[52%] max-w-[380px] -translate-x-[22%] transition-transform duration-700 ease-[var(--ease-out)] [transform-style:preserve-3d] sm:w-[56%]"
+        className="relative mt-[min(16cqh,100px)] w-[min(52cqw,56cqh,380px)] -translate-x-[22%] transition-transform duration-700 ease-[var(--ease-out)] [transform-style:preserve-3d] sm:w-[min(56cqw,56cqh,380px)]"
       >
         <div className="animate-[float_7s_ease-in-out_infinite] [transform-style:preserve-3d] motion-reduce:animate-none">
           <div className="relative [transform-style:preserve-3d] [transform:translateY(8%)_rotateX(56deg)_rotateZ(-34deg)]">
